@@ -70,3 +70,47 @@ export type ProductFilters = {
     sale?: boolean;
     sort?: string;
 };
+
+export type OrderStatus =
+    | 'new'
+    | 'confirmed'
+    | 'shipped'
+    | 'delivered'
+    | 'cancelled';
+
+export type OrderItem = {
+    id: number;
+    order_id: number;
+    product_id: number | null;
+    product_name: string;
+    price: number;
+    quantity: number;
+    product?: Product | null;
+};
+
+export type Order = {
+    id: number;
+    user_id: number;
+    customer_name: string;
+    phone: string;
+    address: string;
+    city: string;
+    payment_method: 'cash' | 'card';
+    payment_label: string;
+    comment: string | null;
+    subtotal: number;
+    shipping: number;
+    total: number;
+    status: OrderStatus;
+    status_label: string;
+    created_at: string;
+    items?: OrderItem[];
+    items_count?: number;
+};
+
+/** Un rând din coș, așa cum îl trimite CartService::lines(). */
+export type CartLine = {
+    product: Product;
+    quantity: number;
+    line_total: number;
+};

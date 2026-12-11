@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\OrderStatus;
+use App\Http\Requests\StoreOrderRequest;
+use App\Models\Product;
+use App\Services\CartService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class CheckoutController extends Controller
+{
+    public function create(Request $request, CartService $cart): Response|RedirectResponse
+    {
+        if ($cart->count() === 0) {
+            return redirect()->route('cart.index');
+        }
+
+        return Inertia::render('Checkout/Create', [
+            'lines' => $cart->lines(),
+            'subtotal' => $cart->subtotal(),
+            'shipping' => $cart->shipping(),
+            'total' => $cart->total(),
+            'freeShippingFrom' => CartService::FREE_SHIPPING_FROM,
+        ]);
+    }
+
+    public function store(StoreOrderRequest $request, CartService $cart): RedirectResponse
+    {
+        if ($cart->count() === 0) {
+            return redirect()->route('cart.index');
+        }
+
+        $data = $request->validated();
+
+        /*
+         * Totul se face într-o tranzacție: dacă un produs nu mai are stoc,
+         * se aruncă o excepție și nimic nu se salvează (nici comanda, nici stocul).
+         */
+        $order = DB::transaction(function () use ($request, $data, $cart) {
+            $order = $request->user()->orders()->create([
+                ...$data,
+                'subtotal' => $cart->subtotal(),
+                'shipping' => $cart->shipping(),
+                'total' => $cart->total(),
+                'status' => OrderStatus::New,
+            ]);
+
+            foreach ($cart->items() as $productId => $quantity) {
+                // lockForUpdate: blocăm rândul până la finalul tranzacției,
+                // ca doi clienți să nu cumpere simultan ultima bucată
+                $product = Product::lockForUpdate()->find($productId);
+
+                if (! $product) {
+                    continue; // produsul a fost șters din magazin între timp
+                }
+
+                if ($product->stock < $quantity) {
+                    throw ValidationException::withMessages([
+                        'cart' => "Stoc insuficient: {$product->name} (mai sunt {$product->stock} buc.)",
+                    ]);
+                }
+
+                $order->items()->create([
+                    'product_id' => $product->id,
+                    'product_name' => $product->name,
+                    'price' => $product->price,
+                    'quantity' => $quantity,
+                ]);
+
+                $product->decrement('stock', $quantity);
+            }
+
+            return $order;
+        });
+
+        $cart->clear();
+
+        return redirect()->route('orders.show', $order)->with('success', 'Comanda a fost plasată');
+    }
+}

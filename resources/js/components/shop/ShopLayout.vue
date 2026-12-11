@@ -3,6 +3,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import {
     Heart,
     LogOut,
+    Package,
     Search,
     Settings,
     ShieldUser,
@@ -139,6 +140,12 @@ function submitSearch() {
                                     <Heart class="size-4" /> Favoritele mele
                                 </Link>
                                 <Link
+                                    href="/comenzi"
+                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
+                                >
+                                    <Package class="size-4" /> Comenzile mele
+                                </Link>
+                                <Link
                                     href="/logout"
                                     method="post"
                                     as="button"
@@ -180,7 +187,7 @@ function submitSearch() {
                     © {{ new Date().getFullYear() }} PhoneBox. Telefoane și
                     accesorii.
                 </p>
-                <p>Livrare gratuită pentru comenzile de peste 1 000 lei.</p>
+                <p>Livrare gratuită pentru comenzile de la 1 000 lei.</p>
             </div>
         </footer>
 

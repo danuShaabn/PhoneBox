@@ -41,3 +41,16 @@ const categoryIcons: Record<string, Component> = {
 export function categoryIcon(slug?: string): Component {
     return (slug && categoryIcons[slug]) || Smartphone;
 }
+
+const dateFormatter = new Intl.DateTimeFormat('ro-MD', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+});
+
+/** „2026-12-11T17:20:00Z” → „11 decembrie 2026 la 19:20” (ora Moldovei) */
+export function formatDate(value: string): string {
+    return dateFormatter.format(new Date(value));
+}

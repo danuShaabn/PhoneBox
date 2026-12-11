@@ -17,7 +17,7 @@ class Order extends Model
 {
     use HasFactory;
 
-    protected $appends = ['status_label'];
+    protected $appends = ['status_label', 'payment_label'];
 
     protected function casts(): array
     {
@@ -43,5 +43,11 @@ class Order extends Model
     public function getStatusLabelAttribute(): string
     {
         return $this->status->label();
+    }
+
+    /** Metoda de plată în română. */
+    public function getPaymentLabelAttribute(): string
+    {
+        return $this->payment_method === 'card' ? 'Card la livrare' : 'Numerar la livrare';
     }
 }

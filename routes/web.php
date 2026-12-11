@@ -3,8 +3,10 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -37,4 +39,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/favorite', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/favorite/{product}', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
+
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+    Route::get('/comenzi', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/comenzi/{order}', [OrderController::class, 'show'])->name('orders.show');
 });

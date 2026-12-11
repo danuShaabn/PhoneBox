@@ -8,13 +8,7 @@ import ProductImage from '@/components/shop/ProductImage.vue';
 import QuantityInput from '@/components/shop/QuantityInput.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
 import { formatPrice } from '@/lib/shop';
-import type { Product } from '@/types';
-
-type CartLine = {
-    product: Product;
-    quantity: number;
-    line_total: number;
-};
+import type { CartLine } from '@/types';
 
 defineProps<{
     lines: CartLine[];
