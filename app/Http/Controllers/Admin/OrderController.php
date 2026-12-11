@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\Mailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +33,8 @@ class OrderController extends Controller
     public function show(Order $order): Response
     {
         return Inertia::render('Admin/Orders/Show', [
-            'order' => $order->load('items.product', 'user'),
+            // din utilizator trimitem doar ce se afișează (nu parola, rolul sau alte câmpuri)
+            'order' => $order->load('items.product', 'user:id,name,email'),
             // butoanele afișate: doar statusurile permise din statusul curent
             'nextStatuses' => array_map(
                 fn (OrderStatus $status) => ['value' => $status->value, 'label' => $status->label()],
@@ -41,7 +43,7 @@ class OrderController extends Controller
         ]);
     }
 
-    public function update(Request $request, Order $order): RedirectResponse
+    public function update(Request $request, Order $order, Mailer $mailer): RedirectResponse
     {
         $data = $request->validate([
             'status' => ['required', Rule::enum(OrderStatus::class)],
@@ -63,6 +65,13 @@ class OrderController extends Controller
 
             $order->update(['status' => $status]);
         });
+
+        // clientul află pe email că s-a schimbat statusul (dacă vrea notificări)
+        if ($order->user->notify_orders) {
+            $mailer->send($order->user->notificationAddress(), "Comanda #{$order->id}: {$status->label()}", 'order-status', [
+                'order' => $order,
+            ]);
+        }
 
         return back()->with('success', "Statusul comenzii: {$status->label()}");
     }

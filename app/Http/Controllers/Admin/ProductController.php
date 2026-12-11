@@ -23,7 +23,7 @@ class ProductController extends Controller
 
         return Inertia::render('Admin/Products/Index', [
             'products' => Product::with('category', 'brand')
-                ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
+                ->when($search, fn ($q) => $q->where('name', 'like', '%'.Product::escapeLike($search).'%'))
                 ->latest()
                 ->paginate(15)
                 ->withQueryString(),

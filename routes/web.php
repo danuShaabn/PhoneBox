@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\FavoriteController;
@@ -26,7 +27,13 @@ Route::delete('/cos/{product}', [CartController::class, 'destroy'])->name('cart.
 // Autentificare (doar pentru vizitatori)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
+    // limita de încercări e în LoginController (per email + IP); aici doar o plasă generală
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:30,1');
+
+    // pasul 2: codul primit pe email
+    Route::get('/login/cod', [TwoFactorController::class, 'create'])->name('login.code');
+    Route::post('/login/cod', [TwoFactorController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/login/cod/retrimite', [TwoFactorController::class, 'resend'])->name('login.code.resend');
     Route::get('/inregistrare', [RegisterController::class, 'create'])->name('register');
     Route::post('/inregistrare', [RegisterController::class, 'store']);
 });
@@ -37,6 +44,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/parola', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::put('/profil/notificari', [ProfileController::class, 'updateNotifications'])->name('profile.notifications');
+    Route::post('/profil/notificari/test', [ProfileController::class, 'sendTestEmail'])
+        ->middleware('throttle:3,1')
+        ->name('profile.notifications.test');
 
     Route::get('/favorite', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/favorite/{product}', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
@@ -48,8 +59,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/comenzi/{order}', [OrderController::class, 'show'])->name('orders.show');
 });
 
-// Administrare (doar pentru admini; ceilalți primesc 403)
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+// Administrare (doar pentru admini; pentru ceilalți paginile „nu există” — 404)
+// fără „auth”: vizitatorii nu sunt trimiși la login, ci primesc 404 (vezi EnsureUserIsAdmin)
+Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
     Route::resource('produse', Admin\ProductController::class)

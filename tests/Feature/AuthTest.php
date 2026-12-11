@@ -29,14 +29,21 @@ test('înregistrarea nu poate crea un admin', function () {
     expect(User::where('email', 'hacker@example.com')->first()->is_admin)->toBeFalse();
 });
 
-test('un utilizator se poate loga și deloga', function () {
+test('după parola corectă, utilizatorul NU e logat încă: trebuie codul de pe email', function () {
     $user = User::factory()->create();
 
     $this->post('/login', ['email' => $user->email, 'password' => 'password'])
-        ->assertRedirect('/');
-    $this->assertAuthenticatedAs($user);
+        ->assertRedirect('/login/cod');
 
-    $this->post('/logout')->assertRedirect('/');
+    $this->assertGuest();
+    expect($user->fresh()->two_factor_code)->not->toBeNull();
+});
+
+test('un utilizator logat se poate deloga', function () {
+    $this->actingAs(User::factory()->create())
+        ->post('/logout')
+        ->assertRedirect('/');
+
     $this->assertGuest();
 });
 

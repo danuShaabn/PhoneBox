@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Mailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -11,9 +12,46 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
-    public function edit(): Response
+    public function edit(Request $request): Response
     {
-        return Inertia::render('Profile/Edit');
+        $user = $request->user();
+
+        return Inertia::render('Profile/Edit', [
+            // doar setările afișate pe pagină
+            'notifications' => [
+                'notification_email' => $user->notification_email,
+                'notify_orders' => $user->notify_orders,
+            ],
+            'mailConfigured' => filled(config('services.phpmailer.username')),
+        ]);
+    }
+
+    /** Adresa (de exemplu Gmail) pentru notificări și dacă vrea emailuri despre comenzi. */
+    public function updateNotifications(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'notification_email' => ['nullable', 'email', 'max:255'],
+            'notify_orders' => ['required', 'boolean'],
+        ]);
+
+        // validate() întoarce doar câmpurile de mai sus: dacă cineva trimite și is_admin, e ignorat
+        $request->user()->update($data);
+
+        return back()->with('success', 'Setările de notificări au fost salvate');
+    }
+
+    /** Email de test, ca utilizatorul să vadă că adresa merge. */
+    public function sendTestEmail(Request $request, Mailer $mailer): RedirectResponse
+    {
+        $user = $request->user();
+
+        $sent = $mailer->send($user->notificationAddress(), 'Test notificări PhoneBox', 'test', [
+            'name' => $user->name,
+        ]);
+
+        return $sent
+            ? back()->with('success', 'Ți-am trimis un email de test la '.$user->notificationAddress())
+            : back()->with('error', 'Emailul nu a putut fi trimis. Verifică adresa și încearcă din nou.');
     }
 
     /** Actualizează numele, emailul și telefonul. */

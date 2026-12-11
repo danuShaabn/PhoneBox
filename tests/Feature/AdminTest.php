@@ -47,13 +47,14 @@ function productData(array $overrides = []): array
 
 // --- Acces ---
 
-test('un non-admin pe /admin primește 403', function () {
-    $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden();
-    $this->actingAs(User::factory()->create())->get('/admin/produse')->assertForbidden();
+test('pentru un non-admin, paginile de admin „nu există” (404)', function () {
+    $this->actingAs(User::factory()->create())->get('/admin')->assertNotFound();
+    $this->actingAs(User::factory()->create())->get('/admin/produse')->assertNotFound();
 });
 
-test('un vizitator pe /admin e trimis la login', function () {
-    $this->get('/admin')->assertRedirect('/login');
+test('un vizitator pe /admin primește 404, nu e trimis la login', function () {
+    $this->get('/admin')->assertNotFound();
+    $this->get('/admin/comenzi')->assertNotFound();
 });
 
 test('un admin primește 200 pe dashboard', function () {
@@ -145,7 +146,7 @@ test('un non-admin nu poate schimba statusul', function () {
 
     $this->actingAs($order->user)
         ->patch("/admin/comenzi/{$order->id}", ['status' => 'confirmed'])
-        ->assertForbidden();
+        ->assertNotFound();
 });
 
 // --- Produse ---

@@ -25,10 +25,18 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'phone', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+// doar câmpurile pe care utilizatorul le poate schimba singur (nu is_admin, nu codul 2FA)
+#[Fillable(['name', 'email', 'phone', 'password', 'notification_email', 'notify_orders'])]
+// nu ajung niciodată în JSON
+#[Hidden(['password', 'remember_token', 'two_factor_code', 'two_factor_expires_at', 'two_factor_attempts'])]
 class User extends Authenticatable
 {
+    /** Valorile implicite (aceleași ca în migrare), și pentru utilizatorii creați în cod. */
+    protected $attributes = [
+        'is_admin' => false,
+        'notify_orders' => true,
+    ];
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
@@ -43,7 +51,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
+            'notify_orders' => 'boolean',
+            'two_factor_expires_at' => 'datetime',
         ];
+    }
+
+    /** Adresa la care trimitem notificările (Gmail-ul ales sau emailul contului). */
+    public function notificationAddress(): string
+    {
+        return $this->notification_email ?: $this->email;
     }
 
     public function orders(): HasMany

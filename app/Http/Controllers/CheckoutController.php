@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Product;
 use App\Services\CartService;
+use App\Services\Mailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -30,7 +31,7 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function store(StoreOrderRequest $request, CartService $cart): RedirectResponse
+    public function store(StoreOrderRequest $request, CartService $cart, Mailer $mailer): RedirectResponse
     {
         if ($cart->count() === 0) {
             return redirect()->route('cart.index');
@@ -80,6 +81,15 @@ class CheckoutController extends Controller
         });
 
         $cart->clear();
+
+        // email de confirmare, dacă utilizatorul vrea notificări despre comenzi
+        $user = $request->user();
+
+        if ($user->notify_orders) {
+            $mailer->send($user->notificationAddress(), "Comanda #{$order->id} a fost plasată", 'order-placed', [
+                'order' => $order->load('items'),
+            ]);
+        }
 
         return redirect()->route('orders.show', $order)->with('success', 'Comanda a fost plasată');
     }

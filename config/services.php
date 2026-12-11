@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    // trimiterea emailurilor cu PHPMailer (vezi App\Services\Mailer)
+    'phpmailer' => [
+        'host' => env('PHPMAILER_HOST', 'smtp.gmail.com'),
+        'port' => (int) env('PHPMAILER_PORT', 587),
+        'username' => env('PHPMAILER_USERNAME'),
+        'password' => env('PHPMAILER_PASSWORD'),
+        'from_name' => env('PHPMAILER_FROM_NAME', 'PhoneBox'),
+    ],
+
 ];

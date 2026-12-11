@@ -53,6 +53,16 @@ class Product extends Model
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
 
+    /**
+     * Pregătește textul căutat pentru LIKE: %, _ și \ devin caractere obișnuite.
+     * (Valoarea ajunge oricum în SQL ca parametru legat, deci nu e risc de SQL injection;
+     * aici doar evităm ca „%” să însemne „orice”.)
+     */
+    public static function escapeLike(string $value): string
+    {
+        return addcslashes($value, '%_\\');
+    }
+
     /** URL-ul public al imaginii sau null (UI-ul afișează atunci un placeholder). */
     public function getImageUrlAttribute(): ?string
     {

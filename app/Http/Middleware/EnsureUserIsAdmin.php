@@ -7,14 +7,21 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Lasă să treacă doar administratorii; ceilalți primesc 403.
+ * Paginile de admin există doar pentru administratori.
+ * Pentru oricine altcineva (vizitator sau client) răspundem 404, nu 403 sau „login”:
+ * așa nici nu se poate afla că /admin există.
  */
 class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->is_admin, 403);
+        abort_unless($request->user()?->is_admin, 404);
 
-        return $next($request);
+        $response = $next($request);
+
+        // motoarele de căutare nu indexează paginile de admin
+        $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+
+        return $response;
     }
 }

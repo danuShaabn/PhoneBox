@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'user_id', 'customer_name', 'phone', 'address', 'city', 'payment_method',
+    'customer_name', 'phone', 'address', 'city', 'payment_method',
     'comment', 'subtotal', 'shipping', 'total', 'status',
 ])]
 class Order extends Model

@@ -24,7 +24,7 @@ class ProductController extends Controller
         $filters = $this->validFilters($request);
 
         $products = Product::with('brand', 'category')
-            ->when($filters['q'] ?? null, fn ($q, $v) => $q->where('name', 'like', "%$v%"))
+            ->when($filters['q'] ?? null, fn ($q, $v) => $q->where('name', 'like', '%'.Product::escapeLike($v).'%'))
             ->when($filters['category'] ?? null, fn ($q, $v) => $q->whereHas('category', fn ($c) => $c->where('slug', $v)))
             ->when($filters['brand'] ?? null, fn ($q, $v) => $q->whereHas('brand', fn ($b) => $b->whereIn('slug', $v)))
             ->when($filters['min'] ?? null, fn ($q, $v) => $q->where('price', '>=', $v))

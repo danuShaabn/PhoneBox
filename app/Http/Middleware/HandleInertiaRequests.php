@@ -41,7 +41,7 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 // trimitem în Vue doar câmpurile de care avem nevoie
-                'user' => $request->user()?->only('id', 'name', 'email', 'phone', 'is_admin'),
+                'user' => $request->user()?->only('name', 'email', 'phone', 'is_admin'),
             ],
             // numărul de bucăți din coș, pentru iconița din navbar
             'cartCount' => fn () => app(CartService::class)->count(),
