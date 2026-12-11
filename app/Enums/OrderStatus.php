@@ -25,6 +25,27 @@ enum OrderStatus: string
     }
 
     /**
+     * Statusurile în care poate trece comanda din statusul curent:
+     * new → confirmed → shipped → delivered, iar până la livrare poate fi anulată.
+     *
+     * @return array<int, self>
+     */
+    public function nextStatuses(): array
+    {
+        return match ($this) {
+            self::New => [self::Confirmed, self::Cancelled],
+            self::Confirmed => [self::Shipped, self::Cancelled],
+            self::Shipped => [self::Delivered, self::Cancelled],
+            self::Delivered, self::Cancelled => [],
+        };
+    }
+
+    public function canBecome(self $status): bool
+    {
+        return in_array($status, $this->nextStatuses(), true);
+    }
+
+    /**
      * Lista de statusuri pentru select-uri: [['value' => 'new', 'label' => 'Nouă'], ...].
      *
      * @return array<int, array{value: string, label: string}>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
@@ -45,4 +46,33 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/comenzi', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/comenzi/{order}', [OrderController::class, 'show'])->name('orders.show');
+});
+
+// Administrare (doar pentru admini; ceilalți primesc 403)
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
+
+    Route::resource('produse', Admin\ProductController::class)
+        ->parameters(['produse' => 'product'])
+        ->except('show')
+        ->names('products');
+
+    Route::resource('categorii', Admin\CategoryController::class)
+        ->parameters(['categorii' => 'category'])
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->names('categories');
+
+    Route::resource('branduri', Admin\BrandController::class)
+        ->parameters(['branduri' => 'brand'])
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->names('brands');
+
+    Route::resource('modele', Admin\DeviceModelController::class)
+        ->parameters(['modele' => 'model'])
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->names('models');
+
+    Route::get('/comenzi', [Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::get('/comenzi/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
+    Route::patch('/comenzi/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
 });

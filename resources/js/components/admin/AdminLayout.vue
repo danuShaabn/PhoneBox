@@ -1,0 +1,89 @@
+<script setup lang="ts">
+import { Link, usePage } from '@inertiajs/vue3';
+import {
+    ArrowLeft,
+    LayoutDashboard,
+    Package,
+    Smartphone,
+    Tags,
+    Layers,
+    ShoppingCart,
+} from 'lucide-vue-next';
+import FlashToast from '@/components/shop/FlashToast.vue';
+
+defineProps<{
+    title: string;
+}>();
+
+const page = usePage();
+
+const links = [
+    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+    { href: '/admin/comenzi', label: 'Comenzi', icon: ShoppingCart },
+    { href: '/admin/produse', label: 'Produse', icon: Package },
+    { href: '/admin/categorii', label: 'Categorii', icon: Layers },
+    { href: '/admin/branduri', label: 'Branduri', icon: Tags },
+    { href: '/admin/modele', label: 'Modele', icon: Smartphone },
+];
+
+/** Linkul paginii curente e evidențiat. */
+function isActive(link: { href: string; exact?: boolean }) {
+    const path = page.url.split('?')[0];
+
+    return link.exact ? path === link.href : path.startsWith(link.href);
+}
+</script>
+
+<template>
+    <div class="min-h-screen lg:flex">
+        <aside
+            class="border-b border-black/5 bg-tile lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0"
+        >
+            <div class="flex items-center gap-2 px-6 py-5 text-lg font-bold">
+                <span
+                    class="flex size-8 items-center justify-center rounded-full bg-accent text-white"
+                >
+                    <Smartphone class="size-4" />
+                </span>
+                PhoneBox Admin
+            </div>
+
+            <!-- pe mobil meniul e orizontal, pe desktop vertical -->
+            <nav
+                class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:pb-0"
+            >
+                <Link
+                    v-for="link in links"
+                    :key="link.href"
+                    :href="link.href"
+                    class="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition"
+                    :class="
+                        isActive(link)
+                            ? 'bg-accent text-white'
+                            : 'text-ink-muted hover:bg-black/5 hover:text-ink'
+                    "
+                >
+                    <component :is="link.icon" class="size-4" />
+                    {{ link.label }}
+                </Link>
+
+                <Link
+                    href="/"
+                    class="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted hover:bg-black/5 hover:text-ink lg:mt-6"
+                >
+                    <ArrowLeft class="size-4" /> Înapoi la magazin
+                </Link>
+            </nav>
+        </aside>
+
+        <main class="min-w-0 flex-1 p-4 md:p-8">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <h1 class="text-3xl font-bold tracking-tight">{{ title }}</h1>
+                <slot name="actions" />
+            </div>
+            <slot />
+        </main>
+
+        <FlashToast />
+    </div>
+</template>
