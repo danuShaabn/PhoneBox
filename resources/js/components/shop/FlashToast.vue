@@ -39,7 +39,7 @@ watch(
             v-if="message"
             role="status"
             class="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white shadow-lg"
-            :class="type === 'error' ? 'bg-rose-ink' : 'bg-ink'"
+            :class="type === 'error' ? 'bg-red-600' : 'bg-panel'"
         >
             <CircleAlert v-if="type === 'error'" class="size-4" />
             <CircleCheck v-else class="size-4" />

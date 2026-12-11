@@ -13,7 +13,7 @@ const options = [
         <span class="text-ink-muted">Sortează:</span>
         <select
             :value="sort ?? ''"
-            class="rounded-full border border-black/10 bg-tile px-4 py-2 font-medium outline-none focus:border-accent"
+            class="rounded-full border border-ink/10 bg-tile px-4 py-2 font-medium outline-none focus:border-accent"
             @change="sort = ($event.target as HTMLSelectElement).value"
         >
             <option

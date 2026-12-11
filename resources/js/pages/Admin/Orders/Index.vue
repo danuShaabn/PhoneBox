@@ -24,8 +24,8 @@ defineProps<{
                 class="rounded-full px-4 py-2 text-sm font-medium"
                 :class="
                     !status
-                        ? 'bg-accent text-white'
-                        : 'bg-tile hover:bg-black/5'
+                        ? 'bg-accent text-on-accent'
+                        : 'bg-tile hover:bg-ink/5'
                 "
             >
                 Toate
@@ -37,8 +37,8 @@ defineProps<{
                 class="rounded-full px-4 py-2 text-sm font-medium"
                 :class="
                     status === option.value
-                        ? 'bg-accent text-white'
-                        : 'bg-tile hover:bg-black/5'
+                        ? 'bg-accent text-on-accent'
+                        : 'bg-tile hover:bg-ink/5'
                 "
             >
                 {{ option.label }}
@@ -47,7 +47,7 @@ defineProps<{
 
         <div class="overflow-x-auto rounded-3xl bg-tile">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-black/5 text-ink-muted">
+                <thead class="border-b border-ink/5 text-ink-muted">
                     <tr>
                         <th class="p-4 font-medium">Comanda</th>
                         <th class="p-4 font-medium">Client</th>
@@ -56,7 +56,7 @@ defineProps<{
                         <th class="p-4 text-right font-medium">Total</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-black/5">
+                <tbody class="divide-y divide-ink/5">
                     <tr
                         v-for="order in orders.data"
                         :key="order.id"

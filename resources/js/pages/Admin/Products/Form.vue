@@ -126,7 +126,7 @@ const inputClass =
                                     inputClass,
                                     form.errors.category_id
                                         ? 'border-rose-ink'
-                                        : 'border-black/10',
+                                        : 'border-ink/10',
                                 ]"
                             >
                                 <option value="" disabled>
@@ -157,7 +157,7 @@ const inputClass =
                                     inputClass,
                                     form.errors.brand_id
                                         ? 'border-rose-ink'
-                                        : 'border-black/10',
+                                        : 'border-ink/10',
                                 ]"
                             >
                                 <option value="" disabled>Alege brandul</option>
@@ -189,7 +189,7 @@ const inputClass =
                                 inputClass,
                                 form.errors.description
                                     ? 'border-rose-ink'
-                                    : 'border-black/10',
+                                    : 'border-ink/10',
                             ]"
                         />
                         <span
@@ -230,7 +230,7 @@ const inputClass =
                                     inputClass,
                                     form.errors[field]
                                         ? 'border-rose-ink'
-                                        : 'border-black/10',
+                                        : 'border-ink/10',
                                 ]"
                             />
                             <span
@@ -253,7 +253,7 @@ const inputClass =
                             >
                             <select
                                 v-model="form.storage_gb"
-                                :class="[inputClass, 'border-black/10']"
+                                :class="[inputClass, 'border-ink/10']"
                             >
                                 <option value="">—</option>
                                 <option
@@ -299,13 +299,13 @@ const inputClass =
                             v-model="spec.key"
                             placeholder="Nume (de ex. Ecran)"
                             aria-label="Numele specificației"
-                            :class="[inputClass, 'border-black/10']"
+                            :class="[inputClass, 'border-ink/10']"
                         />
                         <input
                             v-model="spec.value"
                             placeholder='Valoare (de ex. 6,1" OLED)'
                             aria-label="Valoarea specificației"
-                            :class="[inputClass, 'border-black/10']"
+                            :class="[inputClass, 'border-ink/10']"
                         />
                         <button
                             type="button"
@@ -394,14 +394,14 @@ const inputClass =
                 <div class="flex gap-3">
                     <button
                         type="submit"
-                        class="flex-1 rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+                        class="flex-1 press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
                         :disabled="form.processing"
                     >
                         {{ isEdit ? 'Salvează' : 'Adaugă produsul' }}
                     </button>
                     <Link
                         href="/admin/produse"
-                        class="rounded-full border border-black/10 bg-tile px-6 py-3 font-medium hover:bg-black/5"
+                        class="rounded-full border border-ink/10 bg-tile px-6 py-3 font-medium hover:bg-ink/5"
                     >
                         Renunță
                     </Link>

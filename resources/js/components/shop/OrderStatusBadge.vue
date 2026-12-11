@@ -9,9 +9,9 @@ defineProps<{
 /** Fiecare status are culoarea lui. */
 const colors: Record<OrderStatus, string> = {
     new: 'bg-lavender text-accent',
-    confirmed: 'bg-sky text-sky-800',
-    shipped: 'bg-peach text-orange-800',
-    delivered: 'bg-mint text-green-800',
+    confirmed: 'bg-sky text-sky-800 dark:text-sky-300',
+    shipped: 'bg-peach text-orange-800 dark:text-orange-300',
+    delivered: 'bg-mint text-green-800 dark:text-green-300',
     cancelled: 'bg-rose text-rose-ink',
 };
 </script>

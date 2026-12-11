@@ -43,7 +43,7 @@ function destroy(brand: BrandRow) {
 }
 
 const inputClass =
-    'rounded-xl border border-black/10 bg-tile px-3 py-2 text-sm outline-none focus:border-accent';
+    'rounded-xl border border-ink/10 bg-tile px-3 py-2 text-sm outline-none focus:border-accent';
 </script>
 
 <template>
@@ -70,14 +70,14 @@ const inputClass =
             </label>
             <button
                 type="submit"
-                class="rounded-full bg-accent px-5 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                class="press rounded-full bg-accent px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
                 :disabled="createForm.processing"
             >
                 Adaugă
             </button>
         </form>
 
-        <ul class="divide-y divide-black/5 rounded-3xl bg-tile">
+        <ul class="divide-y divide-ink/5 rounded-3xl bg-tile">
             <li
                 v-for="brand in brands"
                 :key="brand.id"
@@ -91,7 +91,7 @@ const inputClass =
                     />
                     <button
                         type="button"
-                        class="rounded-full p-2 text-green-700 hover:bg-mint"
+                        class="rounded-full p-2 text-green-700 hover:bg-mint dark:text-green-400"
                         aria-label="Salvează"
                         @click="save(brand)"
                     >
@@ -99,7 +99,7 @@ const inputClass =
                     </button>
                     <button
                         type="button"
-                        class="rounded-full p-2 hover:bg-black/5"
+                        class="rounded-full p-2 hover:bg-ink/5"
                         aria-label="Renunță"
                         @click="editingId = null"
                     >
@@ -123,7 +123,7 @@ const inputClass =
                     </div>
                     <button
                         type="button"
-                        class="rounded-full p-2 hover:bg-black/5"
+                        class="rounded-full p-2 hover:bg-ink/5"
                         :aria-label="`Editează ${brand.name}`"
                         @click="startEdit(brand)"
                     >

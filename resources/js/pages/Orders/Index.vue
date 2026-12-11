@@ -20,7 +20,7 @@ defineProps<{
             Comenzile mele
         </h1>
 
-        <ul v-if="orders.length" class="space-y-3">
+        <ul v-if="orders.length" class="stagger space-y-3">
             <li v-for="order in orders" :key="order.id">
                 <Link
                     :href="`/comenzi/${order.id}`"
@@ -54,7 +54,7 @@ defineProps<{
         >
             <Link
                 href="/produse"
-                class="rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90"
+                class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
             >
                 Vezi catalogul
             </Link>

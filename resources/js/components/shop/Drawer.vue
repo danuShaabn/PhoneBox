@@ -40,7 +40,7 @@ const open = defineModel<boolean>({ required: true });
                     <h2 class="text-xl font-bold">{{ title }}</h2>
                     <button
                         type="button"
-                        class="rounded-full p-2 hover:bg-black/5"
+                        class="rounded-full p-2 hover:bg-ink/5"
                         aria-label="Închide"
                         @click="open = false"
                     >

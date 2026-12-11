@@ -18,7 +18,7 @@ const max = defineModel<number | string | undefined>('max');
                 min="0"
                 inputmode="numeric"
                 :placeholder="String(placeholderMin)"
-                class="w-full rounded-xl border border-black/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
+                class="w-full rounded-xl border border-ink/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
             />
         </label>
         <span class="text-ink-muted">–</span>
@@ -30,7 +30,7 @@ const max = defineModel<number | string | undefined>('max');
                 min="0"
                 inputmode="numeric"
                 :placeholder="String(placeholderMax)"
-                class="w-full rounded-xl border border-black/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
+                class="w-full rounded-xl border border-ink/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
             />
         </label>
     </div>

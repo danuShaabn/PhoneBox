@@ -21,8 +21,8 @@ defineProps<{
                 class="min-w-10 rounded-full px-4 py-2 text-center text-sm font-medium transition"
                 :class="
                     link.active
-                        ? 'bg-accent text-white'
-                        : 'bg-tile hover:bg-black/5'
+                        ? 'bg-accent text-on-accent'
+                        : 'bg-tile hover:bg-ink/5'
                 "
             >
                 <!-- etichetele vin din lang/ro/pagination.php (conțin &laquo; / &raquo;) -->

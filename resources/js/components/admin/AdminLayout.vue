@@ -10,6 +10,7 @@ import {
     ShoppingCart,
 } from 'lucide-vue-next';
 import FlashToast from '@/components/shop/FlashToast.vue';
+import ThemeToggle from '@/components/shop/ThemeToggle.vue';
 
 defineProps<{
     title: string;
@@ -37,15 +38,16 @@ function isActive(link: { href: string; exact?: boolean }) {
 <template>
     <div class="min-h-screen lg:flex">
         <aside
-            class="border-b border-black/5 bg-tile lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0"
+            class="border-b border-ink/5 bg-tile lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0"
         >
             <div class="flex items-center gap-2 px-6 py-5 text-lg font-bold">
                 <span
-                    class="flex size-8 items-center justify-center rounded-full bg-accent text-white"
+                    class="flex size-8 items-center justify-center rounded-full bg-accent text-on-accent"
                 >
                     <Smartphone class="size-4" />
                 </span>
                 PhoneBox Admin
+                <ThemeToggle class="ml-auto" />
             </div>
 
             <!-- pe mobil meniul e orizontal, pe desktop vertical -->
@@ -59,8 +61,8 @@ function isActive(link: { href: string; exact?: boolean }) {
                     class="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition"
                     :class="
                         isActive(link)
-                            ? 'bg-accent text-white'
-                            : 'text-ink-muted hover:bg-black/5 hover:text-ink'
+                            ? 'bg-accent text-on-accent'
+                            : 'text-ink-muted hover:bg-ink/5 hover:text-ink'
                     "
                 >
                     <component :is="link.icon" class="size-4" />
@@ -69,7 +71,7 @@ function isActive(link: { href: string; exact?: boolean }) {
 
                 <Link
                     href="/"
-                    class="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted hover:bg-black/5 hover:text-ink lg:mt-6"
+                    class="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted hover:bg-ink/5 hover:text-ink lg:mt-6"
                 >
                     <ArrowLeft class="size-4" /> Înapoi la magazin
                 </Link>

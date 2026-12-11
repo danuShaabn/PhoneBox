@@ -55,7 +55,7 @@ function changeStatus(status: OrderStatus, label: string) {
             <div class="space-y-6">
                 <section class="rounded-3xl bg-tile p-6">
                     <h2 class="mb-4 text-xl font-bold">Produse</h2>
-                    <ul class="divide-y divide-black/5">
+                    <ul class="divide-y divide-ink/5">
                         <li
                             v-for="item in order.items"
                             :key="item.id"
@@ -83,7 +83,7 @@ function changeStatus(status: OrderStatus, label: string) {
                         </li>
                     </ul>
                     <dl
-                        class="mt-4 space-y-2 border-t border-black/5 pt-4 text-sm"
+                        class="mt-4 space-y-2 border-t border-ink/5 pt-4 text-sm"
                     >
                         <div class="flex justify-between">
                             <dt class="text-ink-muted">Subtotal</dt>
@@ -176,7 +176,7 @@ function changeStatus(status: OrderStatus, label: string) {
                         :class="
                             next.value === 'cancelled'
                                 ? 'border border-rose-ink/30 text-rose-ink hover:bg-rose'
-                                : 'bg-accent text-white hover:opacity-90'
+                                : 'bg-accent text-on-accent hover:opacity-90'
                         "
                         :disabled="processing"
                         @click="changeStatus(next.value, next.label)"

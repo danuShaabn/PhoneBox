@@ -123,7 +123,7 @@ function remove(line: CartLine) {
                 >
                     <Link
                         href="/checkout"
-                        class="block rounded-full bg-accent px-6 py-3 text-center font-medium text-white hover:opacity-90"
+                        class="block press rounded-full bg-accent px-6 py-3 text-center font-medium text-on-accent hover:opacity-90"
                     >
                         Finalizează comanda
                     </Link>
@@ -145,7 +145,7 @@ function remove(line: CartLine) {
         >
             <Link
                 href="/produse"
-                class="rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90"
+                class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
             >
                 Vezi catalogul
             </Link>

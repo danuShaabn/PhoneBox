@@ -25,7 +25,7 @@ defineProps<{
 
         <div
             v-if="products.length"
-            class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+            class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
         >
             <ProductCard
                 v-for="product in products"
@@ -39,11 +39,11 @@ defineProps<{
             class="mt-6"
             :icon="Heart"
             title="Salvează produsele care-ți plac"
-            text="Apasă pe ❤ de pe orice produs și îl găsești aici mai târziu."
+            text="Apasă pe inima de pe orice produs și îl găsești aici mai târziu."
         >
             <Link
                 href="/produse"
-                class="rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90"
+                class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
             >
                 Vezi catalogul
             </Link>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { CalendarDays, Coins, ShoppingCart, Sparkles } from 'lucide-vue-next';
+import { CalendarDays, Coins, Inbox, ShoppingCart } from 'lucide-vue-next';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import { formatDate, formatPrice } from '@/lib/shop';
@@ -67,9 +67,9 @@ const cards = [
         <Link
             v-if="stats.newOrders"
             href="/admin/comenzi?status=new"
-            class="mt-4 flex items-center gap-2 rounded-2xl bg-tile p-4 font-medium hover:bg-black/5"
+            class="mt-4 flex items-center gap-2 rounded-2xl bg-tile p-4 font-medium hover:bg-ink/5"
         >
-            <Sparkles class="size-5 text-accent" />
+            <Inbox class="size-5 text-accent" />
             {{ stats.newOrders }}
             {{
                 stats.newOrders === 1
@@ -84,7 +84,7 @@ const cards = [
                 <h2 class="mb-4 text-xl font-bold">
                     Stoc mic (sub {{ lowStockLimit }} buc.)
                 </h2>
-                <ul v-if="lowStock.length" class="divide-y divide-black/5">
+                <ul v-if="lowStock.length" class="divide-y divide-ink/5">
                     <li
                         v-for="product in lowStock"
                         :key="product.id"
@@ -101,7 +101,7 @@ const cards = [
                             :class="
                                 product.stock === 0
                                     ? 'bg-rose text-rose-ink'
-                                    : 'bg-peach text-orange-800'
+                                    : 'bg-peach text-orange-800 dark:text-orange-300'
                             "
                         >
                             {{
@@ -127,7 +127,7 @@ const cards = [
                         Toate comenzile
                     </Link>
                 </div>
-                <ul v-if="recentOrders.length" class="divide-y divide-black/5">
+                <ul v-if="recentOrders.length" class="divide-y divide-ink/5">
                     <li v-for="order in recentOrders" :key="order.id">
                         <Link
                             :href="`/admin/comenzi/${order.id}`"

@@ -19,7 +19,7 @@ const model = defineModel<string | null>();
             :autocomplete="autocomplete"
             :required="required"
             class="w-full rounded-xl border bg-tile px-4 py-2.5 outline-none focus:border-accent"
-            :class="error ? 'border-rose-ink' : 'border-black/10'"
+            :class="error ? 'border-rose-ink' : 'border-ink/10'"
         />
         <span v-if="error" class="mt-1 block text-sm text-rose-ink">{{
             error

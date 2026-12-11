@@ -159,7 +159,7 @@ function reset() {
                     type="search"
                     placeholder="Caută după nume..."
                     aria-label="Caută după nume"
-                    class="rounded-full border border-black/10 bg-tile px-4 py-2 text-sm outline-none focus:border-accent"
+                    class="rounded-full border border-ink/10 bg-tile px-4 py-2 text-sm outline-none focus:border-accent"
                 />
                 <SortSelect v-model="filters.sort" />
                 <button
@@ -204,7 +204,7 @@ function reset() {
             <section>
                 <div
                     v-if="products.data.length"
-                    class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+                    class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
                 >
                     <ProductCard
                         v-for="product in products.data"
@@ -220,7 +220,7 @@ function reset() {
                 >
                     <button
                         type="button"
-                        class="rounded-full bg-accent px-6 py-3 font-medium text-white"
+                        class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent"
                         @click="reset"
                     >
                         Resetează filtrele

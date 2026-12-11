@@ -66,7 +66,7 @@ function updatePassword() {
                 />
                 <button
                     type="submit"
-                    class="rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+                    class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
                     :disabled="profile.processing"
                 >
                     Salvează
@@ -100,7 +100,7 @@ function updatePassword() {
                 />
                 <button
                     type="submit"
-                    class="rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+                    class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
                     :disabled="password.processing"
                 >
                     Schimbă parola

@@ -12,9 +12,9 @@ withDefaults(
         class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold"
         :class="{
             'bg-rose text-rose-ink': variant === 'sale',
-            'bg-ink text-white': variant === 'neutral',
-            'bg-mint text-green-800': variant === 'success',
-            'bg-black/5 text-ink-muted': variant === 'muted',
+            'bg-panel text-white': variant === 'neutral',
+            'bg-mint text-green-800 dark:text-green-300': variant === 'success',
+            'bg-ink/5 text-ink-muted': variant === 'muted',
         }"
     >
         <slot />

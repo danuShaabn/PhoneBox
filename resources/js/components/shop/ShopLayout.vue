@@ -13,6 +13,7 @@ import {
 } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import FlashToast from '@/components/shop/FlashToast.vue';
+import ThemeToggle from '@/components/shop/ThemeToggle.vue';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
@@ -30,7 +31,7 @@ function submitSearch() {
 <template>
     <div class="flex min-h-screen flex-col">
         <header
-            class="sticky top-0 z-30 border-b border-black/5 bg-page/85 backdrop-blur"
+            class="sticky top-0 z-30 border-b border-ink/5 bg-page/85 backdrop-blur"
         >
             <div
                 class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3"
@@ -40,7 +41,7 @@ function submitSearch() {
                     class="flex items-center gap-2 text-xl font-bold tracking-tight"
                 >
                     <span
-                        class="flex size-9 items-center justify-center rounded-full bg-accent text-white"
+                        class="flex size-9 items-center justify-center rounded-full bg-accent text-on-accent"
                     >
                         <Smartphone class="size-5" />
                     </span>
@@ -61,7 +62,7 @@ function submitSearch() {
                             v-model="search"
                             type="search"
                             placeholder="Caută telefoane și accesorii..."
-                            class="w-full rounded-full border border-black/10 bg-tile py-2.5 pr-4 pl-10 text-sm outline-none focus:border-accent"
+                            class="w-full rounded-full border border-ink/10 bg-tile py-2.5 pr-4 pl-10 text-sm outline-none focus:border-accent"
                         />
                     </label>
                 </form>
@@ -69,23 +70,27 @@ function submitSearch() {
                 <nav
                     class="ml-auto flex items-center gap-1 text-sm font-medium"
                 >
+                    <!-- pe telefon ajung logo-ul și căutarea; „Catalog” apare de la tabletă în sus -->
                     <Link
                         href="/produse"
-                        class="rounded-full px-4 py-2 hover:bg-black/5"
+                        class="hidden rounded-full px-4 py-2 hover:bg-ink/5 sm:block"
                     >
                         Catalog
                     </Link>
 
+                    <ThemeToggle />
+
                     <!-- pentru vizitatori, /favorite trimite la login -->
                     <Link
                         href="/favorite"
-                        class="relative rounded-full p-2.5 hover:bg-black/5"
+                        class="relative rounded-full p-2.5 hover:bg-ink/5"
                         aria-label="Favorite"
                     >
                         <Heart class="size-5" />
                         <span
                             v-if="favoritesCount"
-                            class="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-rose-ink text-[11px] font-bold text-white"
+                            :key="favoritesCount"
+                            class="absolute -top-0.5 -right-0.5 flex size-5 animate-bump items-center justify-center rounded-full bg-red-600 text-[11px] font-bold text-white"
                         >
                             {{ favoritesCount }}
                         </span>
@@ -93,13 +98,14 @@ function submitSearch() {
 
                     <Link
                         href="/cos"
-                        class="relative rounded-full p-2.5 hover:bg-black/5"
+                        class="relative rounded-full p-2.5 hover:bg-ink/5"
                         aria-label="Coș"
                     >
                         <ShoppingBag class="size-5" />
                         <span
                             v-if="cartCount"
-                            class="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white"
+                            :key="cartCount"
+                            class="absolute -top-0.5 -right-0.5 flex size-5 animate-bump items-center justify-center rounded-full bg-accent text-[11px] font-bold text-on-accent"
                         >
                             {{ cartCount }}
                         </span>
@@ -109,15 +115,17 @@ function submitSearch() {
                         <Link
                             v-if="user.is_admin"
                             href="/admin"
-                            class="flex items-center gap-1 rounded-full px-4 py-2 hover:bg-black/5"
+                            aria-label="Admin"
+                            class="flex items-center gap-1 rounded-full p-2.5 hover:bg-ink/5 sm:px-4 sm:py-2"
                         >
-                            <ShieldUser class="size-4" /> Admin
+                            <ShieldUser class="size-4" />
+                            <span class="hidden sm:inline">Admin</span>
                         </Link>
 
                         <!-- meniul contului: <details> se deschide/închide singur, fără JavaScript -->
                         <details class="group relative">
                             <summary
-                                class="flex cursor-pointer list-none items-center gap-2 rounded-full px-4 py-2 hover:bg-black/5"
+                                class="flex cursor-pointer list-none items-center gap-2 rounded-full p-2.5 hover:bg-ink/5 sm:px-4 sm:py-2"
                             >
                                 <User class="size-4" />
                                 <span class="hidden sm:inline">{{
@@ -125,23 +133,23 @@ function submitSearch() {
                                 }}</span>
                             </summary>
                             <div
-                                class="absolute right-0 mt-2 w-52 rounded-2xl border border-black/5 bg-tile p-2 shadow-lg"
+                                class="absolute right-0 mt-2 w-52 rounded-2xl border border-ink/5 bg-tile p-2 shadow-lg"
                             >
                                 <Link
                                     href="/profil"
-                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
+                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-ink/5"
                                 >
                                     <Settings class="size-4" /> Profilul meu
                                 </Link>
                                 <Link
                                     href="/favorite"
-                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
+                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-ink/5"
                                 >
                                     <Heart class="size-4" /> Favoritele mele
                                 </Link>
                                 <Link
                                     href="/comenzi"
-                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
+                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-ink/5"
                                 >
                                     <Package class="size-4" /> Comenzile mele
                                 </Link>
@@ -149,7 +157,7 @@ function submitSearch() {
                                     href="/logout"
                                     method="post"
                                     as="button"
-                                    class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left hover:bg-black/5"
+                                    class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left hover:bg-ink/5"
                                 >
                                     <LogOut class="size-4" /> Ieșire
                                 </Link>
@@ -160,13 +168,13 @@ function submitSearch() {
                     <template v-else>
                         <Link
                             href="/login"
-                            class="rounded-full px-4 py-2 hover:bg-black/5"
+                            class="rounded-full px-4 py-2 hover:bg-ink/5"
                         >
                             Intră în cont
                         </Link>
                         <Link
                             href="/inregistrare"
-                            class="hidden rounded-full bg-accent px-4 py-2 text-white hover:opacity-90 sm:block"
+                            class="hidden press rounded-full bg-accent px-4 py-2 text-on-accent hover:opacity-90 sm:block"
                         >
                             Înregistrare
                         </Link>
@@ -179,7 +187,7 @@ function submitSearch() {
             <slot />
         </main>
 
-        <footer class="border-t border-black/5 py-8 text-sm text-ink-muted">
+        <footer class="border-t border-ink/5 py-8 text-sm text-ink-muted">
             <div
                 class="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 sm:flex-row"
             >

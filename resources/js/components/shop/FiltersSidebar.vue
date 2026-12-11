@@ -59,7 +59,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     class="rounded-full px-3 py-1.5 text-sm font-medium transition"
                     :class="
                         filters.category === category.slug
-                            ? 'bg-accent text-white'
+                            ? 'bg-accent text-on-accent'
                             : [categoryBg[category.color], 'hover:opacity-80']
                     "
                     :aria-pressed="filters.category === category.slug"
@@ -111,8 +111,8 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     class="rounded-full border px-3 py-1.5 text-sm font-medium transition"
                     :class="
                         has(filters.storage, storage)
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-black/10 hover:bg-black/5'
+                            ? 'border-accent bg-accent text-on-accent'
+                            : 'border-ink/10 hover:bg-ink/5'
                     "
                     :aria-pressed="has(filters.storage, storage)"
                     @click="
@@ -134,8 +134,8 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     class="rounded-full border px-3 py-1.5 text-sm font-medium transition"
                     :class="
                         has(filters.color, color)
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-black/10 hover:bg-black/5'
+                            ? 'border-accent bg-accent text-on-accent'
+                            : 'border-ink/10 hover:bg-ink/5'
                     "
                     :aria-pressed="has(filters.color, color)"
                     @click="filters.color = toggleIn(filters.color, color)"
@@ -149,7 +149,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
             <h3 class="mb-3 font-bold">Compatibil cu</h3>
             <select
                 :value="filters.model ?? ''"
-                class="w-full rounded-xl border border-black/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
+                class="w-full rounded-xl border border-ink/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
                 @change="
                     filters.model =
                         ($event.target as HTMLSelectElement).value || undefined
@@ -187,7 +187,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
 
         <button
             type="button"
-            class="w-full rounded-full border border-black/10 px-4 py-2.5 text-sm font-medium hover:bg-black/5"
+            class="w-full rounded-full border border-ink/10 px-4 py-2.5 text-sm font-medium hover:bg-ink/5"
             @click="$emit('reset')"
         >
             Resetează filtrele

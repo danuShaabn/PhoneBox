@@ -103,7 +103,7 @@ function submit() {
                             :class="
                                 form.payment_method === option.value
                                     ? 'border-accent bg-lavender'
-                                    : 'border-black/10 hover:bg-black/5'
+                                    : 'border-ink/10 hover:bg-ink/5'
                             "
                         >
                             <input
@@ -132,7 +132,7 @@ function submit() {
                             v-model="form.comment"
                             rows="3"
                             placeholder="De exemplu: sunați cu o oră înainte"
-                            class="w-full rounded-xl border border-black/10 bg-tile px-4 py-2.5 outline-none focus:border-accent"
+                            class="w-full rounded-xl border border-ink/10 bg-tile px-4 py-2.5 outline-none focus:border-accent"
                         />
                         <span
                             v-if="form.errors.comment"
@@ -170,7 +170,7 @@ function submit() {
                 >
                     <button
                         type="submit"
-                        class="w-full rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+                        class="w-full press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
                         :disabled="form.processing"
                     >
                         Plasează comanda

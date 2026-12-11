@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
 import { Heart } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
     productId: number;
@@ -16,6 +16,16 @@ const processing = ref(false);
 const isFavorite = computed(() =>
     page.props.favoriteIds.includes(props.productId),
 );
+
+// când produsul devine favorit, inima „bate” o dată
+const popping = ref(false);
+
+watch(isFavorite, (value) => {
+    if (value) {
+        popping.value = true;
+        setTimeout(() => (popping.value = false), 350);
+    }
+});
 
 /**
  * Trimite cererea la server. Dacă vizitatorul nu e logat, middleware-ul `auth`
@@ -40,17 +50,20 @@ function toggle() {
         :aria-pressed="isFavorite"
         :aria-label="isFavorite ? 'Scoate din favorite' : 'Adaugă la favorite'"
         :disabled="processing"
-        class="flex items-center justify-center gap-2 rounded-full transition hover:scale-110 disabled:opacity-60"
+        class="flex press items-center justify-center gap-2 rounded-full hover:scale-110 disabled:opacity-60"
         :class="
             withLabel
-                ? 'border border-black/10 bg-tile px-5 py-3 font-medium hover:scale-100 hover:bg-black/5'
+                ? 'border border-ink/10 bg-tile px-5 py-3 font-medium hover:scale-100 hover:bg-ink/5'
                 : 'size-10 bg-tile/90 backdrop-blur'
         "
         @click="toggle"
     >
         <Heart
-            class="size-5 transition"
-            :class="isFavorite ? 'fill-rose-ink text-rose-ink' : 'text-ink'"
+            class="size-5 transition-colors"
+            :class="[
+                isFavorite ? 'fill-rose-ink text-rose-ink' : 'text-ink',
+                { 'animate-pop': popping },
+            ]"
         />
         <span v-if="withLabel">{{
             isFavorite ? 'În favorite' : 'Adaugă la favorite'

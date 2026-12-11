@@ -9,6 +9,7 @@ import ProductCard from '@/components/shop/ProductCard.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import QuantityInput from '@/components/shop/QuantityInput.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
+import SpecTile from '@/components/shop/SpecTile.vue';
 import { formatPrice } from '@/lib/shop';
 import type { Product } from '@/types';
 
@@ -91,14 +92,14 @@ const stockText = computed(() => {
                         v-if="product.color"
                         class="rounded-full bg-page px-4 py-2"
                     >
-                        <dt class="inline text-ink-muted">Culoare:</dt>
+                        <dt class="mr-1 inline text-ink-muted">Culoare:</dt>
                         <dd class="inline font-medium">{{ product.color }}</dd>
                     </div>
                     <div
                         v-if="product.storage_gb"
                         class="rounded-full bg-page px-4 py-2"
                     >
-                        <dt class="inline text-ink-muted">Memorie:</dt>
+                        <dt class="mr-1 inline text-ink-muted">Memorie:</dt>
                         <dd class="inline font-medium">
                             {{ product.storage_gb }} GB
                         </dd>
@@ -108,7 +109,9 @@ const stockText = computed(() => {
                 <p
                     class="mt-6 text-sm font-medium"
                     :class="
-                        product.stock === 0 ? 'text-rose-ink' : 'text-green-700'
+                        product.stock === 0
+                            ? 'text-rose-ink'
+                            : 'text-green-700 dark:text-green-400'
                     "
                 >
                     {{ stockText }}
@@ -153,21 +156,22 @@ const stockText = computed(() => {
 
         <section v-if="product.specs" class="mt-10">
             <h2 class="mb-4 text-2xl font-bold">Specificații</h2>
-            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div
+            <dl class="stagger grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <!-- mini-bento: câte o placă pentru fiecare specificație -->
+                <SpecTile
                     v-for="(value, label) in product.specs"
                     :key="label"
-                    class="rounded-2xl bg-tile p-5"
-                >
-                    <dt class="text-sm text-ink-muted">{{ label }}</dt>
-                    <dd class="mt-1 font-bold">{{ value }}</dd>
-                </div>
+                    :label="String(label)"
+                    :value="value"
+                />
             </dl>
         </section>
 
         <section v-if="compatible.length" class="mt-10">
             <h2 class="mb-4 text-2xl font-bold">Accesorii compatibile</h2>
-            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+            <div
+                class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+            >
                 <ProductCard
                     v-for="item in compatible"
                     :key="item.id"
@@ -178,7 +182,9 @@ const stockText = computed(() => {
 
         <section v-if="similar.length" class="mt-10">
             <h2 class="mb-4 text-2xl font-bold">Produse similare</h2>
-            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+            <div
+                class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+            >
                 <ProductCard
                     v-for="item in similar"
                     :key="item.id"

@@ -64,7 +64,7 @@ defineProps<{
             />
         </div>
 
-        <!-- ❤ stă în afara linkului, ca să nu deschidă pagina produsului la click -->
+        <!-- inima stă în afara linkului, ca să nu deschidă pagina produsului la click -->
         <FavoriteButton
             :product-id="product.id"
             class="absolute top-3 right-3"

@@ -24,7 +24,7 @@ const justPlaced = Boolean(usePage().props.flash.success);
                     class="mx-auto flex size-16 items-center justify-center rounded-full"
                     :class="
                         justPlaced
-                            ? 'bg-mint text-green-700'
+                            ? 'bg-mint text-green-700 dark:text-green-400'
                             : 'bg-lavender text-accent'
                     "
                 >
@@ -56,7 +56,7 @@ const justPlaced = Boolean(usePage().props.flash.success);
 
             <section class="rounded-3xl bg-tile p-6 md:p-8">
                 <h2 class="mb-4 text-2xl font-bold">Produse</h2>
-                <ul class="divide-y divide-black/5">
+                <ul class="divide-y divide-ink/5">
                     <li
                         v-for="item in order.items"
                         :key="item.id"
@@ -85,7 +85,7 @@ const justPlaced = Boolean(usePage().props.flash.success);
                     </li>
                 </ul>
 
-                <dl class="mt-4 space-y-2 border-t border-black/5 pt-4 text-sm">
+                <dl class="mt-4 space-y-2 border-t border-ink/5 pt-4 text-sm">
                     <div class="flex justify-between">
                         <dt class="text-ink-muted">Subtotal</dt>
                         <dd>{{ formatPrice(order.subtotal) }}</dd>
@@ -138,13 +138,13 @@ const justPlaced = Boolean(usePage().props.flash.success);
             <div class="flex flex-wrap justify-center gap-3">
                 <Link
                     href="/comenzi"
-                    class="rounded-full border border-black/10 bg-tile px-6 py-3 font-medium hover:bg-black/5"
+                    class="rounded-full border border-ink/10 bg-tile px-6 py-3 font-medium hover:bg-ink/5"
                 >
                     Comenzile mele
                 </Link>
                 <Link
                     href="/produse"
-                    class="rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90"
+                    class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
                 >
                     Continuă cumpărăturile
                 </Link>

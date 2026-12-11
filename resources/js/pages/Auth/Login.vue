@@ -55,7 +55,7 @@ function submit() {
 
                 <button
                     type="submit"
-                    class="w-full rounded-full bg-accent px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+                    class="w-full press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
                     :disabled="form.processing"
                 >
                     Intră în cont

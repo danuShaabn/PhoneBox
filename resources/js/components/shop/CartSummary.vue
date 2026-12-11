@@ -20,7 +20,7 @@ const progress = computed(() =>
 
 <template>
     <!-- rezumatul comenzii, într-o placă închisă la culoare -->
-    <div class="rounded-3xl bg-ink p-6 text-white md:p-8">
+    <div class="rounded-3xl bg-panel p-6 text-white md:p-8">
         <h2 class="text-2xl font-bold">Rezumat</h2>
 
         <dl class="mt-6 space-y-3 text-sm">
@@ -42,7 +42,7 @@ const progress = computed(() =>
             </p>
             <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <div
-                    class="h-full rounded-full bg-mint transition-all duration-500"
+                    class="h-full rounded-full bg-green-400 transition-all duration-500"
                     :style="{ width: `${progress}%` }"
                 />
             </div>
