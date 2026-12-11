@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import AddToCartButton from '@/components/shop/AddToCartButton.vue';
 import Badge from '@/components/shop/Badge.vue';
 import FavoriteButton from '@/components/shop/FavoriteButton.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
@@ -31,7 +32,7 @@ defineProps<{
                 </div>
             </div>
 
-            <div class="flex flex-1 flex-col p-4">
+            <div class="px-4 pt-4">
                 <p
                     class="text-xs font-medium tracking-wide text-ink-muted uppercase"
                 >
@@ -40,20 +41,28 @@ defineProps<{
                 <h3 class="mt-1 line-clamp-2 font-medium">
                     {{ product.name }}
                 </h3>
-
-                <div class="mt-auto flex items-baseline gap-2 pt-3">
-                    <span class="text-lg font-bold">{{
-                        formatPrice(product.price)
-                    }}</span>
-                    <span
-                        v-if="product.old_price"
-                        class="text-sm text-ink-muted line-through"
-                    >
-                        {{ formatPrice(product.old_price) }}
-                    </span>
-                </div>
             </div>
         </Link>
+
+        <!-- prețul și butonul de coș stau în afara linkului -->
+        <div class="flex flex-wrap items-end justify-between gap-2 p-4 pt-3">
+            <div class="flex flex-col">
+                <span
+                    v-if="product.old_price"
+                    class="text-sm text-ink-muted line-through"
+                >
+                    {{ formatPrice(product.old_price) }}
+                </span>
+                <span class="text-lg font-bold">{{
+                    formatPrice(product.price)
+                }}</span>
+            </div>
+            <AddToCartButton
+                :product-id="product.id"
+                :stock="product.stock"
+                compact
+            />
+        </div>
 
         <!-- ❤ stă în afara linkului, ca să nu deschidă pagina produsului la click -->
         <FavoriteButton

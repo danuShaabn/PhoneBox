@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { ChevronRight } from 'lucide-vue-next';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import AddToCartButton from '@/components/shop/AddToCartButton.vue';
 import Badge from '@/components/shop/Badge.vue';
 import FavoriteButton from '@/components/shop/FavoriteButton.vue';
 import ProductCard from '@/components/shop/ProductCard.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
+import QuantityInput from '@/components/shop/QuantityInput.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
 import { formatPrice } from '@/lib/shop';
 import type { Product } from '@/types';
@@ -15,6 +17,9 @@ const props = defineProps<{
     compatible: Product[];
     similar: Product[];
 }>();
+
+/** Cantitatea aleasă înainte de „Adaugă în coș”. */
+const quantity = ref(1);
 
 const isPhone = computed(() => props.product.category?.slug === 'telefoane');
 
@@ -109,8 +114,17 @@ const stockText = computed(() => {
                     {{ stockText }}
                 </p>
 
-                <!-- butonul „Adaugă în coș” se adaugă în etapa Coș -->
-                <div class="mt-6 flex flex-wrap gap-3">
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <QuantityInput
+                        v-if="product.stock > 0"
+                        v-model="quantity"
+                        :max="product.stock"
+                    />
+                    <AddToCartButton
+                        :product-id="product.id"
+                        :stock="product.stock"
+                        :quantity="quantity"
+                    />
                     <FavoriteButton :product-id="product.id" with-label />
                 </div>
 

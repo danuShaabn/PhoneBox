@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\CartService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -42,6 +43,8 @@ class HandleInertiaRequests extends Middleware
                 // trimitem în Vue doar câmpurile de care avem nevoie
                 'user' => $request->user()?->only('id', 'name', 'email', 'phone', 'is_admin'),
             ],
+            // numărul de bucăți din coș, pentru iconița din navbar
+            'cartCount' => fn () => app(CartService::class)->count(),
             // id-urile produselor favorite, ca ❤ să apară plin pe carduri (gol pentru vizitatori)
             'favoriteIds' => fn () => $request->user()
                 ? $request->user()->favorites()->pluck('products.id')

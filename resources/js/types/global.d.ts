@@ -21,6 +21,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             flash: Flash;
             favoriteIds: number[];
+            cartCount: number;
             [key: string]: unknown;
         };
     }

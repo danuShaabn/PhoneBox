@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
@@ -12,6 +13,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produse', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produse/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+
+// Coșul (în sesiune, merge și pentru vizitatori)
+Route::get('/cos', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cos/{product}', [CartController::class, 'store'])->name('cart.store');
+Route::patch('/cos/{product}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cos/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
 
 // Autentificare (doar pentru vizitatori)
 Route::middleware('guest')->group(function () {

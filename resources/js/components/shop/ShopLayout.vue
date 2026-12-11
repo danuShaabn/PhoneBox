@@ -6,6 +6,7 @@ import {
     Search,
     Settings,
     ShieldUser,
+    ShoppingBag,
     Smartphone,
     User,
 } from 'lucide-vue-next';
@@ -15,6 +16,7 @@ import FlashToast from '@/components/shop/FlashToast.vue';
 const page = usePage();
 const user = computed(() => page.props.auth.user);
 const favoritesCount = computed(() => page.props.favoriteIds.length);
+const cartCount = computed(() => page.props.cartCount);
 
 // câmpul de căutare din navbar trimite la catalog cu ?q=...
 const search = ref('');
@@ -85,6 +87,20 @@ function submitSearch() {
                             class="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-rose-ink text-[11px] font-bold text-white"
                         >
                             {{ favoritesCount }}
+                        </span>
+                    </Link>
+
+                    <Link
+                        href="/cos"
+                        class="relative rounded-full p-2.5 hover:bg-black/5"
+                        aria-label="Coș"
+                    >
+                        <ShoppingBag class="size-5" />
+                        <span
+                            v-if="cartCount"
+                            class="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white"
+                        >
+                            {{ cartCount }}
                         </span>
                     </Link>
 
