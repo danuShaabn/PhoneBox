@@ -42,6 +42,10 @@ class HandleInertiaRequests extends Middleware
                 // trimitem în Vue doar câmpurile de care avem nevoie
                 'user' => $request->user()?->only('id', 'name', 'email', 'phone', 'is_admin'),
             ],
+            // id-urile produselor favorite, ca ❤ să apară plin pe carduri (gol pentru vizitatori)
+            'favoriteIds' => fn () => $request->user()
+                ? $request->user()->favorites()->pluck('products.id')
+                : [],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

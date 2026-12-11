@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
+    Heart,
     LogOut,
     Search,
     Settings,
@@ -13,6 +14,7 @@ import FlashToast from '@/components/shop/FlashToast.vue';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+const favoritesCount = computed(() => page.props.favoriteIds.length);
 
 // câmpul de căutare din navbar trimite la catalog cu ?q=...
 const search = ref('');
@@ -71,6 +73,21 @@ function submitSearch() {
                         Catalog
                     </Link>
 
+                    <!-- pentru vizitatori, /favorite trimite la login -->
+                    <Link
+                        href="/favorite"
+                        class="relative rounded-full p-2.5 hover:bg-black/5"
+                        aria-label="Favorite"
+                    >
+                        <Heart class="size-5" />
+                        <span
+                            v-if="favoritesCount"
+                            class="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-rose-ink text-[11px] font-bold text-white"
+                        >
+                            {{ favoritesCount }}
+                        </span>
+                    </Link>
+
                     <template v-if="user">
                         <Link
                             v-if="user.is_admin"
@@ -98,6 +115,12 @@ function submitSearch() {
                                     class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
                                 >
                                     <Settings class="size-4" /> Profilul meu
+                                </Link>
+                                <Link
+                                    href="/favorite"
+                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
+                                >
+                                    <Heart class="size-4" /> Favoritele mele
                                 </Link>
                                 <Link
                                     href="/logout"

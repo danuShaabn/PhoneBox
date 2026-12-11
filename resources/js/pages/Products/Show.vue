@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import { ChevronRight } from 'lucide-vue-next';
 import { computed } from 'vue';
 import Badge from '@/components/shop/Badge.vue';
+import FavoriteButton from '@/components/shop/FavoriteButton.vue';
 import ProductCard from '@/components/shop/ProductCard.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
@@ -108,7 +109,10 @@ const stockText = computed(() => {
                     {{ stockText }}
                 </p>
 
-                <!-- butoanele „Adaugă în coș” și ❤ se adaugă în etapele Coș și Favorite -->
+                <!-- butonul „Adaugă în coș” se adaugă în etapa Coș -->
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <FavoriteButton :product-id="product.id" with-label />
+                </div>
 
                 <p class="mt-6 leading-relaxed text-ink-muted">
                     {{ product.description }}

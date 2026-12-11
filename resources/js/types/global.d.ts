@@ -20,6 +20,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             flash: Flash;
+            favoriteIds: number[];
             [key: string]: unknown;
         };
     }

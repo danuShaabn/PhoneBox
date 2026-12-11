@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -26,4 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/parola', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+    Route::get('/favorite', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/favorite/{product}', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 });

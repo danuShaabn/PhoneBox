@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import Badge from '@/components/shop/Badge.vue';
+import FavoriteButton from '@/components/shop/FavoriteButton.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import { formatPrice } from '@/lib/shop';
 import type { Product } from '@/types';
@@ -53,5 +54,11 @@ defineProps<{
                 </div>
             </div>
         </Link>
+
+        <!-- ❤ stă în afara linkului, ca să nu deschidă pagina produsului la click -->
+        <FavoriteButton
+            :product-id="product.id"
+            class="absolute top-3 right-3"
+        />
     </article>
 </template>
