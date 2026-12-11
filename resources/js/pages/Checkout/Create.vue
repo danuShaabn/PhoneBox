@@ -2,9 +2,12 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import CartSummary from '@/components/shop/CartSummary.vue';
 import FormField from '@/components/shop/FormField.vue';
+import ProductImage from '@/components/shop/ProductImage.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
-import { formatPrice } from '@/lib/shop';
+import { formatPrice, productName } from '@/lib/shop';
+import { focusFirstError, phone, required } from '@/lib/validate';
 import type { CartLine } from '@/types';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 
 defineProps<{
     lines: CartLine[];
@@ -36,8 +39,47 @@ const paymentOptions = [
     },
 ] as const;
 
+type Field = 'customer_name' | 'phone' | 'address' | 'city';
+
+const rules: Record<Field, () => string | null> = {
+    customer_name: () =>
+        required(form.customer_name, 'numele persoanei care primește comanda'),
+    phone: () => phone(form.phone),
+    address: () => required(form.address, 'adresa de livrare'),
+    city: () => required(form.city, 'orașul'),
+};
+
+/** Verifică un câmp. */
+function check(field: Field) {
+    const error = rules[field]();
+
+    if (error) {
+        form.setError(field, error);
+    } else {
+        form.clearErrors(field);
+    }
+}
+
+/**
+ * La ieșirea din câmp verificăm doar ce s-a completat; câmpurile goale
+ * sunt semnalate abia la trimitere (nu certăm utilizatorul înainte să scrie).
+ */
+function checkIfFilled(field: Field) {
+    if (String(form[field] ?? '').trim()) {
+        check(field);
+    }
+}
+
 function submit() {
-    form.post('/checkout', { preserveScroll: true });
+    (Object.keys(rules) as Field[]).forEach(check);
+
+    if (form.hasErrors) {
+        focusFirstError();
+
+        return;
+    }
+
+    form.post('/checkout', { preserveScroll: true, onError: focusFirstError });
 }
 </script>
 
@@ -45,7 +87,9 @@ function submit() {
     <Head title="Finalizează comanda" />
 
     <ShopLayout>
-        <h1 class="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
+        <h1
+            class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
+        >
             Finalizează comanda
         </h1>
 
@@ -71,27 +115,39 @@ function submit() {
                             v-model="form.customer_name"
                             label="Nume și prenume"
                             autocomplete="name"
+                            required
                             :error="form.errors.customer_name"
+                            @blur="checkIfFilled('customer_name')"
                         />
                         <FormField
                             v-model="form.phone"
                             label="Telefon"
                             type="tel"
+                            inputmode="tel"
                             autocomplete="tel"
+                            placeholder="069 123 456"
+                            hint="Curierul te sună înainte de livrare."
+                            required
                             :error="form.errors.phone"
+                            @blur="checkIfFilled('phone')"
                         />
                         <FormField
                             v-model="form.address"
-                            label="Adresă (stradă, număr, apartament)"
+                            label="Adresă"
                             autocomplete="street-address"
+                            placeholder="str. Ștefan cel Mare 1, ap. 5"
                             class="sm:col-span-2"
+                            required
                             :error="form.errors.address"
+                            @blur="checkIfFilled('address')"
                         />
                         <FormField
                             v-model="form.city"
                             label="Oraș"
                             autocomplete="address-level2"
+                            required
                             :error="form.errors.city"
+                            @blur="checkIfFilled('city')"
                         />
                     </div>
                 </section>
@@ -157,10 +213,14 @@ function submit() {
                     <li
                         v-for="line in lines"
                         :key="line.product.id"
-                        class="flex justify-between gap-4 text-sm"
+                        class="flex items-center justify-between gap-3 text-sm"
                     >
-                        <span>
-                            {{ line.product.name }}
+                        <ProductImage
+                            :product="line.product"
+                            class="size-12 shrink-0 rounded-xs"
+                        />
+                        <span class="min-w-0 flex-1">
+                            {{ productName(line.product.name) }}
                             <span class="text-ink-muted"
                                 >× {{ line.quantity }}</span
                             >
@@ -177,13 +237,13 @@ function submit() {
                     :total="total"
                     :free-shipping-from="freeShippingFrom"
                 >
-                    <button
+                    <LoadingButton
                         type="submit"
-                        class="w-full press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                        :disabled="form.processing"
+                        class="w-full"
+                        :loading="form.processing"
                     >
                         Plasează comanda
-                    </button>
+                    </LoadingButton>
                 </CartSummary>
             </aside>
         </form>

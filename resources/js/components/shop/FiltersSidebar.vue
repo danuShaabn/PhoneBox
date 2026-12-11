@@ -56,7 +56,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     v-for="category in categories"
                     :key="category.id"
                     type="button"
-                    class="rounded-full px-3 py-1.5 text-sm font-medium transition"
+                    class="rounded-xs px-3 py-1.5 text-sm font-medium transition"
                     :class="
                         filters.category === category.slug
                             ? 'bg-accent text-on-accent'
@@ -108,7 +108,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     v-for="storage in storages"
                     :key="storage"
                     type="button"
-                    class="rounded-full border px-3 py-1.5 text-sm font-medium transition"
+                    class="rounded-xs border px-3 py-1.5 text-sm font-medium transition"
                     :class="
                         has(filters.storage, storage)
                             ? 'border-accent bg-accent text-on-accent'
@@ -131,7 +131,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     v-for="color in colors"
                     :key="color"
                     type="button"
-                    class="rounded-full border px-3 py-1.5 text-sm font-medium transition"
+                    class="rounded-xs border px-3 py-1.5 text-sm font-medium transition"
                     :class="
                         has(filters.color, color)
                             ? 'border-accent bg-accent text-on-accent'
@@ -187,7 +187,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
 
         <button
             type="button"
-            class="w-full rounded-full border border-ink/10 px-4 py-2.5 text-sm font-medium hover:bg-ink/5"
+            class="w-full rounded-xs border border-ink/10 px-4 py-2.5 text-sm font-medium hover:bg-ink/5"
             @click="$emit('reset')"
         >
             Resetează filtrele

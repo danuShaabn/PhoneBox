@@ -16,7 +16,9 @@ defineProps<{
     <Head title="Comenzile mele" />
 
     <ShopLayout>
-        <h1 class="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
+        <h1
+            class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
+        >
             Comenzile mele
         </h1>
 
@@ -51,10 +53,7 @@ defineProps<{
             title="Nu ai nicio comandă încă"
             text="După ce plasezi o comandă, o găsești aici împreună cu statusul ei."
         >
-            <Link
-                href="/produse"
-                class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
-            >
+            <Link href="/produse" class="btn btn-primary">
                 Vezi catalogul
             </Link>
         </EmptyState>

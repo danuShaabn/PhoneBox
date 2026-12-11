@@ -15,7 +15,9 @@ defineProps<{
     <Head title="Favoritele mele" />
 
     <ShopLayout>
-        <h1 class="text-4xl font-bold tracking-tight md:text-5xl">
+        <h1
+            class="border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
+        >
             Favoritele mele
         </h1>
         <p v-if="products.length" class="mt-2 mb-6 text-ink-muted">
@@ -40,10 +42,7 @@ defineProps<{
             title="Salvează produsele care-ți plac"
             text="Apasă pe inima de pe orice produs și îl găsești aici mai târziu."
         >
-            <Link
-                href="/produse"
-                class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
-            >
+            <Link href="/produse" class="btn btn-primary">
                 Vezi catalogul
             </Link>
         </EmptyState>

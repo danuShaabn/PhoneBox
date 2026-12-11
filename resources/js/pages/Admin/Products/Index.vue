@@ -45,7 +45,7 @@ function destroy(product: Product) {
         <template #actions>
             <Link
                 href="/admin/produse/create"
-                class="flex press items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
+                class="flex press items-center gap-2 rounded-xs bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
             >
                 <Plus class="size-4" /> Produs nou
             </Link>
@@ -56,7 +56,7 @@ function destroy(product: Product) {
             type="search"
             placeholder="Caută după nume..."
             aria-label="Caută produse"
-            class="mb-4 w-full max-w-sm rounded-full border border-ink/10 bg-tile px-4 py-2 text-sm outline-none focus:border-accent"
+            class="mb-4 w-full max-w-sm rounded-xs border border-ink/10 bg-tile px-4 py-2 text-sm outline-none focus:border-accent"
         />
 
         <div class="overflow-x-auto rounded-3xl bg-tile">
@@ -111,7 +111,7 @@ function destroy(product: Product) {
                         </td>
                         <td class="p-4">
                             <span
-                                class="rounded-full px-2.5 py-0.5 font-bold"
+                                class="rounded-xs px-2.5 py-0.5 font-bold"
                                 :class="
                                     product.stock === 0
                                         ? 'bg-rose text-rose-ink'
@@ -127,14 +127,14 @@ function destroy(product: Product) {
                             <div class="flex justify-end gap-1">
                                 <Link
                                     :href="`/admin/produse/${product.id}/edit`"
-                                    class="rounded-full p-2 hover:bg-ink/5"
+                                    class="rounded-xs p-2 hover:bg-ink/5"
                                     :aria-label="`Editează ${product.name}`"
                                 >
                                     <Pencil class="size-4" />
                                 </Link>
                                 <button
                                     type="button"
-                                    class="rounded-full p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
+                                    class="rounded-xs p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
                                     :aria-label="`Șterge ${product.name}`"
                                     @click="destroy(product)"
                                 >

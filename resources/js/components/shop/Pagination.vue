@@ -18,7 +18,7 @@ defineProps<{
             <Link
                 v-if="link.url"
                 :href="link.url"
-                class="min-w-10 rounded-full px-4 py-2 text-center text-sm font-medium transition"
+                class="flex min-h-11 min-w-11 items-center justify-center rounded-xs px-4 text-center text-sm font-medium transition"
                 :class="
                     link.active
                         ? 'bg-accent text-on-accent'
@@ -30,7 +30,7 @@ defineProps<{
             </Link>
             <span
                 v-else
-                class="min-w-10 rounded-full px-4 py-2 text-center text-sm text-ink-muted/50"
+                class="flex min-h-11 min-w-11 items-center justify-center rounded-xs px-4 text-center text-sm text-ink-muted/50"
                 v-html="link.label"
             />
         </template>

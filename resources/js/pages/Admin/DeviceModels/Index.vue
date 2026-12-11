@@ -4,6 +4,7 @@ import { Check, Pencil, Trash2, X } from 'lucide-vue-next';
 import { ref } from 'vue';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
 import type { Brand, DeviceModel } from '@/types';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 
 type ModelRow = DeviceModel & { brand?: Brand; products_count: number };
 
@@ -93,13 +94,13 @@ const inputClass =
                     {{ createForm.errors.name }}
                 </span>
             </label>
-            <button
+            <LoadingButton
                 type="submit"
-                class="press rounded-full bg-accent px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                :disabled="createForm.processing"
+                size="sm"
+                :loading="createForm.processing"
             >
                 Adaugă
-            </button>
+            </LoadingButton>
         </form>
 
         <ul class="divide-y divide-ink/5 rounded-3xl bg-tile">
@@ -129,7 +130,7 @@ const inputClass =
                     />
                     <button
                         type="button"
-                        class="rounded-full p-2 text-green-700 hover:bg-mint dark:text-green-400"
+                        class="rounded-xs p-2 text-green-700 hover:bg-mint dark:text-green-400"
                         aria-label="Salvează"
                         @click="save(model)"
                     >
@@ -137,7 +138,7 @@ const inputClass =
                     </button>
                     <button
                         type="button"
-                        class="rounded-full p-2 hover:bg-ink/5"
+                        class="rounded-xs p-2 hover:bg-ink/5"
                         aria-label="Renunță"
                         @click="editingId = null"
                     >
@@ -160,7 +161,7 @@ const inputClass =
                     </div>
                     <button
                         type="button"
-                        class="rounded-full p-2 hover:bg-ink/5"
+                        class="rounded-xs p-2 hover:bg-ink/5"
                         :aria-label="`Editează ${model.name}`"
                         @click="startEdit(model)"
                     >
@@ -168,7 +169,7 @@ const inputClass =
                     </button>
                     <button
                         type="button"
-                        class="rounded-full p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
+                        class="rounded-xs p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
                         :aria-label="`Șterge ${model.name}`"
                         @click="destroy(model)"
                     >

@@ -33,3 +33,11 @@ const dateFormatter = new Intl.DateTimeFormat('ro-MD', {
 export function formatDate(value: string): string {
     return dateFormatter.format(new Date(value));
 }
+
+/**
+ * „iPhone 16 Pro 256 GB” → numărul rămâne lipit de unitate (spațiu care nu se rupe),
+ * ca titlurile să nu se despartă urât pe rânduri („256 / GB”).
+ */
+export function productName(name: string): string {
+    return name.replace(/(\d) (GB|TB|W|mAh|m)\b/g, '$1 $2');
+}

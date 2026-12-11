@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import FormField from '@/components/shop/FormField.vue';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
+import {
+    email,
+    focusFirstError,
+    password,
+    phone,
+    required,
+    samePassword,
+} from '@/lib/validate';
 
 const form = useForm({
     name: '',
@@ -11,8 +20,49 @@ const form = useForm({
     password_confirmation: '',
 });
 
+type Field = 'name' | 'email' | 'phone' | 'password' | 'password_confirmation';
+
+const rules: Record<Field, () => string | null> = {
+    name: () => required(form.name, 'numele'),
+    email: () => email(form.email),
+    phone: () => phone(form.phone, true),
+    password: () => password(form.password),
+    password_confirmation: () =>
+        samePassword(form.password_confirmation, form.password),
+};
+
+/** Verifică un câmp. */
+function check(field: Field) {
+    const error = rules[field]();
+
+    if (error) {
+        form.setError(field, error);
+    } else {
+        form.clearErrors(field);
+    }
+}
+
+/**
+ * La ieșirea din câmp verificăm doar ce s-a completat; câmpurile goale
+ * sunt semnalate abia la trimitere (nu certăm utilizatorul înainte să scrie).
+ */
+function checkIfFilled(field: Field) {
+    if (String(form[field] ?? '').trim()) {
+        check(field);
+    }
+}
+
 function submit() {
+    (Object.keys(rules) as Field[]).forEach(check);
+
+    if (form.hasErrors) {
+        focusFirstError();
+
+        return;
+    }
+
     form.post('/inregistrare', {
+        onError: focusFirstError,
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 }
@@ -22,39 +72,58 @@ function submit() {
     <Head title="Înregistrare" />
 
     <ShopLayout>
-        <div class="mx-auto max-w-md rounded-3xl bg-tile p-6 md:p-8">
-            <h1 class="text-3xl font-bold tracking-tight">Creează un cont</h1>
+        <div
+            class="grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-[1fr_minmax(0,28rem)] md:gap-16"
+        >
+            <div>
+                <h1 class="text-5xl leading-none font-bold md:text-7xl">
+                    Creează un cont
+                </h1>
+                <p class="mt-6 max-w-sm text-lg text-ink-muted">
+                    Ai nevoie doar de nume, email și o parolă. Telefonul e
+                    opțional; îl completăm automat la comandă.
+                </p>
+            </div>
 
-            <form class="mt-6 space-y-4" @submit.prevent="submit">
+            <form class="space-y-5" novalidate @submit.prevent="submit">
                 <FormField
                     v-model="form.name"
-                    label="Nume"
+                    label="Nume și prenume"
                     autocomplete="name"
                     required
                     :error="form.errors.name"
+                    @blur="checkIfFilled('name')"
                 />
                 <FormField
                     v-model="form.email"
                     label="Email"
                     type="email"
+                    inputmode="email"
                     autocomplete="email"
+                    placeholder="nume@exemplu.md"
                     required
                     :error="form.errors.email"
+                    @blur="checkIfFilled('email')"
                 />
                 <FormField
                     v-model="form.phone"
                     label="Telefon (opțional)"
                     type="tel"
+                    inputmode="tel"
                     autocomplete="tel"
+                    placeholder="069 123 456"
                     :error="form.errors.phone"
+                    @blur="checkIfFilled('phone')"
                 />
                 <FormField
                     v-model="form.password"
                     label="Parolă"
                     type="password"
                     autocomplete="new-password"
+                    hint="Cel puțin 8 caractere."
                     required
                     :error="form.errors.password"
+                    @blur="checkIfFilled('password')"
                 />
                 <FormField
                     v-model="form.password_confirmation"
@@ -62,23 +131,28 @@ function submit() {
                     type="password"
                     autocomplete="new-password"
                     required
+                    :error="form.errors.password_confirmation"
+                    @blur="checkIfFilled('password_confirmation')"
                 />
 
-                <button
+                <LoadingButton
                     type="submit"
-                    class="w-full press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                    :disabled="form.processing"
+                    class="w-full"
+                    :loading="form.processing"
                 >
                     Creează contul
-                </button>
-            </form>
+                </LoadingButton>
 
-            <p class="mt-6 text-center text-sm text-ink-muted">
-                Ai deja cont?
-                <Link href="/login" class="font-medium text-accent"
-                    >Intră în cont</Link
-                >
-            </p>
+                <p class="border-t border-ink/10 pt-5 text-sm text-ink-muted">
+                    Ai deja cont?
+                    <Link
+                        href="/login"
+                        class="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                    >
+                        Intră în cont
+                    </Link>
+                </p>
+            </form>
         </div>
     </ShopLayout>
 </template>

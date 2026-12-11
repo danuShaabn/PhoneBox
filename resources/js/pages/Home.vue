@@ -8,7 +8,7 @@ import DealTile from '@/components/shop/DealTile.vue';
 import ProductCard from '@/components/shop/ProductCard.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
-import { formatPrice } from '@/lib/shop';
+import { formatPrice, productName } from '@/lib/shop';
 import type { Brand, Category, Product } from '@/types';
 
 type CategoryWithCover = Category & { cover: string | null };
@@ -67,7 +67,7 @@ defineProps<{
                         <h2
                             class="mt-2 text-3xl leading-[1.05] font-bold xl:text-5xl"
                         >
-                            {{ hero.name }}
+                            {{ productName(hero.name) }}
                         </h2>
                         <p
                             class="mt-3 line-clamp-2 text-ink-muted xl:line-clamp-3"
@@ -79,7 +79,7 @@ defineProps<{
                                 {{ formatPrice(hero.price) }}
                             </p>
                             <span
-                                class="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent"
+                                class="mt-3 inline-flex items-center gap-2 rounded-xs bg-accent px-5 py-2.5 text-sm font-medium text-on-accent"
                             >
                                 Vezi telefonul
                                 <ArrowRight
@@ -88,7 +88,11 @@ defineProps<{
                             </span>
                         </div>
                     </div>
-                    <ProductImage :product="hero" class="min-h-64 xl:h-full" />
+                    <!-- înălțime fixă până la xl, altfel poza pătrată ar crește cât lățimea plăcii -->
+                    <ProductImage
+                        :product="hero"
+                        class="h-64 sm:h-80 xl:h-full"
+                    />
                 </div>
             </BentoTile>
 
@@ -144,7 +148,7 @@ defineProps<{
 
         <section v-if="featured.length" class="mt-14">
             <div
-                class="mb-5 flex flex-wrap items-baseline justify-between gap-2"
+                class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-t-2 border-ink pt-4"
             >
                 <!-- titlu în două tonuri: numele secțiunii + o propoziție mai stinsă -->
                 <h2 class="text-2xl font-bold md:text-3xl">
@@ -162,7 +166,7 @@ defineProps<{
                     </Link>
                     <button
                         type="button"
-                        class="flex size-9 press items-center justify-center rounded-full bg-tile hover:bg-ink/5"
+                        class="flex size-9 press items-center justify-center rounded-xs bg-tile hover:bg-ink/5"
                         aria-label="Produsele anterioare"
                         @click="scrollRow(-1)"
                     >
@@ -170,7 +174,7 @@ defineProps<{
                     </button>
                     <button
                         type="button"
-                        class="flex size-9 press items-center justify-center rounded-full bg-tile hover:bg-ink/5"
+                        class="flex size-9 press items-center justify-center rounded-xs bg-tile hover:bg-ink/5"
                         aria-label="Produsele următoare"
                         @click="scrollRow(1)"
                     >
@@ -197,7 +201,7 @@ defineProps<{
 
         <section v-if="onSale.length" class="mt-10">
             <div
-                class="mb-5 flex flex-wrap items-baseline justify-between gap-2"
+                class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-t-2 border-ink pt-4"
             >
                 <h2 class="text-2xl font-bold md:text-3xl">
                     Reduceri.

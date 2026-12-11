@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { ref } from 'vue';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import { formatDate, formatPrice } from '@/lib/shop';
 import type { Order, OrderStatus, User } from '@/types';
@@ -12,7 +13,8 @@ const props = defineProps<{
     nextStatuses: { value: OrderStatus; label: string }[];
 }>();
 
-const processing = ref(false);
+/** Statusul în care se trece acum (butonul lui arată indicatorul de încărcare). */
+const processing = ref<OrderStatus | null>(null);
 
 function changeStatus(status: OrderStatus, label: string) {
     const warning =
@@ -31,8 +33,8 @@ function changeStatus(status: OrderStatus, label: string) {
         { status },
         {
             preserveScroll: true,
-            onStart: () => (processing.value = true),
-            onFinish: () => (processing.value = false),
+            onStart: () => (processing.value = status),
+            onFinish: () => (processing.value = null),
         },
     );
 }
@@ -168,21 +170,21 @@ function changeStatus(status: OrderStatus, label: string) {
 
                 <div v-if="nextStatuses.length" class="mt-6 space-y-2">
                     <p class="text-sm text-ink-muted">Schimbă statusul în:</p>
-                    <button
+                    <LoadingButton
                         v-for="next in nextStatuses"
                         :key="next.value"
-                        type="button"
-                        class="w-full rounded-full px-5 py-2.5 font-medium transition disabled:opacity-50"
-                        :class="
-                            next.value === 'cancelled'
-                                ? 'border border-rose-ink/30 text-rose-ink hover:bg-rose'
-                                : 'bg-accent text-on-accent hover:opacity-90'
+                        class="w-full"
+                        :variant="
+                            next.value === 'cancelled' ? 'danger' : 'primary'
                         "
-                        :disabled="processing"
+                        :loading="processing === next.value"
+                        :disabled="
+                            processing !== null && processing !== next.value
+                        "
                         @click="changeStatus(next.value, next.label)"
                     >
                         {{ next.label }}
-                    </button>
+                    </LoadingButton>
                 </div>
                 <p v-else class="mt-6 text-sm text-ink-muted">
                     Comanda e finalizată; statusul nu se mai poate schimba.

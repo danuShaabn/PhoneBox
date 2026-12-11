@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
-import { Check, ShoppingBag } from 'lucide-vue-next';
+import { ShoppingBag } from 'lucide-vue-next';
 import { ref } from 'vue';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
+import { useOptimistic } from '@/composables/useOptimistic';
 
 const props = withDefaults(
     defineProps<{
@@ -15,19 +17,30 @@ const props = withDefaults(
 );
 
 const page = usePage();
+const { pendingCart } = useOptimistic();
 const processing = ref(false);
 // după adăugare, butonul arată o bifă timp de o secundă (confirmare vizuală)
 const added = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 function add() {
+    const quantity = props.quantity;
+
     router.post(
         `/cos/${props.productId}`,
-        { quantity: props.quantity },
+        { quantity },
         {
             preserveScroll: true,
-            onStart: () => (processing.value = true),
-            onFinish: () => (processing.value = false),
+            onStart: () => {
+                processing.value = true;
+                // numărul din navbar crește imediat, fără să așteptăm serverul
+                pendingCart.value += quantity;
+            },
+            onFinish: () => {
+                processing.value = false;
+                // serverul a trimis numărul real (cartCount); renunțăm la estimare
+                pendingCart.value -= quantity;
+            },
             onSuccess: () => {
                 if (page.props.flash.error) {
                     return; // de exemplu „Avem doar 3 bucăți în stoc”: mesajul apare în toast
@@ -43,25 +56,20 @@ function add() {
 </script>
 
 <template>
-    <button
-        type="button"
-        :disabled="stock === 0 || processing"
-        class="flex press items-center justify-center gap-2 rounded-full font-medium disabled:cursor-not-allowed"
-        :class="[
-            compact ? 'px-3 py-2 text-sm' : 'px-6 py-3',
-            stock === 0
-                ? 'bg-ink/10 text-ink-muted'
-                : added
-                  ? 'bg-green-600 text-white'
-                  : 'bg-accent text-on-accent hover:opacity-90',
-        ]"
+    <LoadingButton
+        :variant="compact || stock === 0 ? 'outline' : 'primary'"
+        :size="compact ? 'sm' : 'md'"
+        :disabled="stock === 0"
+        :loading="processing"
+        :success="added"
+        success-text="Adăugat"
         @click="add"
     >
-        <Check v-if="added" :class="compact ? 'size-4' : 'size-5'" />
-        <ShoppingBag v-else :class="compact ? 'size-4' : 'size-5'" />
-        <template v-if="stock === 0">Stoc epuizat</template>
-        <template v-else-if="added">Adăugat</template>
+        <ShoppingBag :class="compact ? 'size-4' : 'size-5'" />
+        <template v-if="stock === 0">{{
+            compact ? 'Epuizat' : 'Stoc epuizat'
+        }}</template>
         <template v-else-if="compact">În coș</template>
         <template v-else>Adaugă în coș</template>
-    </button>
+    </LoadingButton>
 </template>

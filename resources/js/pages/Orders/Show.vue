@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
+import ProductImage from '@/components/shop/ProductImage.vue';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
 import { formatDate, formatPrice } from '@/lib/shop';
@@ -18,7 +19,7 @@ const justPlaced = Boolean(usePage().props.flash.success);
 
     <ShopLayout>
         <div class="mx-auto max-w-3xl space-y-6">
-            <section class="rounded-3xl bg-tile p-6 text-center md:p-10">
+            <section class="rounded-3xl bg-tile p-6 md:p-10">
                 <p
                     class="text-sm font-medium"
                     :class="
@@ -58,9 +59,18 @@ const justPlaced = Boolean(usePage().props.flash.success);
                     <li
                         v-for="item in order.items"
                         :key="item.id"
-                        class="flex items-center justify-between gap-4 py-3"
+                        class="flex items-center gap-4 py-3"
                     >
-                        <div>
+                        <ProductImage
+                            v-if="item.product"
+                            :product="item.product"
+                            class="size-14 shrink-0 rounded-xs"
+                        />
+                        <div
+                            v-else
+                            class="size-14 shrink-0 rounded-xs bg-well"
+                        />
+                        <div class="min-w-0 flex-1">
                             <Link
                                 v-if="item.product"
                                 :href="`/produse/${item.product.slug}`"
@@ -134,16 +144,10 @@ const justPlaced = Boolean(usePage().props.flash.success);
             </section>
 
             <div class="flex flex-wrap justify-center gap-3">
-                <Link
-                    href="/comenzi"
-                    class="rounded-full border border-ink/10 bg-tile px-6 py-3 font-medium hover:bg-ink/5"
-                >
+                <Link href="/comenzi" class="btn btn-secondary">
                     Comenzile mele
                 </Link>
-                <Link
-                    href="/produse"
-                    class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
-                >
+                <Link href="/produse" class="btn btn-primary">
                     Continuă cumpărăturile
                 </Link>
             </div>

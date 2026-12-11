@@ -90,7 +90,7 @@ const cards = [
                             {{ product.name }}
                         </Link>
                         <span
-                            class="shrink-0 rounded-full px-2.5 py-0.5 text-sm font-bold"
+                            class="shrink-0 rounded-xs px-2.5 py-0.5 text-sm font-bold"
                             :class="
                                 product.stock === 0
                                     ? 'bg-rose text-rose-ink'

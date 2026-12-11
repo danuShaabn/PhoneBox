@@ -2,6 +2,7 @@
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import FormField from '@/components/shop/FormField.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 
 // pagina e accesibilă doar logat, deci user nu e null aici
 const user = usePage().props.auth.user!;
@@ -35,7 +36,9 @@ function updatePassword() {
     <Head title="Profilul meu" />
 
     <ShopLayout>
-        <h1 class="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
+        <h1
+            class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
+        >
             Profilul meu
         </h1>
 
@@ -64,13 +67,14 @@ function updatePassword() {
                     type="tel"
                     :error="profile.errors.phone"
                 />
-                <button
+                <LoadingButton
                     type="submit"
-                    class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                    :disabled="profile.processing"
+                    :loading="profile.processing"
+                    :success="profile.recentlySuccessful"
+                    success-text="Salvat"
                 >
                     Salvează
-                </button>
+                </LoadingButton>
             </form>
 
             <form
@@ -98,13 +102,14 @@ function updatePassword() {
                     type="password"
                     autocomplete="new-password"
                 />
-                <button
+                <LoadingButton
                     type="submit"
-                    class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                    :disabled="password.processing"
+                    :loading="password.processing"
+                    :success="password.recentlySuccessful"
+                    success-text="Parola schimbată"
                 >
                     Schimbă parola
-                </button>
+                </LoadingButton>
             </form>
         </div>
     </ShopLayout>

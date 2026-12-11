@@ -23,11 +23,11 @@ function set(value: number) {
 
 <template>
     <div
-        class="inline-flex items-center rounded-full border border-ink/10 bg-tile"
+        class="inline-flex items-center rounded-xs border border-ink/10 bg-tile"
     >
         <button
             type="button"
-            class="press rounded-full p-2.5 hover:bg-ink/5 disabled:opacity-40"
+            class="press rounded-xs p-3.5 hover:bg-ink/5 disabled:opacity-40"
             aria-label="Scade cantitatea"
             :disabled="disabled || quantity <= 1"
             @click="set(quantity - 1)"
@@ -47,7 +47,7 @@ function set(value: number) {
         />
         <button
             type="button"
-            class="press rounded-full p-2.5 hover:bg-ink/5 disabled:opacity-40"
+            class="press rounded-xs p-3.5 hover:bg-ink/5 disabled:opacity-40"
             aria-label="Crește cantitatea"
             :disabled="disabled || quantity >= max"
             @click="set(quantity + 1)"

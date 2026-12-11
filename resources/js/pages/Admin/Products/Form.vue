@@ -5,6 +5,7 @@ import { computed, ref } from 'vue';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
 import FormField from '@/components/shop/FormField.vue';
 import type { Brand, Category, DeviceModel, Product } from '@/types';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 
 /** Formularul comun pentru „Produs nou” (product = null) și „Editează produsul”. */
 const props = defineProps<{
@@ -281,7 +282,7 @@ const inputClass =
                         <h2 class="text-xl font-bold">Specificații</h2>
                         <button
                             type="button"
-                            class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-accent hover:bg-lavender"
+                            class="flex items-center gap-1 rounded-xs px-3 py-1.5 text-sm font-medium text-accent hover:bg-lavender"
                             @click="addSpec"
                         >
                             <Plus class="size-4" /> Adaugă
@@ -309,7 +310,7 @@ const inputClass =
                         />
                         <button
                             type="button"
-                            class="shrink-0 rounded-full p-2.5 text-ink-muted hover:bg-rose hover:text-rose-ink"
+                            class="shrink-0 rounded-xs p-2.5 text-ink-muted hover:bg-rose hover:text-rose-ink"
                             aria-label="Șterge specificația"
                             @click="form.specs.splice(index, 1)"
                         >
@@ -338,7 +339,7 @@ const inputClass =
                         <button
                             v-if="preview"
                             type="button"
-                            class="absolute top-2 right-2 rounded-full bg-tile p-2 shadow hover:bg-rose hover:text-rose-ink"
+                            class="absolute top-2 right-2 rounded-xs bg-tile p-2 shadow hover:bg-rose hover:text-rose-ink"
                             aria-label="Elimină imaginea"
                             @click="removeImage"
                         >
@@ -348,7 +349,7 @@ const inputClass =
                     <input
                         type="file"
                         accept="image/*"
-                        class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-lavender file:px-4 file:py-2 file:font-medium file:text-accent"
+                        class="block w-full text-sm file:mr-3 file:rounded-xs file:border-0 file:bg-lavender file:px-4 file:py-2 file:font-medium file:text-accent"
                         @change="onImageChange"
                     />
                     <p class="text-xs text-ink-muted">
@@ -392,17 +393,14 @@ const inputClass =
                 </section>
 
                 <div class="flex gap-3">
-                    <button
+                    <LoadingButton
                         type="submit"
-                        class="flex-1 press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                        :disabled="form.processing"
+                        class="flex-1"
+                        :loading="form.processing"
                     >
                         {{ isEdit ? 'Salvează' : 'Adaugă produsul' }}
-                    </button>
-                    <Link
-                        href="/admin/produse"
-                        class="rounded-full border border-ink/10 bg-tile px-6 py-3 font-medium hover:bg-ink/5"
-                    >
+                    </LoadingButton>
+                    <Link href="/admin/produse" class="btn btn-secondary">
                         Renunță
                     </Link>
                 </div>

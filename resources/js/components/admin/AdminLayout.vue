@@ -11,13 +11,17 @@ import {
 } from 'lucide-vue-next';
 import FlashToast from '@/components/shop/FlashToast.vue';
 import Logo from '@/components/shop/Logo.vue';
+import OfflineBanner from '@/components/shop/OfflineBanner.vue';
+import PageSkeleton from '@/components/shop/skeletons/PageSkeleton.vue';
 import ThemeToggle from '@/components/shop/ThemeToggle.vue';
+import { useNavigation } from '@/composables/useNavigation';
 
 defineProps<{
     title: string;
 }>();
 
 const page = usePage();
+const { pendingPath } = useNavigation();
 
 const links = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
@@ -76,13 +80,21 @@ function isActive(link: { href: string; exact?: boolean }) {
         </aside>
 
         <main class="min-w-0 flex-1 p-4 md:p-8">
-            <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-                <h1 class="text-3xl font-bold tracking-tight">{{ title }}</h1>
-                <slot name="actions" />
+            <PageSkeleton v-if="pendingPath" :path="pendingPath" />
+            <div v-else class="animate-fade-in">
+                <div
+                    class="mb-6 flex flex-wrap items-center justify-between gap-4"
+                >
+                    <h1 class="text-3xl font-bold tracking-tight">
+                        {{ title }}
+                    </h1>
+                    <slot name="actions" />
+                </div>
+                <slot />
             </div>
-            <slot />
         </main>
 
         <FlashToast />
+        <OfflineBanner />
     </div>
 </template>

@@ -1,42 +1,92 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Trash2 } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { computed, reactive } from 'vue';
 import CartSummary from '@/components/shop/CartSummary.vue';
 import EmptyState from '@/components/shop/EmptyState.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import QuantityInput from '@/components/shop/QuantityInput.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
-import { formatPrice } from '@/lib/shop';
+import { useOptimistic } from '@/composables/useOptimistic';
+import { formatPrice, productName } from '@/lib/shop';
 import type { CartLine } from '@/types';
 
-defineProps<{
+const props = defineProps<{
     lines: CartLine[];
     subtotal: number;
     shipping: number;
     total: number;
     freeShippingFrom: number;
+    shippingCost: number;
 }>();
 
-/** Id-ul produsului care se actualizează acum (butoanele lui sunt blocate). */
-const busy = ref<number | null>(null);
+/*
+ * Actualizări optimiste: cantitatea, totalurile și ștergerea se văd imediat,
+ * iar serverul confirmă după. La final (reușit sau nu) contează iar datele de la server.
+ */
+const localQuantity = reactive<Record<number, number>>({});
+const removed = reactive(new Set<number>());
+const { pendingCart } = useOptimistic();
 
-const options = (productId: number) => ({
-    preserveScroll: true,
-    onStart: () => (busy.value = productId),
-    onFinish: () => (busy.value = null),
-});
+const visibleLines = computed(() =>
+    props.lines
+        .filter((line) => !removed.has(line.product.id))
+        .map((line) => {
+            const quantity = localQuantity[line.product.id] ?? line.quantity;
+
+            return {
+                ...line,
+                quantity,
+                line_total: line.product.price * quantity,
+            };
+        }),
+);
+
+// aceleași reguli ca în CartService: livrare gratuită de la prag, altfel costul fix
+const subtotal = computed(() =>
+    visibleLines.value.reduce((sum, line) => sum + line.line_total, 0),
+);
+const shipping = computed(() =>
+    subtotal.value === 0 || subtotal.value >= props.freeShippingFrom
+        ? 0
+        : props.shippingCost,
+);
+const total = computed(() => subtotal.value + shipping.value);
 
 function updateQuantity(line: CartLine, quantity: number) {
+    const id = line.product.id;
+    const delta = quantity - (localQuantity[id] ?? line.quantity);
+
+    localQuantity[id] = quantity;
+    pendingCart.value += delta;
+
     router.patch(
-        `/cos/${line.product.id}`,
+        `/cos/${id}`,
         { quantity },
-        options(line.product.id),
+        {
+            preserveScroll: true,
+            onFinish: () => {
+                pendingCart.value -= delta;
+                delete localQuantity[id];
+            },
+        },
     );
 }
 
 function remove(line: CartLine) {
-    router.delete(`/cos/${line.product.id}`, options(line.product.id));
+    const id = line.product.id;
+    const quantity = localQuantity[id] ?? line.quantity;
+
+    removed.add(id);
+    pendingCart.value -= quantity;
+
+    router.delete(`/cos/${id}`, {
+        preserveScroll: true,
+        onFinish: () => {
+            pendingCart.value += quantity;
+            removed.delete(id);
+        },
+    });
 }
 </script>
 
@@ -44,17 +94,25 @@ function remove(line: CartLine) {
     <Head title="Coșul meu" />
 
     <ShopLayout>
-        <h1 class="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
+        <h1
+            class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
+        >
             Coșul meu
         </h1>
 
         <div
-            v-if="lines.length"
+            v-if="visibleLines.length"
             class="grid items-start gap-6 lg:grid-cols-[1fr_380px]"
         >
-            <ul class="space-y-4">
+            <!-- rândul scos din coș dispare cu o animație scurtă -->
+            <TransitionGroup
+                tag="ul"
+                class="space-y-4"
+                leave-active-class="transition duration-200 ease-out-soft"
+                leave-to-class="translate-x-4 opacity-0"
+            >
                 <li
-                    v-for="line in lines"
+                    v-for="line in visibleLines"
                     :key="line.product.id"
                     class="flex gap-4 rounded-3xl bg-tile p-4"
                 >
@@ -81,7 +139,7 @@ function remove(line: CartLine) {
                                 :href="`/produse/${line.product.slug}`"
                                 class="font-medium hover:text-accent"
                             >
-                                {{ line.product.name }}
+                                {{ productName(line.product.name) }}
                             </Link>
                             <p class="mt-1 text-sm text-ink-muted">
                                 {{ formatPrice(line.product.price) }} / buc.
@@ -91,7 +149,6 @@ function remove(line: CartLine) {
                         <QuantityInput
                             :model-value="line.quantity"
                             :max="line.product.stock"
-                            :disabled="busy === line.product.id"
                             @update:model-value="
                                 (quantity) => updateQuantity(line, quantity)
                             "
@@ -103,16 +160,15 @@ function remove(line: CartLine) {
 
                         <button
                             type="button"
-                            class="self-start rounded-full p-2 text-ink-muted hover:bg-rose hover:text-rose-ink sm:self-center"
+                            class="press self-start rounded-xs p-3 text-ink-muted hover:bg-rose hover:text-rose-ink sm:self-center"
                             :aria-label="`Scoate ${line.product.name} din coș`"
-                            :disabled="busy === line.product.id"
                             @click="remove(line)"
                         >
                             <Trash2 class="size-5" />
                         </button>
                     </div>
                 </li>
-            </ul>
+            </TransitionGroup>
 
             <aside class="lg:sticky lg:top-24">
                 <CartSummary
@@ -121,10 +177,7 @@ function remove(line: CartLine) {
                     :total="total"
                     :free-shipping-from="freeShippingFrom"
                 >
-                    <Link
-                        href="/checkout"
-                        class="block press rounded-full bg-accent px-6 py-3 text-center font-medium text-on-accent hover:opacity-90"
-                    >
+                    <Link href="/checkout" class="btn block w-full btn-primary">
                         Finalizează comanda
                     </Link>
                     <Link
@@ -142,10 +195,7 @@ function remove(line: CartLine) {
             title="Coșul tău e gol"
             text="Adaugă produse din catalog și le găsești aici."
         >
-            <Link
-                href="/produse"
-                class="press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90"
-            >
+            <Link href="/produse" class="btn btn-primary">
                 Vezi catalogul
             </Link>
         </EmptyState>

@@ -21,7 +21,7 @@ defineProps<{
         <nav class="mb-4 flex flex-wrap gap-2" aria-label="Filtru după status">
             <Link
                 href="/admin/comenzi"
-                class="rounded-full px-4 py-2 text-sm font-medium"
+                class="rounded-xs px-4 py-2 text-sm font-medium"
                 :class="
                     !status
                         ? 'bg-accent text-on-accent'
@@ -34,7 +34,7 @@ defineProps<{
                 v-for="option in statuses"
                 :key="option.value"
                 :href="`/admin/comenzi?status=${option.value}`"
-                class="rounded-full px-4 py-2 text-sm font-medium"
+                class="rounded-xs px-4 py-2 text-sm font-medium"
                 :class="
                     status === option.value
                         ? 'bg-accent text-on-accent'

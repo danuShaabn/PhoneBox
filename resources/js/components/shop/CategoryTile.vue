@@ -31,7 +31,7 @@ defineProps<{
                 </p>
             </div>
             <span
-                class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0b0b0b] transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
+                class="flex size-9 shrink-0 items-center justify-center rounded-xs bg-white text-[#0b0b0b] transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
             >
                 <ArrowRight class="size-4" />
             </span>

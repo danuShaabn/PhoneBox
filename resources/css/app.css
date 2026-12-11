@@ -4,10 +4,10 @@
 @source '../../storage/framework/views/*.php';
 
 @theme inline {
-    --font-display:
-        'Instrument Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+    /* stil elvețian: o singură familie grotescă; ierarhia vine din mărime și greutate */
+    --font-display: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
     --font-sans:
-        'Plus Jakarta Sans', Inter, system-ui, ui-sans-serif, sans-serif,
+        'Instrument Sans', 'Helvetica Neue', Arial, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 }
@@ -66,6 +66,17 @@
     color-scheme: dark;
 }
 
+/*
+ * Colțuri aproape drepte (stil elvețian). Suprascriem razele din Tailwind,
+ * așa că toate plăcile și cardurile se schimbă dintr-un singur loc.
+ */
+@theme {
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.25rem;
+    --radius-2xl: 0.25rem;
+    --radius-3xl: 0.375rem;
+}
+
 @theme inline {
     --color-page: var(--page);
     --color-tile: var(--tile);
@@ -89,6 +100,29 @@
 
 body {
     @apply bg-page text-ink;
+    /* plasă de siguranță: nimic nu poate crea scroll orizontal pe pagină
+       (clip, nu hidden, ca să meargă în continuare header-ul sticky) */
+    overflow-x: clip;
+}
+
+/*
+ * Pe telefon, câmpurile au cel puțin 16px: sub această mărime, Safari pe iPhone
+ * face zoom la tap în câmp, iar pagina începe să se miște stânga-dreapta.
+ */
+/* pe ecrane tactile folosim pull-to-refresh-ul nostru, nu pe cel al browserului */
+@media (pointer: coarse) {
+    html,
+    body {
+        overscroll-behavior-y: contain;
+    }
+}
+
+@media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
 }
 
 /* titlurile folosesc fontul de afișare, puțin mai strâns */
@@ -96,7 +130,24 @@ h1,
 h2,
 h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    /* titlurile se rup pe rânduri echilibrate, fără un cuvânt singur pe ultimul rând */
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+/* focus vizibil la navigarea cu tastatura (nu apare la click cu mouse-ul) */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* cifre de aceeași lățime: prețurile și cantitățile se aliniază în liste */
+body {
+    font-variant-numeric: tabular-nums;
 }
 
 /*
@@ -112,6 +163,24 @@ h3 {
     --animate-pop: pop 350ms var(--ease-out-soft);
     /* numărul din coș / favorite sare când se schimbă */
     --animate-bump: bump 300ms var(--ease-out-soft);
+    /* meniuri care se deschid: cresc ușor din colțul lor */
+    --animate-menu: menu 160ms var(--ease-out-soft) both;
+
+    @keyframes menu {
+        from {
+            opacity: 0;
+            transform: scale(0.96) translateY(-4px);
+        }
+    }
+
+    /* apariție simplă (skeleton, pagini) */
+    --animate-fade-in: fade-in 200ms var(--ease-out-soft) both;
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+    }
 
     @keyframes rise {
         from {
@@ -173,6 +242,81 @@ h3 {
 }
 .stagger > :nth-child(n + 12) {
     animation-delay: 440ms;
+}
+
+/*
+ * Skeleton: un bloc gri peste care trece o lumină ușoară.
+ * Lumina e un pseudo-element mișcat cu transform (ieftin pentru browser).
+ */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--well);
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--tile) 55%, transparent),
+        transparent
+    );
+    animation: shimmer 1.4s var(--ease-out-soft) infinite;
+}
+
+@keyframes shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/*
+ * Butoanele site-ului (design system): `btn` + o variantă.
+ * - btn-primary: acțiunea principală a paginii (una singură pe ecran, ideal)
+ * - btn-secondary: acțiuni secundare
+ */
+@utility btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 2px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition-property:
+        transform, scale, background-color, border-color, color, opacity;
+    transition-duration: 150ms;
+
+    &:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+}
+
+@utility btn-primary {
+    background-color: var(--accent);
+    color: var(--on-accent);
+
+    @media (hover: hover) {
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+}
+
+@utility btn-secondary {
+    border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+    background-color: var(--tile);
+    color: var(--ink);
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: color-mix(in srgb, var(--ink) 5%, var(--tile));
+        }
+    }
 }
 
 /* butoanele se apasă puțin la click (feedback tactil) */

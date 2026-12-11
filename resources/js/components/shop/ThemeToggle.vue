@@ -22,7 +22,7 @@ const current = computed(() => options[appearance.value]);
     <!-- un click trece prin: luminoasă → întunecată → a sistemului -->
     <button
         type="button"
-        class="press rounded-full p-2.5 hover:bg-ink/5"
+        class="press rounded-xs p-3 hover:bg-ink/5"
         :aria-label="`${current.label} (apasă ca să schimbi)`"
         :title="current.label"
         @click="setAppearance(current.next)"

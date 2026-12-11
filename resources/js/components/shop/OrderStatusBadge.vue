@@ -18,7 +18,7 @@ const colors: Record<OrderStatus, string> = {
 
 <template>
     <span
-        class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold"
+        class="inline-flex items-center gap-1.5 rounded-xs px-3 py-1 text-sm font-bold"
         :class="colors[status]"
     >
         <span class="size-1.5 rounded-full bg-current" />

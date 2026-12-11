@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 import BentoTile from '@/components/shop/BentoTile.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
-import { formatPrice } from '@/lib/shop';
+import { formatPrice, productName } from '@/lib/shop';
 import type { Product } from '@/types';
 
 defineProps<{
@@ -70,7 +70,7 @@ onUnmounted(() => clearInterval(timer));
             </div>
 
             <h3 class="mt-2 line-clamp-2 text-2xl font-bold">
-                {{ product.name }}
+                {{ productName(product.name) }}
             </h3>
 
             <div
@@ -95,7 +95,7 @@ onUnmounted(() => clearInterval(timer));
                 </div>
                 <Link
                     :href="`/produse/${product.slug}`"
-                    class="press rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#0b0b0b] hover:bg-white/90"
+                    class="press rounded-xs bg-white px-5 py-2.5 text-sm font-medium text-[#0b0b0b] hover:bg-white/90"
                 >
                     Vezi oferta
                 </Link>

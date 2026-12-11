@@ -19,6 +19,7 @@ class CartController extends Controller
             'shipping' => $cart->shipping(),
             'total' => $cart->total(),
             'freeShippingFrom' => CartService::FREE_SHIPPING_FROM,
+            'shippingCost' => CartService::SHIPPING_COST,
         ]);
     }
 

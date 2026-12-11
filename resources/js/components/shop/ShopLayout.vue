@@ -10,15 +10,67 @@ import {
     ShoppingBag,
     User,
 } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import FlashToast from '@/components/shop/FlashToast.vue';
 import Logo from '@/components/shop/Logo.vue';
+import PageSkeleton from '@/components/shop/skeletons/PageSkeleton.vue';
+import OfflineBanner from '@/components/shop/OfflineBanner.vue';
+import PullToRefresh from '@/components/shop/PullToRefresh.vue';
 import ThemeToggle from '@/components/shop/ThemeToggle.vue';
+import { useNavigation } from '@/composables/useNavigation';
+import { useOptimistic } from '@/composables/useOptimistic';
 
 const page = usePage();
+// pagina spre care se navighează (cât se încarcă), ca să-i arătăm scheletul
+const { pendingPath } = useNavigation();
 const user = computed(() => page.props.auth.user);
-const favoritesCount = computed(() => page.props.favoriteIds.length);
-const cartCount = computed(() => page.props.cartCount);
+const { pendingCart, favoriteOverrides } = useOptimistic();
+
+// numerele din navbar includ și schimbările încă neconfirmate de server (optimist)
+const favoritesCount = computed(() => {
+    const ids = new Set(page.props.favoriteIds);
+
+    for (const [id, isFavorite] of Object.entries(favoriteOverrides.value)) {
+        if (isFavorite) {
+            ids.add(Number(id));
+        } else {
+            ids.delete(Number(id));
+        }
+    }
+
+    return ids.size;
+});
+const onCatalog = computed(() => page.url.split('?')[0] === '/produse');
+const cartCount = computed(() => page.props.cartCount + pendingCart.value);
+
+// meniul contului (<details>) se închide și la click în afara lui sau la Escape
+const accountMenu = ref<HTMLDetailsElement | null>(null);
+
+function closeMenu(event: Event) {
+    const menu = accountMenu.value;
+
+    if (!menu?.open) {
+        return;
+    }
+
+    if (
+        event instanceof KeyboardEvent
+            ? event.key === 'Escape'
+            : !menu.contains(event.target as Node)
+    ) {
+        menu.open = false;
+    }
+}
+
+onMounted(() => {
+    document.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', closeMenu);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', closeMenu);
+    document.removeEventListener('keydown', closeMenu);
+});
 
 // câmpul de căutare din navbar trimite la catalog cu ?q=...
 const search = ref('');
@@ -40,7 +92,9 @@ function submitSearch() {
                     <Logo />
                 </Link>
 
+                <!-- pe /produse pagina are propria căutare (live), deci nu o dublăm aici -->
                 <form
+                    v-if="!onCatalog"
                     class="order-last w-full md:order-none md:ml-4 md:w-auto md:flex-1"
                     role="search"
                     @submit.prevent="submitSearch"
@@ -54,7 +108,7 @@ function submitSearch() {
                             v-model="search"
                             type="search"
                             placeholder="Caută telefoane și accesorii..."
-                            class="w-full rounded-full border border-ink/10 bg-tile py-2.5 pr-4 pl-10 text-sm outline-none focus:border-accent"
+                            class="w-full rounded-xs border border-ink/10 bg-tile py-2.5 pr-4 pl-10 text-sm outline-none focus:border-accent"
                         />
                     </label>
                 </form>
@@ -65,7 +119,7 @@ function submitSearch() {
                     <!-- pe telefon ajung logo-ul și căutarea; „Catalog” apare de la tabletă în sus -->
                     <Link
                         href="/produse"
-                        class="hidden rounded-full px-4 py-2 hover:bg-ink/5 sm:block"
+                        class="hidden rounded-xs px-4 py-2 hover:bg-ink/5 sm:block"
                     >
                         Catalog
                     </Link>
@@ -75,7 +129,7 @@ function submitSearch() {
                     <!-- pentru vizitatori, /favorite trimite la login -->
                     <Link
                         href="/favorite"
-                        class="relative rounded-full p-2.5 hover:bg-ink/5"
+                        class="relative rounded-xs p-3 hover:bg-ink/5"
                         aria-label="Favorite"
                     >
                         <Heart class="size-5" />
@@ -90,7 +144,7 @@ function submitSearch() {
 
                     <Link
                         href="/cos"
-                        class="relative rounded-full p-2.5 hover:bg-ink/5"
+                        class="relative rounded-xs p-3 hover:bg-ink/5"
                         aria-label="Coș"
                     >
                         <ShoppingBag class="size-5" />
@@ -108,24 +162,25 @@ function submitSearch() {
                             v-if="user.is_admin"
                             href="/admin"
                             aria-label="Admin"
-                            class="flex items-center gap-1 rounded-full p-2.5 hover:bg-ink/5 sm:px-4 sm:py-2"
+                            class="flex items-center gap-1 rounded-xs p-3 hover:bg-ink/5 sm:px-4 sm:py-2"
                         >
                             <ShieldUser class="size-4" />
                             <span class="hidden sm:inline">Admin</span>
                         </Link>
 
-                        <!-- meniul contului: <details> se deschide/închide singur, fără JavaScript -->
-                        <details class="group relative">
+                        <!-- meniul contului: <details> se deschide/închide singur la click -->
+                        <details ref="accountMenu" class="group relative">
                             <summary
-                                class="flex cursor-pointer list-none items-center gap-2 rounded-full p-2.5 hover:bg-ink/5 sm:px-4 sm:py-2"
+                                class="flex cursor-pointer list-none items-center gap-2 rounded-xs p-3 hover:bg-ink/5 sm:px-4 sm:py-2"
                             >
                                 <User class="size-4" />
                                 <span class="hidden sm:inline">{{
                                     user.name
                                 }}</span>
                             </summary>
+                            <!-- se deschide dinspre colțul din dreapta-sus (scale + fade) -->
                             <div
-                                class="absolute right-0 mt-2 w-52 rounded-2xl border border-ink/5 bg-tile p-2 shadow-lg"
+                                class="absolute right-0 z-40 mt-2 w-52 origin-top-right animate-menu rounded-2xl border border-ink/5 bg-tile p-2 shadow-lg"
                             >
                                 <Link
                                     href="/profil"
@@ -160,13 +215,13 @@ function submitSearch() {
                     <template v-else>
                         <Link
                             href="/login"
-                            class="rounded-full px-4 py-2 hover:bg-ink/5"
+                            class="rounded-xs px-4 py-2 hover:bg-ink/5"
                         >
                             Intră în cont
                         </Link>
                         <Link
                             href="/inregistrare"
-                            class="hidden press rounded-full bg-accent px-4 py-2 text-on-accent hover:opacity-90 sm:block"
+                            class="hidden press rounded-xs bg-accent px-4 py-2 text-on-accent hover:opacity-90 sm:block"
                         >
                             Înregistrare
                         </Link>
@@ -176,7 +231,11 @@ function submitSearch() {
         </header>
 
         <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:py-8">
-            <slot />
+            <PageSkeleton v-if="pendingPath" :path="pendingPath" />
+            <!-- conținutul paginii apare cu un fade scurt la fiecare navigare -->
+            <div v-else :key="page.url.split('?')[0]" class="animate-fade-in">
+                <slot />
+            </div>
         </main>
 
         <footer class="border-t border-ink/5 py-8 text-sm text-ink-muted">
@@ -192,5 +251,7 @@ function submitSearch() {
         </footer>
 
         <FlashToast />
+        <PullToRefresh />
+        <OfflineBanner />
     </div>
 </template>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
 import { Heart } from 'lucide-vue-next';
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
+import { useOptimistic } from '@/composables/useOptimistic';
 
 const props = defineProps<{
     productId: number;
@@ -10,35 +11,47 @@ const props = defineProps<{
 }>();
 
 const page = usePage();
-const processing = ref(false);
-
-// serverul trimite la fiecare pagină lista de id-uri favorite (shared prop)
-const isFavorite = computed(() =>
-    page.props.favoriteIds.includes(props.productId),
-);
-
-// când produsul devine favorit, inima „bate” o dată
-const popping = ref(false);
-
-watch(isFavorite, (value) => {
-    if (value) {
-        popping.value = true;
-        setTimeout(() => (popping.value = false), 350);
-    }
-});
+const { favoriteOverrides } = useOptimistic();
 
 /**
- * Trimite cererea la server. Dacă vizitatorul nu e logat, middleware-ul `auth`
- * îl redirecționează la /login, iar după login revine pe pagina pe care era.
+ * Starea afișată: întâi schimbarea locală (optimistă), altfel ce a trimis serverul
+ * în lista de favorite (shared prop).
+ */
+const isFavorite = computed(
+    () =>
+        favoriteOverrides.value[props.productId] ??
+        page.props.favoriteIds.includes(props.productId),
+);
+
+// inima „bate” o dată când produsul devine favorit
+const popping = ref(false);
+
+/**
+ * Inima se schimbă imediat la click; serverul confirmă după.
+ * Dacă vizitatorul nu e logat, middleware-ul `auth` îl trimite la /login,
+ * iar după login revine pe pagina pe care era.
  */
 function toggle() {
+    const next = !isFavorite.value;
+
+    if (page.props.auth.user) {
+        favoriteOverrides.value[props.productId] = next;
+
+        if (next) {
+            popping.value = true;
+            setTimeout(() => (popping.value = false), 350);
+        }
+    }
+
     router.post(
         `/favorite/${props.productId}`,
         {},
         {
             preserveScroll: true,
-            onStart: () => (processing.value = true),
-            onFinish: () => (processing.value = false),
+            // la final (reușit sau nu) contează din nou lista reală de la server
+            onFinish: () => {
+                delete favoriteOverrides.value[props.productId];
+            },
         },
     );
 }
@@ -49,12 +62,11 @@ function toggle() {
         type="button"
         :aria-pressed="isFavorite"
         :aria-label="isFavorite ? 'Scoate din favorite' : 'Adaugă la favorite'"
-        :disabled="processing"
-        class="flex press items-center justify-center gap-2 rounded-full hover:scale-110 disabled:opacity-60"
+        class="flex press items-center justify-center gap-2 rounded-xs hover:scale-110"
         :class="
             withLabel
                 ? 'border border-ink/10 bg-tile px-5 py-3 font-medium hover:scale-100 hover:bg-ink/5'
-                : 'size-10 bg-tile/90 backdrop-blur'
+                : 'size-11 bg-tile/90 backdrop-blur'
         "
         @click="toggle"
     >

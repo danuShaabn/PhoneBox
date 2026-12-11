@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import FormField from '@/components/shop/FormField.vue';
+import LoadingButton from '@/components/shop/LoadingButton.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
+import { email, focusFirstError, required } from '@/lib/validate';
 
 const form = useForm({
     email: '',
@@ -9,8 +11,44 @@ const form = useForm({
     remember: false,
 });
 
+type Field = 'email' | 'password';
+
+/** Verifică un câmp. */
+function check(field: Field) {
+    const error =
+        field === 'email'
+            ? email(form.email)
+            : required(form.password, 'parola');
+
+    if (error) {
+        form.setError(field, error);
+    } else {
+        form.clearErrors(field);
+    }
+}
+
+/**
+ * La ieșirea din câmp verificăm doar ce s-a completat; câmpurile goale
+ * sunt semnalate abia la trimitere (nu certăm utilizatorul înainte să scrie).
+ */
+function checkIfFilled(field: Field) {
+    if (String(form[field] ?? '').trim()) {
+        check(field);
+    }
+}
+
 function submit() {
+    check('email');
+    check('password');
+
+    if (form.hasErrors) {
+        focusFirstError();
+
+        return;
+    }
+
     form.post('/login', {
+        onError: focusFirstError,
         onFinish: () => form.reset('password'),
     });
 }
@@ -20,20 +58,31 @@ function submit() {
     <Head title="Intră în cont" />
 
     <ShopLayout>
-        <div class="mx-auto max-w-md rounded-3xl bg-tile p-6 md:p-8">
-            <h1 class="text-3xl font-bold tracking-tight">Intră în cont</h1>
-            <p class="mt-2 text-ink-muted">
-                Ca să salvezi favorite și să plasezi comenzi.
-            </p>
+        <!-- grilă asimetrică: titlul în stânga, formularul în dreapta -->
+        <div
+            class="grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-[1fr_minmax(0,28rem)] md:gap-16"
+        >
+            <div>
+                <h1 class="text-5xl leading-none font-bold md:text-7xl">
+                    Intră în cont
+                </h1>
+                <p class="mt-6 max-w-sm text-lg text-ink-muted">
+                    Cu un cont îți salvezi produsele favorite, plasezi comenzi
+                    și le urmărești statusul.
+                </p>
+            </div>
 
-            <form class="mt-6 space-y-4" @submit.prevent="submit">
+            <form class="space-y-5" novalidate @submit.prevent="submit">
                 <FormField
                     v-model="form.email"
                     label="Email"
                     type="email"
+                    inputmode="email"
                     autocomplete="email"
+                    placeholder="nume@exemplu.md"
                     required
                     :error="form.errors.email"
+                    @blur="checkIfFilled('email')"
                 />
                 <FormField
                     v-model="form.password"
@@ -42,6 +91,7 @@ function submit() {
                     autocomplete="current-password"
                     required
                     :error="form.errors.password"
+                    @blur="checkIfFilled('password')"
                 />
 
                 <label class="flex items-center gap-2 text-sm">
@@ -50,24 +100,27 @@ function submit() {
                         type="checkbox"
                         class="size-4 accent-accent"
                     />
-                    Ține-mă minte
+                    Ține-mă minte pe acest dispozitiv
                 </label>
 
-                <button
+                <LoadingButton
                     type="submit"
-                    class="w-full press rounded-full bg-accent px-6 py-3 font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
-                    :disabled="form.processing"
+                    class="w-full"
+                    :loading="form.processing"
                 >
                     Intră în cont
-                </button>
-            </form>
+                </LoadingButton>
 
-            <p class="mt-6 text-center text-sm text-ink-muted">
-                Nu ai cont?
-                <Link href="/inregistrare" class="font-medium text-accent"
-                    >Înregistrează-te</Link
-                >
-            </p>
+                <p class="border-t border-ink/10 pt-5 text-sm text-ink-muted">
+                    Nu ai cont?
+                    <Link
+                        href="/inregistrare"
+                        class="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                    >
+                        Creează un cont
+                    </Link>
+                </p>
+            </form>
         </div>
     </ShopLayout>
 </template>

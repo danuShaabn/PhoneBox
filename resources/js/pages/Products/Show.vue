@@ -10,7 +10,7 @@ import ProductImage from '@/components/shop/ProductImage.vue';
 import QuantityInput from '@/components/shop/QuantityInput.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
 import SpecTile from '@/components/shop/SpecTile.vue';
-import { formatPrice } from '@/lib/shop';
+import { formatPrice, productName } from '@/lib/shop';
 import type { Product } from '@/types';
 
 const props = defineProps<{
@@ -52,7 +52,7 @@ const stockText = computed(() => {
                 {{ product.category?.name }}
             </Link>
             <ChevronRight class="size-4" />
-            <span class="text-ink">{{ product.name }}</span>
+            <span class="text-ink">{{ productName(product.name) }}</span>
         </nav>
 
         <div class="grid gap-6 lg:grid-cols-2">
@@ -68,7 +68,7 @@ const stockText = computed(() => {
                     {{ product.brand?.name }}
                 </p>
                 <h1 class="mt-1 text-3xl font-bold tracking-tight md:text-4xl">
-                    {{ product.name }}
+                    {{ productName(product.name) }}
                 </h1>
 
                 <div class="mt-4 flex flex-wrap items-baseline gap-3">
@@ -89,14 +89,14 @@ const stockText = computed(() => {
                 <dl class="mt-6 flex flex-wrap gap-2 text-sm">
                     <div
                         v-if="product.color"
-                        class="rounded-full bg-page px-4 py-2"
+                        class="rounded-xs bg-page px-4 py-2"
                     >
                         <dt class="mr-1 inline text-ink-muted">Culoare:</dt>
                         <dd class="inline font-medium">{{ product.color }}</dd>
                     </div>
                     <div
                         v-if="product.storage_gb"
-                        class="rounded-full bg-page px-4 py-2"
+                        class="rounded-xs bg-page px-4 py-2"
                     >
                         <dt class="mr-1 inline text-ink-muted">Memorie:</dt>
                         <dd class="inline font-medium">
@@ -144,7 +144,7 @@ const stockText = computed(() => {
                             v-for="model in product.device_models"
                             :key="model.id"
                             :href="`/produse?model=${model.id}`"
-                            class="rounded-full bg-lavender px-3 py-1.5 text-sm font-medium hover:opacity-80"
+                            class="rounded-xs bg-lavender px-3 py-1.5 text-sm font-medium hover:opacity-80"
                         >
                             {{ model.name }}
                         </Link>

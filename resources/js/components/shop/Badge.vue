@@ -9,12 +9,12 @@ withDefaults(
 
 <template>
     <span
-        class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold"
+        class="inline-flex items-center rounded-xs px-2 py-0.5 text-xs font-bold"
         :class="{
             'bg-sale text-sale-ink': variant === 'sale',
             'bg-panel text-white': variant === 'neutral',
             'bg-mint text-green-800 dark:text-green-300': variant === 'success',
-            'bg-ink/5 text-ink-muted': variant === 'muted',
+            'bg-tile text-ink-muted': variant === 'muted',
         }"
     >
         <slot />

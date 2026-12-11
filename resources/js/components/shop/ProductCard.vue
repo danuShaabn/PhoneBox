@@ -4,7 +4,7 @@ import AddToCartButton from '@/components/shop/AddToCartButton.vue';
 import Badge from '@/components/shop/Badge.vue';
 import FavoriteButton from '@/components/shop/FavoriteButton.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
-import { formatPrice } from '@/lib/shop';
+import { formatPrice, productName } from '@/lib/shop';
 import type { Product } from '@/types';
 
 defineProps<{
@@ -26,9 +26,6 @@ defineProps<{
                     <Badge v-if="product.discount_percent" variant="sale">
                         −{{ product.discount_percent }}%
                     </Badge>
-                    <Badge v-if="product.stock === 0" variant="muted">
-                        Stoc epuizat
-                    </Badge>
                 </div>
             </div>
 
@@ -42,7 +39,7 @@ defineProps<{
                 <h3
                     class="mt-1 line-clamp-2 font-sans font-medium tracking-normal"
                 >
-                    {{ product.name }}
+                    {{ productName(product.name) }}
                 </h3>
             </div>
         </Link>
