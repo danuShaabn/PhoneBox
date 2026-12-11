@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { CircleCheck, Package } from 'lucide-vue-next';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
 import { formatDate, formatPrice } from '@/lib/shop';
@@ -20,22 +19,21 @@ const justPlaced = Boolean(usePage().props.flash.success);
     <ShopLayout>
         <div class="mx-auto max-w-3xl space-y-6">
             <section class="rounded-3xl bg-tile p-6 text-center md:p-10">
-                <div
-                    class="mx-auto flex size-16 items-center justify-center rounded-full"
+                <p
+                    class="text-sm font-medium"
                     :class="
                         justPlaced
-                            ? 'bg-mint text-green-700 dark:text-green-400'
-                            : 'bg-lavender text-accent'
+                            ? 'text-green-700 dark:text-green-400'
+                            : 'text-ink-muted'
                     "
                 >
-                    <CircleCheck v-if="justPlaced" class="size-8" />
-                    <Package v-else class="size-8" />
-                </div>
+                    {{ justPlaced ? 'Comandă plasată' : 'Detaliile comenzii' }}
+                </p>
 
-                <h1 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
+                <h1 class="mt-1 text-3xl font-bold tracking-tight md:text-4xl">
                     {{
                         justPlaced
-                            ? 'Mulțumim pentru comandă!'
+                            ? 'Mulțumim pentru comandă'
                             : `Comanda #${order.id}`
                     }}
                 </h1>

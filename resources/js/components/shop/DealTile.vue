@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 import BentoTile from '@/components/shop/BentoTile.vue';
+import ProductImage from '@/components/shop/ProductImage.vue';
 import { formatPrice } from '@/lib/shop';
 import type { Product } from '@/types';
 
@@ -10,7 +11,7 @@ defineProps<{
 }>();
 
 /** Timpul rămas până la miezul nopții, când se schimbă oferta zilei. */
-const remaining = ref({ hours: '00', minutes: '00', seconds: '00' });
+const remaining = ref('00:00:00');
 let timer: ReturnType<typeof setInterval> | undefined;
 
 function tick() {
@@ -24,11 +25,13 @@ function tick() {
     );
     const pad = (value: number) => String(value).padStart(2, '0');
 
-    remaining.value = {
-        hours: pad(Math.floor(total / 3600)),
-        minutes: pad(Math.floor((total % 3600) / 60)),
-        seconds: pad(total % 60),
-    };
+    remaining.value = [
+        Math.floor(total / 3600),
+        Math.floor((total % 3600) / 60),
+        total % 60,
+    ]
+        .map(pad)
+        .join(':');
 }
 
 onMounted(() => {
@@ -38,68 +41,65 @@ onMounted(() => {
 
 // oprim cronometrul când utilizatorul pleacă de pe pagină
 onUnmounted(() => clearInterval(timer));
-
-const units = [
-    { key: 'hours', label: 'ore' },
-    { key: 'minutes', label: 'min' },
-    { key: 'seconds', label: 'sec' },
-] as const;
 </script>
 
 <template>
-    <BentoTile
-        color="dark"
-        class="justify-between gap-4 sm:flex-row sm:items-end"
-    >
-        <div class="min-w-0">
-            <p class="text-sm font-medium text-white/60">Oferta zilei</p>
-            <h3 class="mt-1 line-clamp-2 text-2xl font-bold">
+    <BentoTile color="dark" class="flex-row! gap-5 p-5! md:p-6!">
+        <Link
+            :href="`/produse/${product.slug}`"
+            class="group hidden w-36 shrink-0 overflow-hidden rounded-2xl sm:block md:w-44"
+            tabindex="-1"
+            aria-hidden="true"
+        >
+            <ProductImage :product="product" class="size-full" />
+        </Link>
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <div class="flex items-baseline justify-between gap-3">
+                <p class="text-sm font-medium text-white/60">Oferta zilei</p>
+                <!-- tabular-nums: cifrele au aceeași lățime, ca să nu „sară” textul -->
+                <p
+                    class="text-sm text-white/60 tabular-nums"
+                    aria-label="Timp rămas până la finalul ofertei"
+                >
+                    se încheie în
+                    <span class="font-semibold text-white">{{
+                        remaining
+                    }}</span>
+                </p>
+            </div>
+
+            <h3 class="mt-2 line-clamp-2 text-2xl font-bold">
                 {{ product.name }}
             </h3>
-            <div class="mt-2 flex flex-wrap items-baseline gap-2">
-                <span class="text-2xl font-bold">{{
-                    formatPrice(product.price)
-                }}</span>
-                <span
-                    v-if="product.old_price"
-                    class="text-white/50 line-through"
-                >
-                    {{ formatPrice(product.old_price) }}
-                </span>
-                <span
-                    v-if="product.discount_percent"
-                    class="rounded-full bg-rose px-2.5 py-0.5 text-xs font-bold text-rose-ink"
-                >
-                    -{{ product.discount_percent }}%
-                </span>
-            </div>
-        </div>
 
-        <div class="flex shrink-0 flex-col gap-3 sm:items-end">
-            <!-- tabular-nums: cifrele au aceeași lățime, ca să nu „sară” textul la fiecare secundă -->
             <div
-                class="flex gap-2 tabular-nums"
-                aria-label="Timp rămas până la finalul ofertei"
+                class="mt-auto flex flex-wrap items-end justify-between gap-3 pt-4"
             >
-                <div
-                    v-for="unit in units"
-                    :key="unit.key"
-                    class="min-w-14 rounded-2xl bg-white/10 px-2 py-1.5 text-center"
-                >
-                    <span class="block text-xl font-bold">{{
-                        remaining[unit.key]
+                <div class="flex flex-wrap items-baseline gap-2">
+                    <span class="font-display text-3xl font-bold">{{
+                        formatPrice(product.price)
                     }}</span>
-                    <span class="block text-[11px] text-white/50">{{
-                        unit.label
-                    }}</span>
+                    <span
+                        v-if="product.old_price"
+                        class="text-white/50 line-through"
+                    >
+                        {{ formatPrice(product.old_price) }}
+                    </span>
+                    <span
+                        v-if="product.discount_percent"
+                        class="rounded-md bg-sale px-2 py-0.5 text-xs font-bold text-sale-ink"
+                    >
+                        −{{ product.discount_percent }}%
+                    </span>
                 </div>
+                <Link
+                    :href="`/produse/${product.slug}`"
+                    class="press rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#0b0b0b] hover:bg-white/90"
+                >
+                    Vezi oferta
+                </Link>
             </div>
-            <Link
-                :href="`/produse/${product.slug}`"
-                class="press rounded-full bg-white px-5 py-2.5 text-center text-sm font-medium text-[#111111] hover:bg-white/90"
-            >
-                Vezi oferta
-            </Link>
         </div>
     </BentoTile>
 </template>

@@ -4,6 +4,8 @@
 @source '../../storage/framework/views/*.php';
 
 @theme inline {
+    --font-display:
+        'Instrument Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-sans:
         'Plus Jakarta Sans', Inter, system-ui, ui-sans-serif, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
@@ -18,37 +20,48 @@
  * automat în dark mode; Tailwind le folosește prin @theme (bg-page, text-ink...).
  */
 :root {
-    --page: #f5f5f7;
+    /* Paleta „cerneală + cobalt”: neutre pentru tot, un singur accent albastru. */
+    --page: #fafaf7;
     --tile: #ffffff;
-    --ink: #111111;
-    --ink-muted: #6b7280;
-    --accent: #6d28d9;
+    --well: #efefeb; /* fundalul din spatele pozelor */
+    --ink: #0b0b0b;
+    --ink-muted: #66665f;
+    --accent: #1f4bff;
     --on-accent: #ffffff;
-    --panel: #111111;
+    --panel: #0b0b0b;
 
-    --lavender: #ede9fe;
-    --peach: #ffedd5;
-    --sky: #e0f2fe;
-    --mint: #dcfce7;
-    --rose: #fee2e2;
-    --rose-ink: #b91c1c;
+    /* tonuri foarte discrete pe categorii (pozele rămân în prim-plan) */
+    --lavender: #eceef4;
+    --peach: #f2efe9;
+    --sky: #e9eef3;
+    --mint: #eaefea;
+    --rose: #f4ecea;
+
+    /* reduceri și erori */
+    --sale: #fdeceb;
+    --sale-ink: #c0261b;
+    --rose-ink: #c0261b;
 }
 
 .dark {
-    --page: #0b0b0c;
-    --tile: #18181b;
-    --ink: #f4f4f5;
-    --ink-muted: #a1a1aa;
-    --accent: #a78bfa;
-    --on-accent: #0b0b0c;
-    --panel: #27272a;
+    --page: #0a0a0a;
+    --tile: #161616;
+    --well: #1f1f1d;
+    --ink: #f2f2ef;
+    --ink-muted: #a0a09a;
+    --accent: #5b7bff;
+    --on-accent: #0a0a0a;
+    --panel: #222222;
 
-    --lavender: #2e1065;
-    --peach: #431407;
-    --sky: #082f49;
-    --mint: #052e16;
-    --rose: #450a0a;
-    --rose-ink: #fca5a5;
+    --lavender: #1a1b21;
+    --peach: #1e1c19;
+    --sky: #181d22;
+    --mint: #191e1a;
+    --rose: #211a1a;
+
+    --sale: #3a1512;
+    --sale-ink: #ff8a80;
+    --rose-ink: #ff8a80;
 
     color-scheme: dark;
 }
@@ -61,8 +74,11 @@
     --color-accent: var(--accent);
     --color-on-accent: var(--on-accent);
     --color-panel: var(--panel);
+    --color-well: var(--well);
+    --color-sale: var(--sale);
+    --color-sale-ink: var(--sale-ink);
 
-    /* culorile pastel ale categoriilor */
+    /* tonurile categoriilor */
     --color-lavender: var(--lavender);
     --color-peach: var(--peach);
     --color-sky: var(--sky);
@@ -73,6 +89,14 @@
 
 body {
     @apply bg-page text-ink;
+}
+
+/* titlurile folosesc fontul de afișare, puțin mai strâns */
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
 }
 
 /*

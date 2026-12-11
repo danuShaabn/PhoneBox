@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { Heart } from 'lucide-vue-next';
+
 import EmptyState from '@/components/shop/EmptyState.vue';
 import ProductCard from '@/components/shop/ProductCard.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
@@ -25,7 +25,7 @@ defineProps<{
 
         <div
             v-if="products.length"
-            class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+            class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
         >
             <ProductCard
                 v-for="product in products"
@@ -37,7 +37,6 @@ defineProps<{
         <EmptyState
             v-else
             class="mt-6"
-            :icon="Heart"
             title="Salvează produsele care-ți plac"
             text="Apasă pe inima de pe orice produs și îl găsești aici mai târziu."
         >

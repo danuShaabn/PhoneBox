@@ -8,11 +8,11 @@ import {
     Settings,
     ShieldUser,
     ShoppingBag,
-    Smartphone,
     User,
 } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import FlashToast from '@/components/shop/FlashToast.vue';
+import Logo from '@/components/shop/Logo.vue';
 import ThemeToggle from '@/components/shop/ThemeToggle.vue';
 
 const page = usePage();
@@ -36,16 +36,8 @@ function submitSearch() {
             <div
                 class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3"
             >
-                <Link
-                    href="/"
-                    class="flex items-center gap-2 text-xl font-bold tracking-tight"
-                >
-                    <span
-                        class="flex size-9 items-center justify-center rounded-full bg-accent text-on-accent"
-                    >
-                        <Smartphone class="size-5" />
-                    </span>
-                    PhoneBox
+                <Link href="/" aria-label="PhoneBox, pagina principală">
+                    <Logo />
                 </Link>
 
                 <form

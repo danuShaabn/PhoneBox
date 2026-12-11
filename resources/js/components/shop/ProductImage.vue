@@ -1,36 +1,30 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { categoryBg, categoryIcon } from '@/lib/shop';
 import type { Product } from '@/types';
 
-const props = defineProps<{
+defineProps<{
     product: Product;
-    size?: 'md' | 'lg';
+    /** `contain`: poza întreagă (pagina produsului); implicit umple cadrul. */
+    fit?: 'cover' | 'contain';
 }>();
-
-const bg = computed(() =>
-    props.product.category
-        ? categoryBg[props.product.category.color]
-        : 'bg-lavender',
-);
-const icon = computed(() => categoryIcon(props.product.category?.slug));
 </script>
 
 <template>
-    <!-- imaginea produsului pe fundalul pastel al categoriei; dacă lipsește, o iconiță -->
-    <div class="flex items-center justify-center overflow-hidden" :class="bg">
+    <!-- poza produsului pe un fundal neutru; la hover se apropie puțin (doar transform) -->
+    <div class="relative overflow-hidden bg-well">
         <img
             v-if="product.image_url"
             :src="product.image_url"
             :alt="product.name"
-            class="size-full object-contain p-6 transition duration-300 group-hover:-translate-y-1"
+            decoding="async"
+            class="size-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]"
+            :class="fit === 'contain' ? 'object-contain' : 'object-cover'"
         />
-        <component
-            :is="icon"
+        <!-- fără poză: numele mărcii, scris simplu -->
+        <span
             v-else
-            :class="size === 'lg' ? 'size-32' : 'size-16'"
-            class="text-ink/25 transition duration-300 group-hover:-translate-y-1"
-            stroke-width="1.25"
-        />
+            class="absolute inset-0 flex items-center justify-center font-display text-lg font-semibold text-ink-muted"
+        >
+            {{ product.brand?.name ?? 'PhoneBox' }}
+        </span>
     </div>
 </template>

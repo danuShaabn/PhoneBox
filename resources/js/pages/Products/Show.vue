@@ -58,7 +58,6 @@ const stockText = computed(() => {
         <div class="grid gap-6 lg:grid-cols-2">
             <ProductImage
                 :product="product"
-                size="lg"
                 class="aspect-square rounded-3xl"
             />
 
@@ -156,7 +155,7 @@ const stockText = computed(() => {
 
         <section v-if="product.specs" class="mt-10">
             <h2 class="mb-4 text-2xl font-bold">Specificații</h2>
-            <dl class="stagger grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <!-- mini-bento: câte o placă pentru fiecare specificație -->
                 <SpecTile
                     v-for="(value, label) in product.specs"
@@ -169,9 +168,7 @@ const stockText = computed(() => {
 
         <section v-if="compatible.length" class="mt-10">
             <h2 class="mb-4 text-2xl font-bold">Accesorii compatibile</h2>
-            <div
-                class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
-            >
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
                 <ProductCard
                     v-for="item in compatible"
                     :key="item.id"
@@ -182,9 +179,7 @@ const stockText = computed(() => {
 
         <section v-if="similar.length" class="mt-10">
             <h2 class="mb-4 text-2xl font-bold">Produse similare</h2>
-            <div
-                class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
-            >
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
                 <ProductCard
                     v-for="item in similar"
                     :key="item.id"

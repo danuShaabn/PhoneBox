@@ -30,8 +30,15 @@ class HomeController extends Controller
             'deal' => $onSale->isNotEmpty()
                 ? $onSale[now()->dayOfYear % $onSale->count()]
                 : null,
-            // categoriile după slug, ca pagina să le poată așeza în grilă
-            'categories' => Category::withCount('products')->get()->keyBy('slug'),
+            // categoriile după slug, ca pagina să le poată așeza în grilă;
+            // fiecare primește ca „copertă” poza unui produs din ea (întâi cele recomandate)
+            'categories' => Category::withCount('products')->get()
+                ->each(fn (Category $category) => $category->setAttribute(
+                    'cover',
+                    $category->products()->whereNotNull('image')
+                        ->orderByDesc('is_featured')->orderByDesc('price')->first()?->image_url,
+                ))
+                ->keyBy('slug'),
             'brands' => Brand::orderBy('name')->get(),
             'featured' => Product::with('brand', 'category')
                 ->where('is_featured', true)
@@ -39,6 +46,7 @@ class HomeController extends Controller
                 ->take(8)
                 ->get(),
             'onSale' => $onSale->take(8)->values(),
+            'maxDiscount' => $onSale->max('discount_percent') ?? 0,
             'freeShippingFrom' => CartService::FREE_SHIPPING_FROM,
             'shippingCost' => CartService::SHIPPING_COST,
         ]);

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { ArrowRight, Truck } from 'lucide-vue-next';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { ref } from 'vue';
 import BentoTile from '@/components/shop/BentoTile.vue';
 import CategoryTile from '@/components/shop/CategoryTile.vue';
 import DealTile from '@/components/shop/DealTile.vue';
@@ -10,13 +11,23 @@ import ShopLayout from '@/components/shop/ShopLayout.vue';
 import { formatPrice } from '@/lib/shop';
 import type { Brand, Category, Product } from '@/types';
 
+type CategoryWithCover = Category & { cover: string | null };
+
+/** Rândul „Recomandate”: butoanele îl derulează cu lățimea unui card. */
+const row = ref<HTMLElement | null>(null);
+
+function scrollRow(direction: 1 | -1) {
+    row.value?.scrollBy({ left: direction * 272, behavior: 'smooth' });
+}
+
 defineProps<{
     hero: Product | null;
     deal: Product | null;
-    categories: Record<string, Category>;
+    categories: Record<string, CategoryWithCover>;
     brands: Brand[];
     featured: Product[];
     onSale: Product[];
+    maxDiscount: number;
     freeShippingFrom: number;
     shippingCost: number;
 }>();
@@ -29,51 +40,55 @@ defineProps<{
         <h1 class="sr-only">PhoneBox: telefoane și accesorii</h1>
 
         <!--
-            Grila bento: 1 coloană pe telefon, 2 pe tabletă, 4 pe desktop (rânduri de minimum 220px; 160px pe telefon).
-            Fiecare placă intră pe rând (clasa .stagger).
+            Grila bento: 1 coloană pe telefon, 2 pe tabletă, 4 pe desktop
+            (rânduri de minimum 220px; 160px pe telefon).
+            Plăcile intră pe rând (clasa .stagger) — singura animație de intrare din site.
         -->
         <div
-            class="stagger grid auto-rows-[minmax(160px,auto)] grid-cols-1 gap-4 sm:auto-rows-[minmax(220px,auto)] sm:grid-cols-2 lg:grid-cols-4"
+            class="stagger grid auto-rows-[minmax(160px,auto)] grid-cols-1 gap-3 sm:auto-rows-[minmax(220px,auto)] sm:grid-cols-2 md:gap-4 lg:grid-cols-4"
         >
-            <!-- telefonul vedetă (2×2) -->
+            <!--
+                telefonul vedetă (2×2): textul sus și poza dedesubt;
+                pe ecrane foarte late (xl), textul în stânga și poza în dreapta
+            -->
             <BentoTile
                 v-if="hero"
                 color="lavender"
                 :href="`/produse/${hero.slug}`"
-                class="sm:col-span-2 lg:row-span-2"
+                class="p-0! sm:col-span-2 md:p-0! lg:row-span-2"
             >
-                <p class="text-sm font-medium text-ink-muted">
-                    Recomandat · {{ hero.brand?.name }}
-                </p>
-                <h2
-                    class="mt-1 max-w-sm text-3xl font-bold tracking-tight md:text-4xl"
+                <div
+                    class="grid h-full grid-rows-[auto_1fr] xl:grid-cols-2 xl:grid-rows-1"
                 >
-                    {{ hero.name }}
-                </h2>
-                <p class="mt-2 line-clamp-2 max-w-sm text-ink-muted">
-                    {{ hero.description }}
-                </p>
-
-                <div class="mt-auto flex items-end justify-between gap-4">
-                    <div>
-                        <p class="text-2xl font-bold">
-                            {{ formatPrice(hero.price) }}
+                    <div class="flex flex-col p-6 md:p-8">
+                        <p class="text-sm font-medium text-ink-muted">
+                            Recomandat · {{ hero.brand?.name }}
                         </p>
-                        <span
-                            class="mt-3 inline-flex press items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent"
+                        <h2
+                            class="mt-2 text-3xl leading-[1.05] font-bold xl:text-5xl"
                         >
-                            Vezi telefonul
-                            <ArrowRight
-                                class="size-4 transition duration-300 ease-out-soft group-hover:translate-x-1"
-                            />
-                        </span>
+                            {{ hero.name }}
+                        </h2>
+                        <p
+                            class="mt-3 line-clamp-2 text-ink-muted xl:line-clamp-3"
+                        >
+                            {{ hero.description }}
+                        </p>
+                        <div class="mt-5 xl:mt-auto">
+                            <p class="font-display text-2xl font-bold">
+                                {{ formatPrice(hero.price) }}
+                            </p>
+                            <span
+                                class="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent"
+                            >
+                                Vezi telefonul
+                                <ArrowRight
+                                    class="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
+                                />
+                            </span>
+                        </div>
                     </div>
-                    <!-- imaginea se ridică ușor la hover (group-hover din ProductImage) -->
-                    <ProductImage
-                        :product="hero"
-                        size="lg"
-                        class="hidden size-44 shrink-0 rounded-3xl bg-transparent! md:flex"
-                    />
+                    <ProductImage :product="hero" class="min-h-64 xl:h-full" />
                 </div>
             </BentoTile>
 
@@ -90,34 +105,35 @@ defineProps<{
                 :category="categories.incarcatoare"
             />
 
-            <!-- branduri -->
+            <!-- branduri, scrise ca text (fără logo-uri) -->
             <BentoTile color="white">
                 <h3 class="text-sm font-medium text-ink-muted">Branduri</h3>
-                <div class="mt-auto flex flex-wrap gap-2">
-                    <Link
-                        v-for="brand in brands"
-                        :key="brand.id"
-                        :href="`/produse?brand=${brand.slug}`"
-                        class="press rounded-full border border-ink/10 px-3 py-1.5 text-sm font-medium hover:border-accent hover:text-accent"
-                    >
-                        {{ brand.name }}
-                    </Link>
-                </div>
+                <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1">
+                    <li v-for="brand in brands" :key="brand.id">
+                        <Link
+                            :href="`/produse?brand=${brand.slug}`"
+                            class="font-display text-xl font-semibold text-ink-muted transition-colors hover:text-ink"
+                        >
+                            {{ brand.name }}
+                        </Link>
+                    </li>
+                </ul>
             </BentoTile>
 
-            <!-- livrare gratuită -->
+            <!-- livrare gratuită: suma e elementul principal -->
             <BentoTile color="white" class="sm:col-span-2">
-                <span
-                    class="flex size-12 items-center justify-center rounded-full bg-mint"
+                <p class="text-sm font-medium text-ink-muted">
+                    Livrare gratuită
+                </p>
+                <div
+                    class="mt-auto flex flex-wrap items-end justify-between gap-4"
                 >
-                    <Truck class="size-6" stroke-width="1.75" />
-                </span>
-                <div class="mt-auto">
-                    <h3 class="text-2xl font-bold">
-                        Livrare gratuită de la
-                        {{ formatPrice(freeShippingFrom) }}
-                    </h3>
-                    <p class="mt-1 text-ink-muted">
+                    <p
+                        class="font-display text-5xl leading-none font-bold tracking-tight md:text-6xl"
+                    >
+                        de la {{ formatPrice(freeShippingFrom) }}
+                    </p>
+                    <p class="max-w-56 text-sm text-ink-muted">
                         Sub această sumă livrarea costă
                         {{ formatPrice(shippingCost) }}. Plătești la livrare,
                         numerar sau cu cardul.
@@ -126,32 +142,69 @@ defineProps<{
             </BentoTile>
         </div>
 
-        <section v-if="featured.length" class="mt-12">
-            <div class="mb-4 flex items-baseline justify-between">
-                <h2 class="text-2xl font-bold">Recomandate</h2>
-                <Link
-                    href="/produse"
-                    class="text-sm font-medium text-accent hover:underline"
-                >
-                    Tot catalogul
-                </Link>
-            </div>
-            <!-- scroll orizontal; pe ecrane tactile cardurile se opresc unul câte unul (snap) -->
+        <section v-if="featured.length" class="mt-14">
             <div
-                class="stagger -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pt-1 pb-4"
+                class="mb-5 flex flex-wrap items-baseline justify-between gap-2"
+            >
+                <!-- titlu în două tonuri: numele secțiunii + o propoziție mai stinsă -->
+                <h2 class="text-2xl font-bold md:text-3xl">
+                    Recomandate.
+                    <span class="text-ink-muted"
+                        >Alese de echipa PhoneBox.</span
+                    >
+                </h2>
+                <div class="flex items-center gap-2">
+                    <Link
+                        href="/produse"
+                        class="mr-2 text-sm font-medium text-accent hover:underline"
+                    >
+                        Tot catalogul
+                    </Link>
+                    <button
+                        type="button"
+                        class="flex size-9 press items-center justify-center rounded-full bg-tile hover:bg-ink/5"
+                        aria-label="Produsele anterioare"
+                        @click="scrollRow(-1)"
+                    >
+                        <ChevronLeft class="size-4" />
+                    </button>
+                    <button
+                        type="button"
+                        class="flex size-9 press items-center justify-center rounded-full bg-tile hover:bg-ink/5"
+                        aria-label="Produsele următoare"
+                        @click="scrollRow(1)"
+                    >
+                        <ChevronRight class="size-4" />
+                    </button>
+                </div>
+            </div>
+            <!--
+                scroll orizontal fără bară vizibilă (se derulează cu butoanele, cu trackpad-ul
+                sau cu degetul); pe ecrane tactile cardurile se opresc unul câte unul (snap)
+            -->
+            <div
+                ref="row"
+                class="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pb-2 [&::-webkit-scrollbar]:hidden"
             >
                 <ProductCard
                     v-for="product in featured"
                     :key="product.id"
                     :product="product"
-                    class="w-60 shrink-0 snap-start"
+                    class="w-64 shrink-0 snap-start"
                 />
             </div>
         </section>
 
         <section v-if="onSale.length" class="mt-10">
-            <div class="mb-4 flex items-baseline justify-between">
-                <h2 class="text-2xl font-bold">Reduceri</h2>
+            <div
+                class="mb-5 flex flex-wrap items-baseline justify-between gap-2"
+            >
+                <h2 class="text-2xl font-bold md:text-3xl">
+                    Reduceri.
+                    <span class="text-ink-muted"
+                        >Până la {{ maxDiscount }}% mai ieftin.</span
+                    >
+                </h2>
                 <Link
                     href="/produse?sale=1"
                     class="text-sm font-medium text-accent hover:underline"
@@ -160,7 +213,7 @@ defineProps<{
                 </Link>
             </div>
             <div
-                class="stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+                class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4"
             >
                 <ProductCard
                     v-for="product in onSale"

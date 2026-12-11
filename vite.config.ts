@@ -12,8 +12,13 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
             fonts: [
+                // text
                 google('Plus Jakarta Sans', {
                     weights: [400, 500, 700],
+                }),
+                // titluri
+                google('Instrument Sans', {
+                    weights: [500, 600, 700],
                 }),
             ],
         }),

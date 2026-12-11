@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next';
 import BentoTile from '@/components/shop/BentoTile.vue';
-import { categoryIcon } from '@/lib/shop';
 import type { Category } from '@/types';
 
 defineProps<{
-    category: Category;
+    category: Category & { cover?: string | null };
 }>();
 </script>
 
@@ -13,22 +12,26 @@ defineProps<{
     <BentoTile
         :color="category.color"
         :href="`/produse?category=${category.slug}`"
+        class="p-0! md:p-0!"
     >
-        <component
-            :is="categoryIcon(category.slug)"
-            class="size-10 text-ink/70 transition duration-300 ease-out-soft group-hover:-translate-y-1"
-            stroke-width="1.5"
+        <!-- poza unui produs din categorie umple placa; textul stă deasupra, jos -->
+        <img
+            v-if="category.cover"
+            :src="category.cover"
+            alt=""
+            class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]"
         />
-        <div class="mt-auto flex items-end justify-between gap-2">
+        <div
+            class="relative mt-auto flex items-end justify-between gap-2 bg-linear-to-t from-black/55 to-transparent p-5 pt-16 text-white"
+        >
             <div>
                 <h3 class="text-2xl font-bold">{{ category.name }}</h3>
-                <p class="text-sm text-ink-muted">
+                <p class="text-sm text-white/75">
                     {{ category.products_count }} produse
                 </p>
             </div>
-            <!-- săgeata alunecă puțin spre dreapta la hover: arată că placa e clicabilă -->
             <span
-                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-tile/70 transition duration-300 ease-out-soft group-hover:translate-x-1"
+                class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0b0b0b] transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
             >
                 <ArrowRight class="size-4" />
             </span>

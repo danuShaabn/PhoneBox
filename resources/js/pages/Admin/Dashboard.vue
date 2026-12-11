@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { CalendarDays, Coins, Inbox, ShoppingCart } from 'lucide-vue-next';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import { formatDate, formatPrice } from '@/lib/shop';
@@ -23,25 +22,21 @@ const cards = [
     {
         label: 'Comenzi azi',
         value: String(props.stats.ordersToday),
-        icon: CalendarDays,
         bg: 'bg-lavender',
     },
     {
         label: 'Comenzi în total',
         value: String(props.stats.ordersTotal),
-        icon: ShoppingCart,
         bg: 'bg-sky',
     },
     {
         label: 'Venituri azi',
         value: formatPrice(props.stats.revenueToday),
-        icon: Coins,
         bg: 'bg-mint',
     },
     {
         label: 'Venituri în total',
         value: formatPrice(props.stats.revenueTotal),
-        icon: Coins,
         bg: 'bg-peach',
     },
 ];
@@ -58,7 +53,6 @@ const cards = [
                 class="rounded-3xl p-5"
                 :class="card.bg"
             >
-                <component :is="card.icon" class="size-5 text-ink-muted" />
                 <p class="mt-3 text-2xl font-bold">{{ card.value }}</p>
                 <p class="text-sm text-ink-muted">{{ card.label }}</p>
             </div>
@@ -69,7 +63,6 @@ const cards = [
             href="/admin/comenzi?status=new"
             class="mt-4 flex items-center gap-2 rounded-2xl bg-tile p-4 font-medium hover:bg-ink/5"
         >
-            <Inbox class="size-5 text-accent" />
             {{ stats.newOrders }}
             {{
                 stats.newOrders === 1

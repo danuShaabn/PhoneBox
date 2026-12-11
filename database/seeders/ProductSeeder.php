@@ -7,6 +7,8 @@ use App\Models\Category;
 use App\Models\DeviceModel;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductSeeder extends Seeder
@@ -26,6 +28,9 @@ class ProductSeeder extends Seeder
         $brands = Brand::pluck('id', 'slug');
         $models = DeviceModel::pluck('id', 'name');
 
+        // pornim cu folderul de poze gol (altfel rămân fișierele de la seed-ul anterior)
+        Storage::disk('public')->deleteDirectory('products');
+
         foreach ($products as $index => $data) {
             $product = Product::create([
                 'category_id' => $categories[$data['category']],
@@ -40,6 +45,7 @@ class ProductSeeder extends Seeder
                 'storage_gb' => $data['storage_gb'] ?? null,
                 'specs' => $data['specs'] ?? null,
                 'is_featured' => $data['is_featured'] ?? false,
+                'image' => $this->copyImage(Str::slug($data['name'])),
             ]);
 
             // date de creare diferite, ca sortarea „cele mai noi” să aibă sens
@@ -48,6 +54,22 @@ class ProductSeeder extends Seeder
             $compatible = collect($data['models'] ?? [])->map(fn ($name) => $models[$name]);
             $product->deviceModels()->attach($compatible);
         }
+    }
+
+    /**
+     * Copiază poza produsului din database/seeders/images/<slug>.jpg în
+     * storage/app/public/products și întoarce calea salvată în baza de date.
+     * Pozele sunt de pe Pexels (licență liberă); sursele sunt în images/sources.json.
+     */
+    private function copyImage(string $slug): ?string
+    {
+        $source = database_path("seeders/images/{$slug}.jpg");
+
+        if (! file_exists($source)) {
+            return null;
+        }
+
+        return Storage::disk('public')->putFileAs('products', new File($source), "{$slug}.jpg");
     }
 
     /** @return array<int, array<string, mixed>> */

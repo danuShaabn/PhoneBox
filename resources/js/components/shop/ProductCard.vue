@@ -14,7 +14,7 @@ defineProps<{
 
 <template>
     <article
-        class="group relative flex flex-col overflow-hidden rounded-2xl bg-tile transition duration-300 hover:scale-[1.02] hover:shadow-sm"
+        class="group relative flex flex-col overflow-hidden rounded-2xl bg-tile"
     >
         <Link :href="`/produse/${product.slug}`" class="flex flex-1 flex-col">
             <div class="relative">
@@ -24,7 +24,7 @@ defineProps<{
                     class="absolute top-3 left-3 flex flex-col items-start gap-1"
                 >
                     <Badge v-if="product.discount_percent" variant="sale">
-                        -{{ product.discount_percent }}%
+                        −{{ product.discount_percent }}%
                     </Badge>
                     <Badge v-if="product.stock === 0" variant="muted">
                         Stoc epuizat
@@ -38,7 +38,10 @@ defineProps<{
                 >
                     {{ product.brand?.name }}
                 </p>
-                <h3 class="mt-1 line-clamp-2 font-medium">
+                <!-- numele produsului rămâne în fontul de text (titlurile mari folosesc fontul de afișare) -->
+                <h3
+                    class="mt-1 line-clamp-2 font-sans font-medium tracking-normal"
+                >
                     {{ product.name }}
                 </h3>
             </div>
@@ -53,7 +56,7 @@ defineProps<{
                 >
                     {{ formatPrice(product.old_price) }}
                 </span>
-                <span class="text-lg font-bold">{{
+                <span class="font-display text-lg font-bold">{{
                     formatPrice(product.price)
                 }}</span>
             </div>

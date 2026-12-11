@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { ShoppingBag, Trash2 } from 'lucide-vue-next';
+import { Trash2 } from 'lucide-vue-next';
 import { ref } from 'vue';
 import CartSummary from '@/components/shop/CartSummary.vue';
 import EmptyState from '@/components/shop/EmptyState.vue';
@@ -139,7 +139,6 @@ function remove(line: CartLine) {
 
         <EmptyState
             v-else
-            :icon="ShoppingBag"
             title="Coșul tău e gol"
             text="Adaugă produse din catalog și le găsești aici."
         >

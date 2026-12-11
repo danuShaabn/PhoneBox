@@ -10,6 +10,7 @@ import {
     ShoppingCart,
 } from 'lucide-vue-next';
 import FlashToast from '@/components/shop/FlashToast.vue';
+import Logo from '@/components/shop/Logo.vue';
 import ThemeToggle from '@/components/shop/ThemeToggle.vue';
 
 defineProps<{
@@ -41,12 +42,8 @@ function isActive(link: { href: string; exact?: boolean }) {
             class="border-b border-ink/5 bg-tile lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0"
         >
             <div class="flex items-center gap-2 px-6 py-5 text-lg font-bold">
-                <span
-                    class="flex size-8 items-center justify-center rounded-full bg-accent text-on-accent"
-                >
-                    <Smartphone class="size-4" />
-                </span>
-                PhoneBox Admin
+                <Logo />
+                <span class="text-sm font-medium text-ink-muted">Admin</span>
                 <ThemeToggle class="ml-auto" />
             </div>
 

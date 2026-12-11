@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { ChevronRight, Package } from 'lucide-vue-next';
+import { ChevronRight } from 'lucide-vue-next';
 import EmptyState from '@/components/shop/EmptyState.vue';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
@@ -20,7 +20,7 @@ defineProps<{
             Comenzile mele
         </h1>
 
-        <ul v-if="orders.length" class="stagger space-y-3">
+        <ul v-if="orders.length" class="space-y-3">
             <li v-for="order in orders" :key="order.id">
                 <Link
                     :href="`/comenzi/${order.id}`"
@@ -48,7 +48,6 @@ defineProps<{
 
         <EmptyState
             v-else
-            :icon="Package"
             title="Nu ai nicio comandă încă"
             text="După ce plasezi o comandă, o găsești aici împreună cu statusul ei."
         >

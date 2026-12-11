@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
-import { Banknote, CreditCard } from 'lucide-vue-next';
 import CartSummary from '@/components/shop/CartSummary.vue';
 import FormField from '@/components/shop/FormField.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
@@ -29,8 +28,12 @@ const form = useForm({
 });
 
 const paymentOptions = [
-    { value: 'cash', label: 'Numerar la livrare', icon: Banknote },
-    { value: 'card', label: 'Card la livrare', icon: CreditCard },
+    { value: 'cash', label: 'Numerar la livrare', hint: 'Plătești curierului' },
+    {
+        value: 'card',
+        label: 'Card la livrare',
+        hint: 'Curierul are terminal POS',
+    },
 ] as const;
 
 function submit() {
@@ -113,8 +116,14 @@ function submit() {
                                 :value="option.value"
                                 class="sr-only"
                             />
-                            <component :is="option.icon" class="size-6" />
-                            <span class="font-medium">{{ option.label }}</span>
+                            <span>
+                                <span class="block font-medium">{{
+                                    option.label
+                                }}</span>
+                                <span class="block text-sm text-ink-muted">{{
+                                    option.hint
+                                }}</span>
+                            </span>
                         </label>
                     </div>
                     <p
