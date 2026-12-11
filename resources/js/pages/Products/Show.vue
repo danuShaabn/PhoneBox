@@ -1,0 +1,172 @@
+<script setup lang="ts">
+import { Head, Link } from '@inertiajs/vue3';
+import { ChevronRight } from 'lucide-vue-next';
+import { computed } from 'vue';
+import Badge from '@/components/shop/Badge.vue';
+import ProductCard from '@/components/shop/ProductCard.vue';
+import ProductImage from '@/components/shop/ProductImage.vue';
+import ShopLayout from '@/components/shop/ShopLayout.vue';
+import { formatPrice } from '@/lib/shop';
+import type { Product } from '@/types';
+
+const props = defineProps<{
+    product: Product;
+    compatible: Product[];
+    similar: Product[];
+}>();
+
+const isPhone = computed(() => props.product.category?.slug === 'telefoane');
+
+const stockText = computed(() => {
+    const stock = props.product.stock;
+
+    if (stock === 0) {
+        return 'Stoc epuizat';
+    }
+
+    return stock < 5 ? `Ultimele ${stock} bucăți` : 'În stoc';
+});
+</script>
+
+<template>
+    <Head :title="product.name" />
+
+    <ShopLayout>
+        <nav
+            aria-label="Breadcrumb"
+            class="mb-6 flex flex-wrap items-center gap-1 text-sm text-ink-muted"
+        >
+            <Link href="/" class="hover:text-ink">Acasă</Link>
+            <ChevronRight class="size-4" />
+            <Link
+                :href="`/produse?category=${product.category?.slug}`"
+                class="hover:text-ink"
+            >
+                {{ product.category?.name }}
+            </Link>
+            <ChevronRight class="size-4" />
+            <span class="text-ink">{{ product.name }}</span>
+        </nav>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+            <ProductImage
+                :product="product"
+                size="lg"
+                class="aspect-square rounded-3xl"
+            />
+
+            <div class="flex flex-col rounded-3xl bg-tile p-6 md:p-8">
+                <p
+                    class="text-sm font-medium tracking-wide text-ink-muted uppercase"
+                >
+                    {{ product.brand?.name }}
+                </p>
+                <h1 class="mt-1 text-3xl font-bold tracking-tight md:text-4xl">
+                    {{ product.name }}
+                </h1>
+
+                <div class="mt-4 flex flex-wrap items-baseline gap-3">
+                    <span class="text-3xl font-bold">{{
+                        formatPrice(product.price)
+                    }}</span>
+                    <span
+                        v-if="product.old_price"
+                        class="text-lg text-ink-muted line-through"
+                    >
+                        {{ formatPrice(product.old_price) }}
+                    </span>
+                    <Badge v-if="product.discount_percent" variant="sale">
+                        -{{ product.discount_percent }}%
+                    </Badge>
+                </div>
+
+                <dl class="mt-6 flex flex-wrap gap-2 text-sm">
+                    <div
+                        v-if="product.color"
+                        class="rounded-full bg-page px-4 py-2"
+                    >
+                        <dt class="inline text-ink-muted">Culoare:</dt>
+                        <dd class="inline font-medium">{{ product.color }}</dd>
+                    </div>
+                    <div
+                        v-if="product.storage_gb"
+                        class="rounded-full bg-page px-4 py-2"
+                    >
+                        <dt class="inline text-ink-muted">Memorie:</dt>
+                        <dd class="inline font-medium">
+                            {{ product.storage_gb }} GB
+                        </dd>
+                    </div>
+                </dl>
+
+                <p
+                    class="mt-6 text-sm font-medium"
+                    :class="
+                        product.stock === 0 ? 'text-rose-ink' : 'text-green-700'
+                    "
+                >
+                    {{ stockText }}
+                </p>
+
+                <!-- butoanele „Adaugă în coș” și ❤ se adaugă în etapele Coș și Favorite -->
+
+                <p class="mt-6 leading-relaxed text-ink-muted">
+                    {{ product.description }}
+                </p>
+
+                <div
+                    v-if="!isPhone && product.device_models?.length"
+                    class="mt-6"
+                >
+                    <h2 class="mb-2 text-sm font-bold">Compatibil cu</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <Link
+                            v-for="model in product.device_models"
+                            :key="model.id"
+                            :href="`/produse?model=${model.id}`"
+                            class="rounded-full bg-lavender px-3 py-1.5 text-sm font-medium hover:opacity-80"
+                        >
+                            {{ model.name }}
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section v-if="product.specs" class="mt-10">
+            <h2 class="mb-4 text-2xl font-bold">Specificații</h2>
+            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <div
+                    v-for="(value, label) in product.specs"
+                    :key="label"
+                    class="rounded-2xl bg-tile p-5"
+                >
+                    <dt class="text-sm text-ink-muted">{{ label }}</dt>
+                    <dd class="mt-1 font-bold">{{ value }}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section v-if="compatible.length" class="mt-10">
+            <h2 class="mb-4 text-2xl font-bold">Accesorii compatibile</h2>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+                <ProductCard
+                    v-for="item in compatible"
+                    :key="item.id"
+                    :product="item"
+                />
+            </div>
+        </section>
+
+        <section v-if="similar.length" class="mt-10">
+            <h2 class="mb-4 text-2xl font-bold">Produse similare</h2>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+                <ProductCard
+                    v-for="item in similar"
+                    :key="item.id"
+                    :product="item"
+                />
+            </div>
+        </section>
+    </ShopLayout>
+</template>

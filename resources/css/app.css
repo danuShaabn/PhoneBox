@@ -9,3 +9,24 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 }
+
+/* Culorile magazinului (varianta dark se adaugă în etapa de design). */
+@theme {
+    --color-page: #f5f5f7;
+    --color-tile: #ffffff;
+    --color-ink: #111111;
+    --color-ink-muted: #6b7280;
+    --color-accent: #6d28d9;
+
+    /* culorile pastel ale categoriilor */
+    --color-lavender: #ede9fe;
+    --color-peach: #ffedd5;
+    --color-sky: #e0f2fe;
+    --color-mint: #dcfce7;
+    --color-rose: #fee2e2;
+    --color-rose-ink: #b91c1c;
+}
+
+body {
+    @apply bg-page text-ink;
+}

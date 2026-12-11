@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // vizitatorii trimiși la login, utilizatorii logați trimiși la pagina principală
+        $middleware->redirectGuestsTo('/login');
+        $middleware->redirectUsersTo('/');
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,

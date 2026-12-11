@@ -14,7 +14,8 @@ class ProductSeeder extends Seeder
     /**
      * Fiecare produs e un array simplu. Câmpuri opționale:
      * old_price (preț vechi, pentru reducere), color, storage_gb, specs,
-     * is_featured și models (modelele de telefon compatibile, doar la accesorii).
+     * is_featured și models: la accesorii, modelele de telefon compatibile;
+     * la telefoane, modelul telefonului (ca să găsim accesoriile potrivite).
      */
     public function run(): void
     {
@@ -57,77 +58,77 @@ class ProductSeeder extends Seeder
                 'category' => 'telefoane', 'brand' => 'apple',
                 'name' => 'iPhone 16 Pro 256 GB Titan natural',
                 'description' => 'Carcasă din titan, cip A18 Pro și butonul Camera Control. Ecran mare cu ProMotion de 120 Hz și sistem de camere Pro cu zoom optic 5x.',
-                'price' => 27999, 'stock' => 8, 'color' => 'Gri', 'storage_gb' => 256, 'is_featured' => true,
+                'price' => 27999, 'stock' => 8, 'color' => 'Gri', 'storage_gb' => 256, 'models' => ['iPhone 16 Pro'], 'is_featured' => true,
                 'specs' => ['Ecran' => '6,3" Super Retina XDR, 120 Hz', 'Cameră' => '48 MP + 48 MP + 12 MP (5x)', 'Baterie' => '3582 mAh', 'Memorie' => '256 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'apple',
                 'name' => 'iPhone 16 128 GB Negru',
                 'description' => 'Cipul A18, butonul Action și Camera Control. O alegere echilibrată pentru fiecare zi.',
-                'price' => 18999, 'old_price' => 19999, 'stock' => 12, 'color' => 'Negru', 'storage_gb' => 128,
+                'price' => 18999, 'old_price' => 19999, 'stock' => 12, 'color' => 'Negru', 'storage_gb' => 128, 'models' => ['iPhone 16'],
                 'specs' => ['Ecran' => '6,1" Super Retina XDR', 'Cameră' => '48 MP + 12 MP', 'Baterie' => '3561 mAh', 'Memorie' => '128 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'apple',
                 'name' => 'iPhone 16 256 GB Albastru',
                 'description' => 'Cipul A18, butonul Action și Camera Control, în nuanța ultramarin.',
-                'price' => 21499, 'stock' => 6, 'color' => 'Albastru', 'storage_gb' => 256,
+                'price' => 21499, 'stock' => 6, 'color' => 'Albastru', 'storage_gb' => 256, 'models' => ['iPhone 16'],
                 'specs' => ['Ecran' => '6,1" Super Retina XDR', 'Cameră' => '48 MP + 12 MP', 'Baterie' => '3561 mAh', 'Memorie' => '256 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'apple',
                 'name' => 'iPhone 15 128 GB Roz',
                 'description' => 'Dynamic Island, cameră principală de 48 MP și port USB-C.',
-                'price' => 15499, 'old_price' => 16999, 'stock' => 10, 'color' => 'Roz', 'storage_gb' => 128,
+                'price' => 15499, 'old_price' => 16999, 'stock' => 10, 'color' => 'Roz', 'storage_gb' => 128, 'models' => ['iPhone 15'],
                 'specs' => ['Ecran' => '6,1" Super Retina XDR', 'Cameră' => '48 MP + 12 MP', 'Baterie' => '3349 mAh', 'Memorie' => '128 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'apple',
                 'name' => 'iPhone 15 Pro 256 GB Albastru',
                 'description' => 'Primul iPhone din titan, cu cipul A17 Pro și butonul Action.',
-                'price' => 21999, 'old_price' => 24999, 'stock' => 3, 'color' => 'Albastru', 'storage_gb' => 256,
+                'price' => 21999, 'old_price' => 24999, 'stock' => 3, 'color' => 'Albastru', 'storage_gb' => 256, 'models' => ['iPhone 15 Pro'],
                 'specs' => ['Ecran' => '6,1" Super Retina XDR, 120 Hz', 'Cameră' => '48 MP + 12 MP + 12 MP (3x)', 'Baterie' => '3274 mAh', 'Memorie' => '256 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'samsung',
                 'name' => 'Galaxy S24 Ultra 512 GB Gri',
                 'description' => 'Cadru din titan, S Pen integrat și cameră de 200 MP. Galaxy AI pentru traduceri și editare foto.',
-                'price' => 25999, 'old_price' => 28999, 'stock' => 5, 'color' => 'Gri', 'storage_gb' => 512, 'is_featured' => true,
+                'price' => 25999, 'old_price' => 28999, 'stock' => 5, 'color' => 'Gri', 'storage_gb' => 512, 'models' => ['Galaxy S24 Ultra'], 'is_featured' => true,
                 'specs' => ['Ecran' => '6,8" Dynamic AMOLED 2X, 120 Hz', 'Cameră' => '200 MP + 50 MP + 12 MP + 10 MP', 'Baterie' => '5000 mAh', 'Memorie' => '512 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'samsung',
                 'name' => 'Galaxy S24 256 GB Negru',
                 'description' => 'Compact și puternic, cu ecran de 120 Hz și funcțiile Galaxy AI.',
-                'price' => 15999, 'stock' => 2, 'color' => 'Negru', 'storage_gb' => 256,
+                'price' => 15999, 'stock' => 2, 'color' => 'Negru', 'storage_gb' => 256, 'models' => ['Galaxy S24'],
                 'specs' => ['Ecran' => '6,2" Dynamic AMOLED 2X, 120 Hz', 'Cameră' => '50 MP + 12 MP + 10 MP', 'Baterie' => '4000 mAh', 'Memorie' => '256 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'samsung',
                 'name' => 'Galaxy A55 128 GB Albastru',
                 'description' => 'Ramă din metal, sticlă Gorilla Glass Victus+ și rezistență la apă IP67.',
-                'price' => 7499, 'old_price' => 7999, 'stock' => 15, 'color' => 'Albastru', 'storage_gb' => 128,
+                'price' => 7499, 'old_price' => 7999, 'stock' => 15, 'color' => 'Albastru', 'storage_gb' => 128, 'models' => ['Galaxy A55'],
                 'specs' => ['Ecran' => '6,6" Super AMOLED, 120 Hz', 'Cameră' => '50 MP + 12 MP + 5 MP', 'Baterie' => '5000 mAh', 'Memorie' => '128 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'samsung',
                 'name' => 'Galaxy A55 256 GB Mov',
                 'description' => 'Ramă din metal, sticlă Gorilla Glass Victus+ și rezistență la apă IP67.',
-                'price' => 8299, 'stock' => 9, 'color' => 'Mov', 'storage_gb' => 256,
+                'price' => 8299, 'stock' => 9, 'color' => 'Mov', 'storage_gb' => 256, 'models' => ['Galaxy A55'],
                 'specs' => ['Ecran' => '6,6" Super AMOLED, 120 Hz', 'Cameră' => '50 MP + 12 MP + 5 MP', 'Baterie' => '5000 mAh', 'Memorie' => '256 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'xiaomi',
                 'name' => 'Redmi Note 13 Pro 256 GB Negru',
                 'description' => 'Cameră de 200 MP cu stabilizare optică și încărcare rapidă de 67 W.',
-                'price' => 5999, 'old_price' => 6499, 'stock' => 20, 'color' => 'Negru', 'storage_gb' => 256,
+                'price' => 5999, 'old_price' => 6499, 'stock' => 20, 'color' => 'Negru', 'storage_gb' => 256, 'models' => ['Redmi Note 13 Pro'],
                 'specs' => ['Ecran' => '6,67" AMOLED, 120 Hz', 'Cameră' => '200 MP + 8 MP + 2 MP', 'Baterie' => '5000 mAh', 'Memorie' => '256 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'xiaomi',
                 'name' => 'Redmi Note 13 128 GB Verde',
                 'description' => 'Ecran AMOLED de 120 Hz și baterie pentru două zile, la un preț accesibil.',
-                'price' => 3799, 'stock' => 25, 'color' => 'Verde', 'storage_gb' => 128,
+                'price' => 3799, 'stock' => 25, 'color' => 'Verde', 'storage_gb' => 128, 'models' => ['Redmi Note 13'],
                 'specs' => ['Ecran' => '6,67" AMOLED, 120 Hz', 'Cameră' => '108 MP + 8 MP + 2 MP', 'Baterie' => '5000 mAh', 'Memorie' => '128 GB'],
             ],
             [
@@ -141,14 +142,14 @@ class ProductSeeder extends Seeder
                 'category' => 'telefoane', 'brand' => 'google',
                 'name' => 'Pixel 9 128 GB Negru',
                 'description' => 'Cipul Google Tensor G4 și cele mai bune funcții AI de la Google, direct pe telefon.',
-                'price' => 14999, 'stock' => 6, 'color' => 'Negru', 'storage_gb' => 128, 'is_featured' => true,
+                'price' => 14999, 'stock' => 6, 'color' => 'Negru', 'storage_gb' => 128, 'models' => ['Pixel 9'], 'is_featured' => true,
                 'specs' => ['Ecran' => '6,3" Actua OLED, 120 Hz', 'Cameră' => '50 MP + 48 MP', 'Baterie' => '4700 mAh', 'Memorie' => '128 GB'],
             ],
             [
                 'category' => 'telefoane', 'brand' => 'google',
                 'name' => 'Pixel 8 128 GB Verde',
                 'description' => 'Fotografii excelente cu Magic Editor și 7 ani de actualizări garantate.',
-                'price' => 10499, 'old_price' => 11999, 'stock' => 0, 'color' => 'Verde', 'storage_gb' => 128,
+                'price' => 10499, 'old_price' => 11999, 'stock' => 0, 'color' => 'Verde', 'storage_gb' => 128, 'models' => ['Pixel 8'],
                 'specs' => ['Ecran' => '6,2" Actua OLED, 120 Hz', 'Cameră' => '50 MP + 12 MP', 'Baterie' => '4575 mAh', 'Memorie' => '128 GB'],
             ],
             [

@@ -1,0 +1,70 @@
+<?php
+
+/*
+ * Mesajele de validare în română, pentru regulile folosite în aplicație.
+ * :attribute se înlocuiește cu numele câmpului din lista `attributes` de mai jos.
+ */
+return [
+    'accepted' => 'Câmpul :attribute trebuie acceptat.',
+    'array' => 'Câmpul :attribute trebuie să fie o listă.',
+    'boolean' => 'Câmpul :attribute trebuie să fie da sau nu.',
+    'confirmed' => 'Confirmarea pentru :attribute nu se potrivește.',
+    'current_password' => 'Parola curentă nu este corectă.',
+    'email' => 'Câmpul :attribute trebuie să fie o adresă de email validă.',
+    'exists' => 'Valoarea aleasă pentru :attribute nu există.',
+    'file' => 'Câmpul :attribute trebuie să fie un fișier.',
+    'image' => 'Câmpul :attribute trebuie să fie o imagine.',
+    'in' => 'Valoarea aleasă pentru :attribute nu este validă.',
+    'integer' => 'Câmpul :attribute trebuie să fie un număr întreg.',
+    'lowercase' => 'Câmpul :attribute trebuie scris cu litere mici.',
+    'max' => [
+        'array' => 'Câmpul :attribute poate avea cel mult :max elemente.',
+        'file' => 'Fișierul :attribute poate avea cel mult :max KB.',
+        'numeric' => 'Câmpul :attribute poate fi cel mult :max.',
+        'string' => 'Câmpul :attribute poate avea cel mult :max caractere.',
+    ],
+    'mimes' => 'Câmpul :attribute trebuie să fie un fișier de tipul: :values.',
+    'min' => [
+        'array' => 'Câmpul :attribute trebuie să aibă cel puțin :min elemente.',
+        'file' => 'Fișierul :attribute trebuie să aibă cel puțin :min KB.',
+        'numeric' => 'Câmpul :attribute trebuie să fie cel puțin :min.',
+        'string' => 'Câmpul :attribute trebuie să aibă cel puțin :min caractere.',
+    ],
+    'numeric' => 'Câmpul :attribute trebuie să fie un număr.',
+    'password' => [
+        'letters' => 'Câmpul :attribute trebuie să conțină cel puțin o literă.',
+        'mixed' => 'Câmpul :attribute trebuie să conțină cel puțin o literă mare și una mică.',
+        'numbers' => 'Câmpul :attribute trebuie să conțină cel puțin o cifră.',
+        'symbols' => 'Câmpul :attribute trebuie să conțină cel puțin un simbol.',
+        'uncompromised' => 'Această parolă a apărut într-o scurgere de date. Alege alta.',
+    ],
+    'regex' => 'Formatul câmpului :attribute nu este valid.',
+    'required' => 'Câmpul :attribute este obligatoriu.',
+    'string' => 'Câmpul :attribute trebuie să fie text.',
+    'unique' => 'Valoarea pentru :attribute este deja folosită.',
+
+    'attributes' => [
+        'name' => 'nume',
+        'email' => 'email',
+        'phone' => 'telefon',
+        'password' => 'parolă',
+        'current_password' => 'parola curentă',
+        'address' => 'adresă',
+        'city' => 'oraș',
+        'payment_method' => 'metoda de plată',
+        'comment' => 'comentariu',
+        'customer_name' => 'nume',
+        'price' => 'preț',
+        'old_price' => 'preț vechi',
+        'stock' => 'stoc',
+        'description' => 'descriere',
+        'image' => 'imagine',
+        'category_id' => 'categorie',
+        'brand_id' => 'brand',
+        'storage_gb' => 'memorie',
+        'color' => 'culoare',
+        'slug' => 'slug',
+        'quantity' => 'cantitate',
+        'status' => 'status',
+    ],
+];

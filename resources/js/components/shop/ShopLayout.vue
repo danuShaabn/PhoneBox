@@ -1,0 +1,150 @@
+<script setup lang="ts">
+import { Link, router, usePage } from '@inertiajs/vue3';
+import {
+    LogOut,
+    Search,
+    Settings,
+    ShieldUser,
+    Smartphone,
+    User,
+} from 'lucide-vue-next';
+import { computed, ref } from 'vue';
+import FlashToast from '@/components/shop/FlashToast.vue';
+
+const page = usePage();
+const user = computed(() => page.props.auth.user);
+
+// câmpul de căutare din navbar trimite la catalog cu ?q=...
+const search = ref('');
+
+function submitSearch() {
+    router.get('/produse', search.value ? { q: search.value } : {});
+}
+</script>
+
+<template>
+    <div class="flex min-h-screen flex-col">
+        <header
+            class="sticky top-0 z-30 border-b border-black/5 bg-page/85 backdrop-blur"
+        >
+            <div
+                class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3"
+            >
+                <Link
+                    href="/"
+                    class="flex items-center gap-2 text-xl font-bold tracking-tight"
+                >
+                    <span
+                        class="flex size-9 items-center justify-center rounded-full bg-accent text-white"
+                    >
+                        <Smartphone class="size-5" />
+                    </span>
+                    PhoneBox
+                </Link>
+
+                <form
+                    class="order-last w-full md:order-none md:ml-4 md:w-auto md:flex-1"
+                    role="search"
+                    @submit.prevent="submitSearch"
+                >
+                    <label class="relative block md:max-w-md">
+                        <span class="sr-only">Caută produse</span>
+                        <Search
+                            class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-muted"
+                        />
+                        <input
+                            v-model="search"
+                            type="search"
+                            placeholder="Caută telefoane și accesorii..."
+                            class="w-full rounded-full border border-black/10 bg-tile py-2.5 pr-4 pl-10 text-sm outline-none focus:border-accent"
+                        />
+                    </label>
+                </form>
+
+                <nav
+                    class="ml-auto flex items-center gap-1 text-sm font-medium"
+                >
+                    <Link
+                        href="/produse"
+                        class="rounded-full px-4 py-2 hover:bg-black/5"
+                    >
+                        Catalog
+                    </Link>
+
+                    <template v-if="user">
+                        <Link
+                            v-if="user.is_admin"
+                            href="/admin"
+                            class="flex items-center gap-1 rounded-full px-4 py-2 hover:bg-black/5"
+                        >
+                            <ShieldUser class="size-4" /> Admin
+                        </Link>
+
+                        <!-- meniul contului: <details> se deschide/închide singur, fără JavaScript -->
+                        <details class="group relative">
+                            <summary
+                                class="flex cursor-pointer list-none items-center gap-2 rounded-full px-4 py-2 hover:bg-black/5"
+                            >
+                                <User class="size-4" />
+                                <span class="hidden sm:inline">{{
+                                    user.name
+                                }}</span>
+                            </summary>
+                            <div
+                                class="absolute right-0 mt-2 w-52 rounded-2xl border border-black/5 bg-tile p-2 shadow-lg"
+                            >
+                                <Link
+                                    href="/profil"
+                                    class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-black/5"
+                                >
+                                    <Settings class="size-4" /> Profilul meu
+                                </Link>
+                                <Link
+                                    href="/logout"
+                                    method="post"
+                                    as="button"
+                                    class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left hover:bg-black/5"
+                                >
+                                    <LogOut class="size-4" /> Ieșire
+                                </Link>
+                            </div>
+                        </details>
+                    </template>
+
+                    <template v-else>
+                        <Link
+                            href="/login"
+                            class="rounded-full px-4 py-2 hover:bg-black/5"
+                        >
+                            Intră în cont
+                        </Link>
+                        <Link
+                            href="/inregistrare"
+                            class="hidden rounded-full bg-accent px-4 py-2 text-white hover:opacity-90 sm:block"
+                        >
+                            Înregistrare
+                        </Link>
+                    </template>
+                </nav>
+            </div>
+        </header>
+
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:py-8">
+            <slot />
+        </main>
+
+        <footer class="border-t border-black/5 py-8 text-sm text-ink-muted">
+            <div
+                class="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 sm:flex-row"
+            >
+                <p>
+                    © {{ new Date().getFullYear() }} PhoneBox. Telefoane și
+                    accesorii.
+                </p>
+                <p>Livrare gratuită pentru comenzile de peste 1 000 lei.</p>
+            </div>
+        </footer>
+
+        <FlashToast />
+    </div>
+</template>
