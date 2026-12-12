@@ -32,9 +32,55 @@ Interfața e în **română, engleză și rusă**, iar prețurile sunt în lei (
 | Email          | PHPMailer 7.5 prin SMTP Gmail                                                                                   |
 | Biblioteci Vue | Embla Carousel (slider-e), @vueform/slider (filtrul de preț), Leaflet + OpenStreetMap (harta), Lucide (iconițe) |
 
-## Instalare
+## Pornire cu Docker (recomandat)
 
-Ai nevoie de: **PHP 8.3+**, **Composer**, **Node.js 20+** și **Docker Desktop** (pentru MySQL).
+Ai nevoie doar de **Docker Desktop**. Nu trebuie instalate PHP, Composer sau Node.js.
+
+```powershell
+docker compose up -d --build
+```
+
+Prima pornire durează câteva minute, pentru că imaginea se construiește de la zero. Apoi deschide <http://localhost:8080>.
+
+Ce pornește:
+
+| Container       | Ce face                                                                          |
+| --------------- | -------------------------------------------------------------------------------- |
+| `magazin-app`   | Laravel + interfața Vue (deja construită), servite de Apache, pe portul **8080** |
+| `magazin-mysql` | MySQL 8.4, pe portul **3306**                                                    |
+
+La fiecare pornire, `docker/entrypoint.sh`:
+
+1. pune cheia aplicației, dacă lipsește din `.env`;
+2. rulează migrările;
+3. adaugă datele de test, doar dacă baza de date e goală;
+4. copiază pozele produselor și leagă `public/storage`.
+
+Datele rămân în volumele `mysql-data` și `app-storage`, chiar dacă oprești sau recreezi containerele.
+
+Imaginea se construiește în 3 etape, ca să rămână mică:
+
+1. **base**: PHP 8.4, Apache și extensiile necesare;
+2. **build**: `composer install`, apoi `npm ci` și `npm run build` (aici e nevoie și de Node.js);
+3. **app**: doar codul și interfața construită, fără Node.js și `node_modules`.
+
+Comenzi utile:
+
+```powershell
+docker compose ps                              # ce containere rulează
+docker compose logs -f app                     # jurnalul aplicației
+docker compose exec app php artisan test       # testele, în container (pe SQLite, nu ating MySQL)
+docker compose exec app php artisan migrate:fresh --seed   # baza de date de la zero
+docker compose down                            # oprește (datele rămân)
+```
+
+Dacă există un fișier `.env`, containerul îi ia setările, de exemplu Gmail-ul. Adresa bazei de date e înlocuită automat cu `mysql`, numele containerului din rețeaua Docker.
+
+## Instalare fără Docker pentru aplicație (pentru dezvoltare)
+
+Așa lucrezi la cod cu reîncărcare automată. MySQL rulează tot în Docker.
+
+Ai nevoie de: **PHP 8.3+**, **Composer**, **Node.js 20+** și **Docker Desktop**.
 
 ```powershell
 # 1. dependențele
@@ -45,8 +91,8 @@ npm install
 copy .env.example .env
 php artisan key:generate
 
-# 3. baza de date MySQL în Docker (Docker Desktop trebuie să fie pornit)
-docker compose up -d
+# 3. doar baza de date MySQL în Docker
+docker compose up -d mysql
 
 # 4. tabelele, conturile de test și cele 45 de produse cu poze
 php artisan migrate --seed
@@ -57,11 +103,11 @@ npm run build
 php artisan serve
 ```
 
-Apoi deschide <http://localhost:8000>.
-
-În timp ce lucrezi la cod, `composer dev` pornește deodată serverul și Vite, care reîncarcă pagina la fiecare modificare.
+Apoi deschide <http://localhost:8000>. În timp ce lucrezi la cod, `composer dev` pornește deodată serverul și Vite, care reîncarcă pagina la fiecare modificare.
 
 > Dacă vrei să o iei de la zero: `php artisan migrate:fresh --seed` șterge tot și repune datele de test.
+>
+> Dacă pagina apare albă după ce ai oprit `npm run dev`, șterge fișierul `public/hot`. Fără el, Laravel folosește din nou fișierele din `npm run build`.
 
 ## Conturi de test
 
@@ -70,9 +116,9 @@ Apoi deschide <http://localhost:8000>.
 | Administrator | `admin@magazin.md`  | `password` |
 | Client        | `client@magazin.md` | `password` |
 
-La login se cere și un **cod de 6 cifre trimis pe email**. Cât timp Gmail nu e configurat (vezi mai jos), emailurile nu pleacă, ci se scriu în `storage/logs/laravel.log`: codul îl iei de acolo.
+La login se cere și un **cod de 6 cifre trimis pe email**. Cât timp Gmail nu e configurat (vezi mai jos), emailurile nu pleacă, ci se scriu în `storage/logs/laravel.log`: codul îl iei de acolo. În Docker, îl vezi cu `docker compose exec app tail -n 40 storage/logs/laravel.log`.
 
-Panoul de admin e la <http://localhost:8000/admin>. Pentru oricine nu e admin, adresa răspunde cu **404** (nu 403), ca să nu se afle că există.
+Panoul de admin e la `/admin` (de exemplu <http://localhost:8080/admin> în Docker). Pentru oricine nu e admin, adresa răspunde cu **404** (nu 403), ca să nu se afle că există.
 
 ## Emailuri prin Gmail (opțional)
 
@@ -136,6 +182,7 @@ resources/js/components   componente: shop/ (magazin) și admin/
 resources/js/i18n         traducerile interfeței
 database/seeders          datele de test și pozele produselor
 lib/phpmailer             PHPMailer (vezi mai jos de ce e aici)
+Dockerfile, docker/       imaginea aplicației și scriptul ei de pornire
 tests/Feature             testele Pest
 ```
 

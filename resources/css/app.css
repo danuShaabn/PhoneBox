@@ -27,6 +27,7 @@
     --ink: #0b0b0b;
     --ink-muted: #66665f;
     --accent: #1f4bff;
+    --scrollbar: rgb(11 11 11 / 0.22);
     --on-accent: #ffffff;
     --panel: #0b0b0b;
 
@@ -50,6 +51,7 @@
     --ink: #f2f2ef;
     --ink-muted: #a0a09a;
     --accent: #5b7bff;
+    --scrollbar: rgb(242 242 239 / 0.22);
     --on-accent: #0a0a0a;
     --panel: #222222;
 
@@ -103,6 +105,43 @@ body {
     /* plasă de siguranță: nimic nu poate crea scroll orizontal pe pagină
        (clip, nu hidden, ca să meargă în continuare header-ul sticky) */
     overflow-x: clip;
+}
+
+/*
+ * Scrollbar personalizat: subțire, cu mânerul în culoarea textului (--scrollbar, transparent)
+ * și cobalt la hover. Culorile vin din variabilele temei, deci merge și pe tema întunecată.
+ * Chrome / Edge / Safari folosesc ::-webkit-scrollbar; Firefox doar scrollbar-color.
+ */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    /* bordura transparentă face mânerul mai subțire decât zona pe care se poate apuca */
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--scrollbar) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: var(--accent);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+@supports (-moz-appearance: none) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar) transparent;
+    }
 }
 
 /*

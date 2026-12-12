@@ -3,7 +3,7 @@ import { currentConsent, onConsentChange } from '@/composables/useConsent';
 import { notify } from '@/composables/useToast';
 import { i18n, t } from '@/i18n';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'PhoneBox';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
