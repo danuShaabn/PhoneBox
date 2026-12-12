@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
+import LanguageSwitcher from '@/components/shop/LanguageSwitcher.vue';
 import Logo from '@/components/shop/Logo.vue';
 import { useConsent } from '@/composables/useConsent';
 import { formatPrice } from '@/lib/shop';
@@ -11,7 +12,7 @@ const { settingsOpen } = useConsent();
 // doar lucruri pe care magazinul le face cu adevărat
 const perks = [
     {
-        title: `Livrare gratuită de la ${formatPrice(1000)}`,
+        title: 'Livrare gratuită de la {amount}',
         text: 'Sub această sumă, livrarea costă 50 lei.',
     },
     { title: 'Plătești la livrare', text: 'Numerar sau cu cardul, la curier.' },
@@ -58,8 +59,12 @@ const columns = [
         <div class="border-b border-ink/10">
             <ul class="mx-auto grid max-w-7xl gap-6 px-4 py-8 md:grid-cols-3">
                 <li v-for="perk in perks" :key="perk.title">
-                    <p class="font-semibold">{{ perk.title }}</p>
-                    <p class="mt-1 text-sm text-ink-muted">{{ perk.text }}</p>
+                    <p class="font-semibold">
+                        {{ $t(perk.title, { amount: formatPrice(1000) }) }}
+                    </p>
+                    <p class="mt-1 text-sm text-ink-muted">
+                        {{ $t(perk.text) }}
+                    </p>
                 </li>
             </ul>
         </div>
@@ -68,12 +73,15 @@ const columns = [
             class="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr]"
         >
             <div>
-                <Link href="/" aria-label="PhoneBox, pagina principală"
+                <Link href="/" :aria-label="$t('PhoneBox, pagina principală')"
                     ><Logo
                 /></Link>
                 <p class="mt-4 max-w-xs text-sm text-ink-muted">
-                    Telefoane și accesorii de la Apple, Samsung, Xiaomi și
-                    Google, cu livrare în toată Moldova.
+                    {{
+                        $t(
+                            'Telefoane și accesorii de la Apple, Samsung, Xiaomi și Google, cu livrare în toată Moldova.',
+                        )
+                    }}
                 </p>
             </div>
 
@@ -85,7 +93,7 @@ const columns = [
                 <h2
                     class="text-sm font-semibold tracking-wide text-ink-muted uppercase"
                 >
-                    {{ column.title }}
+                    {{ $t(column.title) }}
                 </h2>
                 <ul class="mt-4 space-y-2.5">
                     <li v-for="link in column.links" :key="link.href">
@@ -93,7 +101,7 @@ const columns = [
                             :href="link.href"
                             class="text-sm underline-offset-4 hover:text-accent hover:underline"
                         >
-                            {{ link.label }}
+                            {{ $t(link.label) }}
                         </Link>
                     </li>
                     <li v-if="column.title === 'Informații'">
@@ -102,7 +110,7 @@ const columns = [
                             class="text-sm underline-offset-4 hover:text-accent hover:underline"
                             @click="settingsOpen = true"
                         >
-                            Setări cookies
+                            {{ $t('Setări cookies') }}
                         </button>
                     </li>
                 </ul>
@@ -112,7 +120,7 @@ const columns = [
                 <h2
                     class="text-sm font-semibold tracking-wide text-ink-muted uppercase"
                 >
-                    Contact
+                    {{ $t('Contact') }}
                 </h2>
                 <address class="mt-4 space-y-2.5 text-sm not-italic">
                     <p>{{ shop.address }}</p>
@@ -138,8 +146,8 @@ const columns = [
                         :key="row.days"
                         class="flex justify-between gap-4"
                     >
-                        <dt class="text-ink-muted">{{ row.days }}</dt>
-                        <dd>{{ row.time }}</dd>
+                        <dt class="text-ink-muted">{{ $t(row.days) }}</dt>
+                        <dd>{{ $t(row.time) }}</dd>
                     </div>
                 </dl>
             </div>
@@ -150,19 +158,23 @@ const columns = [
                 class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between"
             >
                 <p>
-                    © {{ new Date().getFullYear() }} PhoneBox. Toate drepturile
-                    rezervate.
+                    © {{ new Date().getFullYear() }} PhoneBox.
+                    {{ $t('Toate drepturile rezervate.') }}
                 </p>
-                <ul class="flex flex-wrap gap-2" aria-label="Metode de plată">
+                <LanguageSwitcher variant="inline" />
+                <ul
+                    class="flex flex-wrap gap-2"
+                    :aria-label="$t('Metode de plată')"
+                >
                     <li
                         class="rounded-xs border border-ink/15 px-2.5 py-1 text-xs font-semibold text-ink"
                     >
-                        Numerar
+                        {{ $t('Numerar') }}
                     </li>
                     <li
                         class="rounded-xs border border-ink/15 px-2.5 py-1 text-xs font-semibold text-ink"
                     >
-                        Card la livrare
+                        {{ $t('Card la livrare') }}
                     </li>
                 </ul>
             </div>

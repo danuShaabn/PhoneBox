@@ -10,9 +10,13 @@ return [
     'boolean' => 'Câmpul :attribute trebuie să fie da sau nu.',
     'confirmed' => 'Confirmarea pentru :attribute nu se potrivește.',
     'current_password' => 'Parola curentă nu este corectă.',
+    'digits' => 'Câmpul :attribute trebuie să aibă :digits cifre.',
     'email' => 'Câmpul :attribute trebuie să fie o adresă de email validă.',
     'exists' => 'Valoarea aleasă pentru :attribute nu există.',
     'file' => 'Câmpul :attribute trebuie să fie un fișier.',
+    'gt' => [
+        'numeric' => 'Câmpul :attribute trebuie să fie mai mare decât :value.',
+    ],
     'image' => 'Câmpul :attribute trebuie să fie o imagine.',
     'in' => 'Valoarea aleasă pentru :attribute nu este validă.',
     'integer' => 'Câmpul :attribute trebuie să fie un număr întreg.',
@@ -66,5 +70,8 @@ return [
         'slug' => 'slug',
         'quantity' => 'cantitate',
         'status' => 'status',
+        'code' => 'cod',
+        'notification_email' => 'adresa pentru notificări',
+        'locale' => 'limbă',
     ],
 ];

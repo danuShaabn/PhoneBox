@@ -7,6 +7,7 @@ import LoadingButton from '@/components/shop/LoadingButton.vue';
 import OrderStatusBadge from '@/components/shop/OrderStatusBadge.vue';
 import { formatDate, formatPrice } from '@/lib/shop';
 import type { Order, OrderStatus, User } from '@/types';
+import { t } from '@/i18n';
 
 const props = defineProps<{
     order: Order & { user: User };
@@ -18,11 +19,16 @@ const processing = ref<OrderStatus | null>(null);
 
 function changeStatus(status: OrderStatus, label: string) {
     const warning =
-        status === 'cancelled' ? ' Produsele se vor întoarce în stoc.' : '';
+        status === 'cancelled'
+            ? ' ' + t('Produsele se vor întoarce în stoc.')
+            : '';
 
     if (
         !confirm(
-            `Schimbi statusul comenzii #${props.order.id} în „${label}”?${warning}`,
+            t('Schimbi statusul comenzii #{id} în „{status}”?', {
+                id: props.order.id,
+                status: label,
+            }) + warning,
         )
     ) {
         return;
@@ -41,22 +47,22 @@ function changeStatus(status: OrderStatus, label: string) {
 </script>
 
 <template>
-    <Head :title="`Comanda #${order.id} · Admin`" />
+    <Head :title="`${$t('Comanda #{id}', { id: order.id })} · Admin`" />
 
-    <AdminLayout :title="`Comanda #${order.id}`">
+    <AdminLayout :title="$t('Comanda #{id}', { id: order.id })">
         <template #actions>
             <Link
                 href="/admin/comenzi"
                 class="flex items-center gap-1 text-sm font-medium text-ink-muted hover:text-ink"
             >
-                <ArrowLeft class="size-4" /> Toate comenzile
+                <ArrowLeft class="size-4" /> {{ $t('Toate comenzile') }}
             </Link>
         </template>
 
         <div class="grid items-start gap-6 xl:grid-cols-[1fr_340px]">
             <div class="space-y-6">
                 <section class="rounded-3xl bg-tile p-6">
-                    <h2 class="mb-4 text-xl font-bold">Produse</h2>
+                    <h2 class="mb-4 text-xl font-bold">{{ $t('Produse') }}</h2>
                     <ul class="divide-y divide-ink/5">
                         <li
                             v-for="item in order.items"
@@ -72,7 +78,9 @@ function changeStatus(status: OrderStatus, label: string) {
                                     {{ item.product_name }}
                                 </Link>
                                 <span v-else class="font-medium"
-                                    >{{ item.product_name }} (șters)</span
+                                    >{{ item.product_name }} ({{
+                                        $t('șters')
+                                    }})</span
                                 >
                                 <p class="text-sm text-ink-muted">
                                     {{ item.quantity }} ×
@@ -88,37 +96,41 @@ function changeStatus(status: OrderStatus, label: string) {
                         class="mt-4 space-y-2 border-t border-ink/5 pt-4 text-sm"
                     >
                         <div class="flex justify-between">
-                            <dt class="text-ink-muted">Subtotal</dt>
+                            <dt class="text-ink-muted">{{ $t('Subtotal') }}</dt>
                             <dd>{{ formatPrice(order.subtotal) }}</dd>
                         </div>
                         <div class="flex justify-between">
-                            <dt class="text-ink-muted">Livrare</dt>
+                            <dt class="text-ink-muted">{{ $t('Livrare') }}</dt>
                             <dd>
                                 {{
                                     order.shipping === 0
-                                        ? 'Gratuită'
+                                        ? $t('Gratuită')
                                         : formatPrice(order.shipping)
                                 }}
                             </dd>
                         </div>
                         <div class="flex justify-between text-lg font-bold">
-                            <dt>Total</dt>
+                            <dt>{{ $t('Total') }}</dt>
                             <dd>{{ formatPrice(order.total) }}</dd>
                         </div>
                     </dl>
                 </section>
 
                 <section class="rounded-3xl bg-tile p-6">
-                    <h2 class="mb-4 text-xl font-bold">Client și livrare</h2>
+                    <h2 class="mb-4 text-xl font-bold">
+                        {{ $t('Client și livrare') }}
+                    </h2>
                     <dl class="grid gap-4 text-sm sm:grid-cols-2">
                         <div>
-                            <dt class="text-ink-muted">Destinatar</dt>
+                            <dt class="text-ink-muted">
+                                {{ $t('Destinatar') }}
+                            </dt>
                             <dd class="font-medium">
                                 {{ order.customer_name }}
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-ink-muted">Telefon</dt>
+                            <dt class="text-ink-muted">{{ $t('Telefon') }}</dt>
                             <dd class="font-medium">
                                 <a
                                     :href="`tel:${order.phone}`"
@@ -128,31 +140,33 @@ function changeStatus(status: OrderStatus, label: string) {
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-ink-muted">Adresă</dt>
+                            <dt class="text-ink-muted">{{ $t('Adresă') }}</dt>
                             <dd class="font-medium">
                                 {{ order.address }}, {{ order.city }}
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-ink-muted">Plata</dt>
+                            <dt class="text-ink-muted">{{ $t('Plata') }}</dt>
                             <dd class="font-medium">
                                 {{ order.payment_label }}
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-ink-muted">Cont</dt>
+                            <dt class="text-ink-muted">{{ $t('Cont') }}</dt>
                             <dd class="font-medium">
                                 {{ order.user.name }} ({{ order.user.email }})
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-ink-muted">Plasată</dt>
+                            <dt class="text-ink-muted">{{ $t('Plasată') }}</dt>
                             <dd class="font-medium">
                                 {{ formatDate(order.created_at) }}
                             </dd>
                         </div>
                         <div v-if="order.comment" class="sm:col-span-2">
-                            <dt class="text-ink-muted">Comentariu</dt>
+                            <dt class="text-ink-muted">
+                                {{ $t('Comentariu') }}
+                            </dt>
                             <dd class="font-medium">{{ order.comment }}</dd>
                         </div>
                     </dl>
@@ -160,7 +174,7 @@ function changeStatus(status: OrderStatus, label: string) {
             </div>
 
             <section class="rounded-3xl bg-tile p-6 xl:sticky xl:top-8">
-                <h2 class="text-xl font-bold">Status</h2>
+                <h2 class="text-xl font-bold">{{ $t('Status') }}</h2>
                 <div class="mt-3">
                     <OrderStatusBadge
                         :status="order.status"
@@ -169,7 +183,9 @@ function changeStatus(status: OrderStatus, label: string) {
                 </div>
 
                 <div v-if="nextStatuses.length" class="mt-6 space-y-2">
-                    <p class="text-sm text-ink-muted">Schimbă statusul în:</p>
+                    <p class="text-sm text-ink-muted">
+                        {{ $t('Schimbă statusul în:') }}
+                    </p>
                     <LoadingButton
                         v-for="next in nextStatuses"
                         :key="next.value"
@@ -187,7 +203,11 @@ function changeStatus(status: OrderStatus, label: string) {
                     </LoadingButton>
                 </div>
                 <p v-else class="mt-6 text-sm text-ink-muted">
-                    Comanda e finalizată; statusul nu se mai poate schimba.
+                    {{
+                        $t(
+                            'Comanda e finalizată; statusul nu se mai poate schimba.',
+                        )
+                    }}
                 </p>
             </section>
         </div>

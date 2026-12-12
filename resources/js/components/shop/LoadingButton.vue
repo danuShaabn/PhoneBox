@@ -85,7 +85,7 @@ withDefaults(
             <Check class="size-4" />
             {{ successText }}
         </span>
-        <span v-if="loading" class="sr-only">Se procesează…</span>
+        <span v-if="loading" class="sr-only">{{ $t('Se procesează…') }}</span>
         <span v-else-if="success" class="sr-only" role="status">{{
             successText
         }}</span>

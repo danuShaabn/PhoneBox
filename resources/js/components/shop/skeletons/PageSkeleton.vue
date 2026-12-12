@@ -30,7 +30,7 @@ const kind = computed(() => {
 
 <template>
     <div role="status" aria-live="polite" class="min-h-[70vh] animate-fade-in">
-        <span class="sr-only">Se încarcă pagina…</span>
+        <span class="sr-only">{{ $t('Se încarcă pagina…') }}</span>
 
         <!-- homepage: grila bento -->
         <div

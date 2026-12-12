@@ -1,12 +1,13 @@
+import { intlLocale, t } from '@/i18n';
 import type { CategoryColor } from '@/types';
 
-const priceFormatter = new Intl.NumberFormat('ro-MD', {
-    maximumFractionDigits: 0,
-});
-
-/** 27999 → „27.999 lei” */
+/** 27999 → „27.999 lei” / „27,999 MDL” / „27 999 лей” (după limba aleasă) */
 export function formatPrice(value: number): string {
-    return `${priceFormatter.format(value)} lei`;
+    const number = new Intl.NumberFormat(intlLocale(), {
+        maximumFractionDigits: 0,
+    }).format(value);
+
+    return `${number} ${t('lei')}`;
 }
 
 /**
@@ -21,17 +22,15 @@ export const categoryBg: Record<CategoryColor, string> = {
     rose: 'bg-rose',
 };
 
-const dateFormatter = new Intl.DateTimeFormat('ro-MD', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-});
-
-/** „2026-12-11T17:20:00Z” → „11 decembrie 2026 la 19:20” (ora Moldovei) */
+/** „2026-12-11T17:20:00Z” → „11 decembrie 2026 la 19:20” (în limba aleasă) */
 export function formatDate(value: string): string {
-    return dateFormatter.format(new Date(value));
+    return new Intl.DateTimeFormat(intlLocale(), {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+    }).format(new Date(value));
 }
 
 /**

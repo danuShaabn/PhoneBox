@@ -61,7 +61,9 @@ function toggle() {
     <button
         type="button"
         :aria-pressed="isFavorite"
-        :aria-label="isFavorite ? 'Scoate din favorite' : 'Adaugă la favorite'"
+        :aria-label="
+            $t(isFavorite ? 'Scoate din favorite' : 'Adaugă la favorite')
+        "
         class="flex press items-center justify-center gap-2 rounded-xs hover:scale-110"
         :class="
             withLabel
@@ -78,7 +80,7 @@ function toggle() {
             ]"
         />
         <span v-if="withLabel">{{
-            isFavorite ? 'În favorite' : 'Adaugă la favorite'
+            $t(isFavorite ? 'În favorite' : 'Adaugă la favorite')
         }}</span>
     </button>
 </template>

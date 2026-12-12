@@ -7,6 +7,7 @@ import Pagination from '@/components/shop/Pagination.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import { formatPrice } from '@/lib/shop';
 import type { Paginated, Product } from '@/types';
+import { t } from '@/i18n';
 
 const props = defineProps<{
     products: Paginated<Product>;
@@ -30,7 +31,9 @@ watch(q, (value) => {
 function destroy(product: Product) {
     if (
         confirm(
-            `Ștergi produsul „${product.name}”? Acțiunea nu poate fi anulată.`,
+            t('Ștergi produsul „{name}”? Acțiunea nu poate fi anulată.', {
+                name: product.name,
+            }),
         )
     ) {
         router.delete(`/admin/produse/${product.id}`, { preserveScroll: true });
@@ -39,23 +42,23 @@ function destroy(product: Product) {
 </script>
 
 <template>
-    <Head title="Produse · Admin" />
+    <Head :title="$t('Produse · Admin')" />
 
-    <AdminLayout title="Produse">
+    <AdminLayout :title="$t('Produse')">
         <template #actions>
             <Link
                 href="/admin/produse/create"
                 class="flex press items-center gap-2 rounded-xs bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
             >
-                <Plus class="size-4" /> Produs nou
+                <Plus class="size-4" /> {{ $t('Produs nou') }}
             </Link>
         </template>
 
         <input
             v-model="q"
             type="search"
-            placeholder="Caută după nume..."
-            aria-label="Caută produse"
+            :placeholder="$t('Caută după nume...')"
+            :aria-label="$t('Caută produse')"
             class="mb-4 w-full max-w-sm rounded-xs border border-ink/10 bg-tile px-4 py-2 text-sm outline-none focus:border-accent"
         />
 
@@ -63,12 +66,12 @@ function destroy(product: Product) {
             <table class="w-full text-left text-sm">
                 <thead class="border-b border-ink/5 text-ink-muted">
                     <tr>
-                        <th class="p-4 font-medium">Produs</th>
-                        <th class="p-4 font-medium">Categorie</th>
-                        <th class="p-4 font-medium">Preț</th>
-                        <th class="p-4 font-medium">Stoc</th>
+                        <th class="p-4 font-medium">{{ $t('Produs') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Categorie') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Preț') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Stoc') }}</th>
                         <th class="p-4 font-medium">
-                            <span class="sr-only">Acțiuni</span>
+                            <span class="sr-only">{{ $t('Acțiuni') }}</span>
                         </th>
                     </tr>
                 </thead>
@@ -88,7 +91,7 @@ function destroy(product: Product) {
                                         <Star
                                             v-if="product.is_featured"
                                             class="size-4 shrink-0 fill-amber-400 text-amber-400"
-                                            aria-label="Recomandat"
+                                            :aria-label="$t('Recomandat')"
                                         />
                                     </p>
                                     <p class="text-ink-muted">
@@ -128,14 +131,22 @@ function destroy(product: Product) {
                                 <Link
                                     :href="`/admin/produse/${product.id}/edit`"
                                     class="rounded-xs p-2 hover:bg-ink/5"
-                                    :aria-label="`Editează ${product.name}`"
+                                    :aria-label="
+                                        $t('Editează {name}', {
+                                            name: product.name,
+                                        })
+                                    "
                                 >
                                     <Pencil class="size-4" />
                                 </Link>
                                 <button
                                     type="button"
                                     class="rounded-xs p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
-                                    :aria-label="`Șterge ${product.name}`"
+                                    :aria-label="
+                                        $t('Șterge {name}', {
+                                            name: product.name,
+                                        })
+                                    "
                                     @click="destroy(product)"
                                 >
                                     <Trash2 class="size-4" />
@@ -145,7 +156,7 @@ function destroy(product: Product) {
                     </tr>
                     <tr v-if="!products.data.length">
                         <td colspan="5" class="p-8 text-center text-ink-muted">
-                            Niciun produs găsit.
+                            {{ $t('Niciun produs găsit.') }}
                         </td>
                     </tr>
                 </tbody>

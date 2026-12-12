@@ -60,21 +60,23 @@ const categories = [
     >
         <section
             v-if="consent === null && !settingsOpen"
-            aria-label="Cookies"
+            :aria-label="$t('Cookies')"
             class="fixed inset-x-0 bottom-0 z-[70] border-t-2 border-ink bg-tile"
         >
             <div
                 class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 md:flex-row md:items-center"
             >
                 <p class="flex-1 text-sm">
-                    Folosim cookies necesare ca magazinul să funcționeze (cont,
-                    coș, securitate). Cu acordul tău mai ținem minte tema aleasă
-                    și salvăm pagini pentru folosire offline.
+                    {{
+                        $t(
+                            'Folosim cookies necesare ca magazinul să funcționeze (cont, coș, securitate). Cu acordul tău mai ținem minte tema aleasă și salvăm pagini pentru folosire offline.',
+                        )
+                    }}
                     <Link
                         href="/confidentialitate"
                         class="font-semibold underline underline-offset-4"
                     >
-                        Politica de confidențialitate
+                        {{ $t('Politica de confidențialitate') }}
                     </Link>
                 </p>
                 <div class="flex flex-wrap gap-2">
@@ -83,21 +85,21 @@ const categories = [
                         class="btn btn-secondary py-2.5"
                         @click="save({ preferences: false, offline: false })"
                     >
-                        Doar necesare
+                        {{ $t('Doar necesare') }}
                     </button>
                     <button
                         type="button"
                         class="btn btn-secondary py-2.5"
                         @click="save({ preferences: true, offline: true })"
                     >
-                        Accept toate
+                        {{ $t('Accept toate') }}
                     </button>
                     <button
                         type="button"
                         class="btn py-2.5 underline underline-offset-4"
                         @click="settingsOpen = true"
                     >
-                        Setări
+                        {{ $t('Setări') }}
                     </button>
                 </div>
             </div>
@@ -109,8 +111,8 @@ const categories = [
         v-if="consent !== null && !settingsOpen"
         type="button"
         class="fixed bottom-4 left-4 z-40 flex size-11 press items-center justify-center rounded-xs border border-ink/15 bg-tile text-ink-muted shadow-sm hover:text-ink"
-        aria-label="Setări cookies"
-        title="Setări cookies"
+        :aria-label="$t('Setări cookies')"
+        :title="$t('Setări cookies')"
         @click="settingsOpen = true"
     >
         <Cookie class="size-5" />
@@ -137,12 +139,12 @@ const categories = [
             >
                 <div class="flex items-start justify-between gap-4">
                     <h2 id="cookie-title" class="text-2xl font-bold">
-                        Setări cookies
+                        {{ $t('Setări cookies') }}
                     </h2>
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        aria-label="Închide"
+                        :aria-label="$t('Închide')"
                         @click="settingsOpen = false"
                     >
                         <X class="size-5" />
@@ -152,16 +154,18 @@ const categories = [
                 <ul class="mt-4 divide-y divide-ink/10">
                     <li class="flex items-start gap-4 py-4">
                         <div class="flex-1">
-                            <p class="font-semibold">Necesare</p>
+                            <p class="font-semibold">{{ $t('Necesare') }}</p>
                             <p class="mt-1 text-sm text-ink-muted">
-                                Sesiunea, coșul, protecția formularelor și
-                                alegerea de aici. Fără ele magazinul nu
-                                funcționează.
+                                {{
+                                    $t(
+                                        'Sesiunea, coșul, protecția formularelor și alegerea de aici. Fără ele magazinul nu funcționează.',
+                                    )
+                                }}
                             </p>
                         </div>
-                        <span class="text-sm font-medium text-ink-muted"
-                            >Mereu active</span
-                        >
+                        <span class="text-sm font-medium text-ink-muted">{{
+                            $t('Mereu active')
+                        }}</span>
                     </li>
                     <li
                         v-for="category in categories"
@@ -196,14 +200,14 @@ const categories = [
                         class="btn btn-primary"
                         @click="save({ ...draft })"
                     >
-                        Salvează alegerea
+                        {{ $t('Salvează alegerea') }}
                     </button>
                     <button
                         type="button"
                         class="btn btn-secondary"
                         @click="save({ preferences: true, offline: true })"
                     >
-                        Accept toate
+                        {{ $t('Accept toate') }}
                     </button>
                 </div>
             </div>

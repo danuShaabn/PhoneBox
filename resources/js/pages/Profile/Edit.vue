@@ -66,13 +66,13 @@ function updatePassword() {
 </script>
 
 <template>
-    <Head title="Profilul meu" />
+    <Head :title="$t('Profilul meu')" />
 
     <ShopLayout>
         <h1
             class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
         >
-            Profilul meu
+            {{ $t('Profilul meu') }}
         </h1>
 
         <div class="grid gap-6 lg:grid-cols-2">
@@ -80,23 +80,23 @@ function updatePassword() {
                 class="space-y-4 rounded-3xl bg-tile p-6 md:p-8"
                 @submit.prevent="updateProfile"
             >
-                <h2 class="text-2xl font-bold">Date personale</h2>
+                <h2 class="text-2xl font-bold">{{ $t('Date personale') }}</h2>
                 <FormField
                     v-model="profile.name"
-                    label="Nume"
+                    :label="$t('Nume')"
                     required
                     :error="profile.errors.name"
                 />
                 <FormField
                     v-model="profile.email"
-                    label="Email"
+                    :label="$t('Email')"
                     type="email"
                     required
                     :error="profile.errors.email"
                 />
                 <FormField
                     v-model="profile.phone"
-                    label="Telefon"
+                    :label="$t('Telefon')"
                     type="tel"
                     :error="profile.errors.phone"
                 />
@@ -104,9 +104,9 @@ function updatePassword() {
                     type="submit"
                     :loading="profile.processing"
                     :success="profile.recentlySuccessful"
-                    success-text="Salvat"
+                    :success-text="$t('Salvat')"
                 >
-                    Salvează
+                    {{ $t('Salvează') }}
                 </LoadingButton>
             </form>
 
@@ -114,24 +114,24 @@ function updatePassword() {
                 class="space-y-4 rounded-3xl bg-tile p-6 md:p-8"
                 @submit.prevent="updatePassword"
             >
-                <h2 class="text-2xl font-bold">Schimbă parola</h2>
+                <h2 class="text-2xl font-bold">{{ $t('Schimbă parola') }}</h2>
                 <FormField
                     v-model="password.current_password"
-                    label="Parola curentă"
+                    :label="$t('Parola curentă')"
                     type="password"
                     autocomplete="current-password"
                     :error="password.errors.current_password"
                 />
                 <FormField
                     v-model="password.password"
-                    label="Parola nouă"
+                    :label="$t('Parola nouă')"
                     type="password"
                     autocomplete="new-password"
                     :error="password.errors.password"
                 />
                 <FormField
                     v-model="password.password_confirmation"
-                    label="Confirmă parola nouă"
+                    :label="$t('Confirmă parola nouă')"
                     type="password"
                     autocomplete="new-password"
                 />
@@ -139,9 +139,9 @@ function updatePassword() {
                     type="submit"
                     :loading="password.processing"
                     :success="password.recentlySuccessful"
-                    success-text="Parola schimbată"
+                    :success-text="$t('Parola schimbată')"
                 >
-                    Schimbă parola
+                    {{ $t('Schimbă parola') }}
                 </LoadingButton>
             </form>
 
@@ -149,22 +149,30 @@ function updatePassword() {
                 class="space-y-4 rounded-3xl bg-tile p-6 md:p-8 lg:col-span-2"
                 @submit.prevent="updateNotifications"
             >
-                <h2 class="text-2xl font-bold">Notificări pe email</h2>
+                <h2 class="text-2xl font-bold">
+                    {{ $t('Notificări pe email') }}
+                </h2>
                 <p class="max-w-xl text-ink-muted">
-                    Primești pe email confirmarea comenzii și fiecare schimbare
-                    de status. Poți folosi adresa de Gmail pe care o citești cel
-                    mai des.
+                    {{
+                        $t(
+                            'Primești pe email confirmarea comenzii și fiecare schimbare de status. Poți folosi adresa de Gmail pe care o citești cel mai des.',
+                        )
+                    }}
                 </p>
 
                 <div class="grid gap-4 md:grid-cols-2">
                     <FormField
                         v-model="notifications.notification_email"
-                        label="Adresa pentru notificări (opțional)"
+                        :label="$t('Adresa pentru notificări (opțional)')"
                         type="email"
                         inputmode="email"
                         autocomplete="email"
-                        placeholder="nume@gmail.com"
-                        :hint="`Dacă o lași goală, folosim ${user.email}.`"
+                        :placeholder="$t('nume@gmail.com')"
+                        :hint="
+                            $t('Dacă o lași goală, folosim {email}.', {
+                                email: user.email,
+                            })
+                        "
                         :error="notifications.errors.notification_email"
                     />
                 </div>
@@ -175,15 +183,18 @@ function updatePassword() {
                         type="checkbox"
                         class="size-4 accent-accent"
                     />
-                    Vreau emailuri despre comenzile mele
+                    {{ $t('Vreau emailuri despre comenzile mele') }}
                 </label>
 
                 <p
                     v-if="!mailConfigured"
                     class="max-w-xl border-l-2 border-ink/20 pl-3 text-sm text-ink-muted"
                 >
-                    Trimiterea emailurilor nu e configurată încă pe server;
-                    mesajele se salvează în jurnalul aplicației.
+                    {{
+                        $t(
+                            'Trimiterea emailurilor nu e configurată încă pe server; mesajele se salvează în jurnalul aplicației.',
+                        )
+                    }}
                 </p>
 
                 <div class="flex flex-wrap gap-3">
@@ -191,16 +202,16 @@ function updatePassword() {
                         type="submit"
                         :loading="notifications.processing"
                         :success="notifications.recentlySuccessful"
-                        success-text="Salvat"
+                        :success-text="$t('Salvat')"
                     >
-                        Salvează
+                        {{ $t('Salvează') }}
                     </LoadingButton>
                     <LoadingButton
                         variant="outline"
                         :loading="sendingTest"
                         @click="sendTest"
                     >
-                        Trimite un email de test
+                        {{ $t('Trimite un email de test') }}
                     </LoadingButton>
                 </div>
             </form>

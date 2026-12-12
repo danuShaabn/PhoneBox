@@ -69,7 +69,7 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Înregistrare" />
+    <Head :title="$t('Înregistrare')" />
 
     <ShopLayout>
         <div
@@ -77,18 +77,21 @@ function submit() {
         >
             <div>
                 <h1 class="text-5xl leading-none font-bold md:text-7xl">
-                    Creează un cont
+                    {{ $t('Creează un cont') }}
                 </h1>
                 <p class="mt-6 max-w-sm text-lg text-ink-muted">
-                    Ai nevoie doar de nume, email și o parolă. Telefonul e
-                    opțional; îl completăm automat la comandă.
+                    {{
+                        $t(
+                            'Ai nevoie doar de nume, email și o parolă. Telefonul e opțional; îl completăm automat la comandă.',
+                        )
+                    }}
                 </p>
             </div>
 
             <form class="space-y-5" novalidate @submit.prevent="submit">
                 <FormField
                     v-model="form.name"
-                    label="Nume și prenume"
+                    :label="$t('Nume și prenume')"
                     autocomplete="name"
                     required
                     :error="form.errors.name"
@@ -96,18 +99,18 @@ function submit() {
                 />
                 <FormField
                     v-model="form.email"
-                    label="Email"
+                    :label="$t('Email')"
                     type="email"
                     inputmode="email"
                     autocomplete="email"
-                    placeholder="nume@exemplu.md"
+                    :placeholder="$t('nume@exemplu.md')"
                     required
                     :error="form.errors.email"
                     @blur="checkIfFilled('email')"
                 />
                 <FormField
                     v-model="form.phone"
-                    label="Telefon (opțional)"
+                    :label="$t('Telefon (opțional)')"
                     type="tel"
                     inputmode="tel"
                     autocomplete="tel"
@@ -117,17 +120,17 @@ function submit() {
                 />
                 <FormField
                     v-model="form.password"
-                    label="Parolă"
+                    :label="$t('Parolă')"
                     type="password"
                     autocomplete="new-password"
-                    hint="Cel puțin 8 caractere."
+                    :hint="$t('Cel puțin 8 caractere.')"
                     required
                     :error="form.errors.password"
                     @blur="checkIfFilled('password')"
                 />
                 <FormField
                     v-model="form.password_confirmation"
-                    label="Confirmă parola"
+                    :label="$t('Confirmă parola')"
                     type="password"
                     autocomplete="new-password"
                     required
@@ -140,16 +143,16 @@ function submit() {
                     class="w-full"
                     :loading="form.processing"
                 >
-                    Creează contul
+                    {{ $t('Creează contul') }}
                 </LoadingButton>
 
                 <p class="border-t border-ink/10 pt-5 text-sm text-ink-muted">
-                    Ai deja cont?
+                    {{ $t('Ai deja cont?') }}
                     <Link
                         href="/login"
                         class="font-semibold text-ink underline underline-offset-4 hover:text-accent"
                     >
-                        Intră în cont
+                        {{ $t('Intră în cont') }}
                     </Link>
                 </p>
             </form>

@@ -94,33 +94,35 @@ const inputClass =
 </script>
 
 <template>
-    <Head :title="`${isEdit ? 'Editează produsul' : 'Produs nou'} · Admin`" />
+    <Head
+        :title="`${$t(isEdit ? 'Editează produsul' : 'Produs nou')} · Admin`"
+    />
 
-    <AdminLayout :title="isEdit ? 'Editează produsul' : 'Produs nou'">
+    <AdminLayout :title="$t(isEdit ? 'Editează produsul' : 'Produs nou')">
         <form
             class="grid items-start gap-6 xl:grid-cols-[1fr_360px]"
             @submit.prevent="submit"
         >
             <div class="space-y-6">
                 <section class="space-y-4 rounded-3xl bg-tile p-6">
-                    <h2 class="text-xl font-bold">Informații</h2>
+                    <h2 class="text-xl font-bold">{{ $t('Informații') }}</h2>
                     <FormField
                         v-model="form.name"
-                        label="Nume"
+                        :label="$t('Nume')"
                         required
                         :error="form.errors.name"
                     />
                     <FormField
                         v-model="form.slug"
-                        label="Slug (gol = se generează din nume)"
+                        :label="$t('Slug (gol = se generează din nume)')"
                         :error="form.errors.slug"
                     />
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         <label class="block">
-                            <span class="mb-1.5 block text-sm font-medium"
-                                >Categorie</span
-                            >
+                            <span class="mb-1.5 block text-sm font-medium">{{
+                                $t('Categorie')
+                            }}</span>
                             <select
                                 v-model="form.category_id"
                                 :class="[
@@ -131,7 +133,7 @@ const inputClass =
                                 ]"
                             >
                                 <option value="" disabled>
-                                    Alege categoria
+                                    {{ $t('Alege categoria') }}
                                 </option>
                                 <option
                                     v-for="category in categories"
@@ -149,9 +151,9 @@ const inputClass =
                             </span>
                         </label>
                         <label class="block">
-                            <span class="mb-1.5 block text-sm font-medium"
-                                >Brand</span
-                            >
+                            <span class="mb-1.5 block text-sm font-medium">{{
+                                $t('Brand')
+                            }}</span>
                             <select
                                 v-model="form.brand_id"
                                 :class="[
@@ -161,7 +163,9 @@ const inputClass =
                                         : 'border-ink/10',
                                 ]"
                             >
-                                <option value="" disabled>Alege brandul</option>
+                                <option value="" disabled>
+                                    {{ $t('Alege brandul') }}
+                                </option>
                                 <option
                                     v-for="brand in brands"
                                     :key="brand.id"
@@ -180,9 +184,9 @@ const inputClass =
                     </div>
 
                     <label class="block">
-                        <span class="mb-1.5 block text-sm font-medium"
-                            >Descriere</span
-                        >
+                        <span class="mb-1.5 block text-sm font-medium">{{
+                            $t('Descriere')
+                        }}</span>
                         <textarea
                             v-model="form.description"
                             rows="4"
@@ -203,7 +207,9 @@ const inputClass =
                 </section>
 
                 <section class="space-y-4 rounded-3xl bg-tile p-6">
-                    <h2 class="text-xl font-bold">Preț, stoc și variantă</h2>
+                    <h2 class="text-xl font-bold">
+                        {{ $t('Preț, stoc și variantă') }}
+                    </h2>
                     <div class="grid gap-4 sm:grid-cols-3">
                         <label
                             v-for="field in [
@@ -216,11 +222,13 @@ const inputClass =
                         >
                             <span class="mb-1.5 block text-sm font-medium">
                                 {{
-                                    {
-                                        price: 'Preț (lei)',
-                                        old_price: 'Preț vechi (opțional)',
-                                        stock: 'Stoc',
-                                    }[field]
+                                    $t(
+                                        {
+                                            price: 'Preț (lei)',
+                                            old_price: 'Preț vechi (opțional)',
+                                            stock: 'Stoc',
+                                        }[field],
+                                    )
                                 }}
                             </span>
                             <input
@@ -245,13 +253,13 @@ const inputClass =
                     <div class="grid gap-4 sm:grid-cols-2">
                         <FormField
                             v-model="form.color"
-                            label="Culoare (opțional)"
+                            :label="$t('Culoare (opțional)')"
                             :error="form.errors.color"
                         />
                         <label class="block">
-                            <span class="mb-1.5 block text-sm font-medium"
-                                >Memorie (doar telefoane)</span
-                            >
+                            <span class="mb-1.5 block text-sm font-medium">{{
+                                $t('Memorie (doar telefoane)')
+                            }}</span>
                             <select
                                 v-model="form.storage_gb"
                                 :class="[inputClass, 'border-ink/10']"
@@ -273,23 +281,25 @@ const inputClass =
                             type="checkbox"
                             class="size-4 accent-accent"
                         />
-                        Recomandat (apare pe pagina principală)
+                        {{ $t('Recomandat (apare pe pagina principală)') }}
                     </label>
                 </section>
 
                 <section class="space-y-4 rounded-3xl bg-tile p-6">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-bold">Specificații</h2>
+                        <h2 class="text-xl font-bold">
+                            {{ $t('Specificații') }}
+                        </h2>
                         <button
                             type="button"
                             class="flex items-center gap-1 rounded-xs px-3 py-1.5 text-sm font-medium text-accent hover:bg-lavender"
                             @click="addSpec"
                         >
-                            <Plus class="size-4" /> Adaugă
+                            <Plus class="size-4" /> {{ $t('Adaugă') }}
                         </button>
                     </div>
                     <p v-if="!form.specs.length" class="text-sm text-ink-muted">
-                        De exemplu: Ecran, Cameră, Baterie, Memorie.
+                        {{ $t('De exemplu: Ecran, Cameră, Baterie, Memorie.') }}
                     </p>
                     <div
                         v-for="(spec, index) in form.specs"
@@ -298,20 +308,20 @@ const inputClass =
                     >
                         <input
                             v-model="spec.key"
-                            placeholder="Nume (de ex. Ecran)"
-                            aria-label="Numele specificației"
+                            :placeholder="$t('Nume (de ex. Ecran)')"
+                            :aria-label="$t('Numele specificației')"
                             :class="[inputClass, 'border-ink/10']"
                         />
                         <input
                             v-model="spec.value"
-                            placeholder='Valoare (de ex. 6,1" OLED)'
-                            aria-label="Valoarea specificației"
+                            :placeholder="$t('Valoare (de ex. 6,1 inch OLED)')"
+                            :aria-label="$t('Valoarea specificației')"
                             :class="[inputClass, 'border-ink/10']"
                         />
                         <button
                             type="button"
                             class="shrink-0 rounded-xs p-2.5 text-ink-muted hover:bg-rose hover:text-rose-ink"
-                            aria-label="Șterge specificația"
+                            :aria-label="$t('Șterge specificația')"
                             @click="form.specs.splice(index, 1)"
                         >
                             <X class="size-4" />
@@ -325,14 +335,14 @@ const inputClass =
 
             <div class="space-y-6 xl:sticky xl:top-8">
                 <section class="space-y-4 rounded-3xl bg-tile p-6">
-                    <h2 class="text-xl font-bold">Imagine</h2>
+                    <h2 class="text-xl font-bold">{{ $t('Imagine') }}</h2>
                     <div
                         class="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-page"
                     >
                         <img
                             v-if="preview"
                             :src="preview"
-                            alt="Previzualizare"
+                            :alt="$t('Previzualizare')"
                             class="size-full object-contain p-4"
                         />
                         <ImagePlus v-else class="size-12 text-ink/20" />
@@ -340,7 +350,7 @@ const inputClass =
                             v-if="preview"
                             type="button"
                             class="absolute top-2 right-2 rounded-xs bg-tile p-2 shadow hover:bg-rose hover:text-rose-ink"
-                            aria-label="Elimină imaginea"
+                            :aria-label="$t('Elimină imaginea')"
                             @click="removeImage"
                         >
                             <X class="size-4" />
@@ -353,7 +363,7 @@ const inputClass =
                         @change="onImageChange"
                     />
                     <p class="text-xs text-ink-muted">
-                        JPG, PNG sau WebP, cel mult 2 MB.
+                        {{ $t('JPG, PNG sau WebP, cel mult 2 MB.') }}
                     </p>
                     <p v-if="form.errors.image" class="text-sm text-rose-ink">
                         {{ form.errors.image }}
@@ -367,10 +377,13 @@ const inputClass =
                 </section>
 
                 <section class="space-y-3 rounded-3xl bg-tile p-6">
-                    <h2 class="text-xl font-bold">Compatibil cu</h2>
+                    <h2 class="text-xl font-bold">{{ $t('Compatibil cu') }}</h2>
                     <p class="text-sm text-ink-muted">
-                        La accesorii: modelele cu care merg. La telefoane:
-                        modelul telefonului.
+                        {{
+                            $t(
+                                'La accesorii: modelele cu care merg. La telefoane: modelul telefonului.',
+                            )
+                        }}
                     </p>
                     <div class="max-h-64 space-y-1.5 overflow-y-auto">
                         <label
@@ -398,10 +411,10 @@ const inputClass =
                         class="flex-1"
                         :loading="form.processing"
                     >
-                        {{ isEdit ? 'Salvează' : 'Adaugă produsul' }}
+                        {{ $t(isEdit ? 'Salvează' : 'Adaugă produsul') }}
                     </LoadingButton>
                     <Link href="/admin/produse" class="btn btn-secondary">
-                        Renunță
+                        {{ $t('Renunță') }}
                     </Link>
                 </div>
             </div>

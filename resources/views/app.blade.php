@@ -43,7 +43,7 @@
                 </svg>
                 <p class="splash-name">PhoneBox</p>
                 <div class="splash-bar"><span id="splash-progress"></span></div>
-                <p class="splash-hint">Se încarcă magazinul · apasă oriunde ca să intri</p>
+                <p class="splash-hint">{{ __('Se încarcă magazinul · apasă oriunde ca să intri') }}</p>
             </div>
         </div>
         <script>

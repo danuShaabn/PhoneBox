@@ -28,7 +28,7 @@ class TwoFactor
         ])->save();
 
         // codul merge mereu la emailul contului (nu la adresa de notificări)
-        $this->mailer->send($user->email, "Codul tău PhoneBox: {$code}", 'two-factor', [
+        $this->mailer->send($user->email, __('Codul tău PhoneBox: :code', ['code' => $code]), 'two-factor', [
             'name' => $user->name,
             'code' => $code,
             'minutes' => self::MINUTES,
@@ -41,11 +41,11 @@ class TwoFactor
     public function verify(User $user, string $code): ?string
     {
         if (! $user->two_factor_code || ! $user->two_factor_expires_at?->isFuture()) {
-            return 'Codul a expirat. Cere un cod nou.';
+            return __('Codul a expirat. Cere un cod nou.');
         }
 
         if ($user->two_factor_attempts >= self::MAX_ATTEMPTS) {
-            return 'Prea multe coduri greșite. Cere un cod nou.';
+            return __('Prea multe coduri greșite. Cere un cod nou.');
         }
 
         if (! Hash::check($code, $user->two_factor_code)) {
@@ -53,8 +53,8 @@ class TwoFactor
             $left = self::MAX_ATTEMPTS - $user->two_factor_attempts;
 
             return $left > 0
-                ? "Codul nu e corect. Mai ai {$left} ".($left === 1 ? 'încercare' : 'încercări').'.'
-                : 'Prea multe coduri greșite. Cere un cod nou.';
+                ? trans_choice('Codul nu e corect. Mai ai :count încercare.|Codul nu e corect. Mai ai :count încercări.', $left)
+                : __('Prea multe coduri greșite. Cere un cod nou.');
         }
 
         // codul a fost folosit: îl ștergem, ca să nu mai poată fi folosit a doua oară

@@ -59,13 +59,17 @@ onUnmounted(() => map?.remove());
             ref="element"
             class="size-full"
             role="region"
-            :aria-label="`Harta: ${label}`"
+            :aria-label="$t('Harta: {address}', { address: label })"
         />
         <p
             v-if="failed"
             class="absolute inset-0 flex items-center justify-center p-6 text-center text-ink-muted"
         >
-            Harta nu se poate încărca acum. Adresa: {{ label }}
+            {{
+                $t('Harta nu se poate încărca acum. Adresa: {address}', {
+                    address: label,
+                })
+            }}
         </p>
     </div>
 </template>

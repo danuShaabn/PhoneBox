@@ -57,11 +57,11 @@ class ProductRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'slug.unique' => 'Există deja un produs cu acest slug. Schimbă numele sau slug-ul.',
-            'old_price.gt' => 'Prețul vechi trebuie să fie mai mare decât prețul actual.',
-            'image.max' => 'Imaginea poate avea cel mult 2 MB.',
-            'specs.*.key.required' => 'Completează numele specificației.',
-            'specs.*.value.required' => 'Completează valoarea specificației.',
+            'slug.unique' => __('Există deja un produs cu acest slug. Schimbă numele sau slug-ul.'),
+            'old_price.gt' => __('Prețul vechi trebuie să fie mai mare decât prețul actual.'),
+            'image.max' => __('Imaginea poate avea cel mult 2 MB.'),
+            'specs.*.key.required' => __('Completează numele specificației.'),
+            'specs.*.value.required' => __('Completează valoarea specificației.'),
         ];
     }
 

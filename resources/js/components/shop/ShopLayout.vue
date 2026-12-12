@@ -18,6 +18,7 @@ import SiteFooter from '@/components/shop/SiteFooter.vue';
 import PageSkeleton from '@/components/shop/skeletons/PageSkeleton.vue';
 import OfflineBanner from '@/components/shop/OfflineBanner.vue';
 import PullToRefresh from '@/components/shop/PullToRefresh.vue';
+import LanguageSwitcher from '@/components/shop/LanguageSwitcher.vue';
 import ThemeToggle from '@/components/shop/ThemeToggle.vue';
 import { useNavigation } from '@/composables/useNavigation';
 import { useOptimistic } from '@/composables/useOptimistic';
@@ -90,7 +91,7 @@ function submitSearch() {
             <div
                 class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3"
             >
-                <Link href="/" aria-label="PhoneBox, pagina principală">
+                <Link href="/" :aria-label="$t('PhoneBox, pagina principală')">
                     <Logo />
                 </Link>
 
@@ -102,14 +103,14 @@ function submitSearch() {
                     @submit.prevent="submitSearch"
                 >
                     <label class="relative block md:max-w-md">
-                        <span class="sr-only">Caută produse</span>
+                        <span class="sr-only">{{ $t('Caută produse') }}</span>
                         <Search
                             class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-muted"
                         />
                         <input
                             v-model="search"
                             type="search"
-                            placeholder="Caută telefoane și accesorii..."
+                            :placeholder="$t('Caută telefoane și accesorii...')"
                             class="w-full rounded-xs border border-ink/10 bg-tile py-2.5 pr-4 pl-10 text-sm outline-none focus:border-accent"
                         />
                     </label>
@@ -123,16 +124,17 @@ function submitSearch() {
                         href="/produse"
                         class="hidden rounded-xs px-4 py-2 hover:bg-ink/5 sm:block"
                     >
-                        Catalog
+                        {{ $t('Catalog') }}
                     </Link>
 
+                    <LanguageSwitcher />
                     <ThemeToggle />
 
                     <!-- pentru vizitatori, /favorite trimite la login -->
                     <Link
                         href="/favorite"
                         class="relative rounded-xs p-3 hover:bg-ink/5"
-                        aria-label="Favorite"
+                        :aria-label="$t('Favorite')"
                     >
                         <Heart class="size-5" />
                         <span
@@ -147,7 +149,7 @@ function submitSearch() {
                     <Link
                         href="/cos"
                         class="relative rounded-xs p-3 hover:bg-ink/5"
-                        aria-label="Coș"
+                        :aria-label="$t('Coș')"
                     >
                         <ShoppingBag class="size-5" />
                         <span
@@ -163,11 +165,13 @@ function submitSearch() {
                         <Link
                             v-if="user.is_admin"
                             href="/admin"
-                            aria-label="Admin"
+                            :aria-label="$t('Admin')"
                             class="flex items-center gap-1 rounded-xs p-3 hover:bg-ink/5 sm:px-4 sm:py-2"
                         >
                             <ShieldUser class="size-4" />
-                            <span class="hidden sm:inline">Admin</span>
+                            <span class="hidden sm:inline">{{
+                                $t('Admin')
+                            }}</span>
                         </Link>
 
                         <!-- meniul contului: <details> se deschide/închide singur la click -->
@@ -188,19 +192,22 @@ function submitSearch() {
                                     href="/profil"
                                     class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-ink/5"
                                 >
-                                    <Settings class="size-4" /> Profilul meu
+                                    <Settings class="size-4" />
+                                    {{ $t('Profilul meu') }}
                                 </Link>
                                 <Link
                                     href="/favorite"
                                     class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-ink/5"
                                 >
-                                    <Heart class="size-4" /> Favoritele mele
+                                    <Heart class="size-4" />
+                                    {{ $t('Favoritele mele') }}
                                 </Link>
                                 <Link
                                     href="/comenzi"
                                     class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-ink/5"
                                 >
-                                    <Package class="size-4" /> Comenzile mele
+                                    <Package class="size-4" />
+                                    {{ $t('Comenzile mele') }}
                                 </Link>
                                 <Link
                                     href="/logout"
@@ -208,7 +215,7 @@ function submitSearch() {
                                     as="button"
                                     class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left hover:bg-ink/5"
                                 >
-                                    <LogOut class="size-4" /> Ieșire
+                                    <LogOut class="size-4" /> {{ $t('Ieșire') }}
                                 </Link>
                             </div>
                         </details>
@@ -219,13 +226,13 @@ function submitSearch() {
                             href="/login"
                             class="rounded-xs px-4 py-2 hover:bg-ink/5"
                         >
-                            Intră în cont
+                            {{ $t('Intră în cont') }}
                         </Link>
                         <Link
                             href="/inregistrare"
                             class="hidden press rounded-xs bg-accent px-4 py-2 text-on-accent hover:opacity-90 sm:block"
                         >
-                            Înregistrare
+                            {{ $t('Înregistrare') }}
                         </Link>
                     </template>
                 </nav>

@@ -33,6 +33,6 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended('/')->with('success', 'Bine ai venit, '.$user->name.'!');
+        return redirect()->intended('/')->with('success', __('Bine ai venit, :name!', ['name' => $user->name]));
     }
 }

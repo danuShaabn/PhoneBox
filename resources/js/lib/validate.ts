@@ -1,3 +1,5 @@
+import { t } from '@/i18n';
+
 /*
  * Validare în browser, imediat după ce utilizatorul părăsește câmpul (blur).
  * Serverul validează oricum din nou (asta e regula de siguranță); aici doar
@@ -12,17 +14,19 @@ export function required(
     value: string | null | undefined,
     label: string,
 ): string | null {
-    return value?.trim() ? null : `Completează ${label}.`;
+    return value?.trim()
+        ? null
+        : t('Completează {field}.', { field: t(label) });
 }
 
 export function email(value: string | null | undefined): string | null {
     if (!value?.trim()) {
-        return 'Completează emailul.';
+        return t('Completează emailul.');
     }
 
     return EMAIL.test(value.trim())
         ? null
-        : 'Emailul nu pare corect (de exemplu nume@exemplu.md).';
+        : t('Emailul nu pare corect (de exemplu nume@exemplu.md).');
 }
 
 export function password(
@@ -30,19 +34,19 @@ export function password(
     min = 8,
 ): string | null {
     if (!value) {
-        return 'Completează parola.';
+        return t('Completează parola.');
     }
 
     return value.length >= min
         ? null
-        : `Parola trebuie să aibă cel puțin ${min} caractere.`;
+        : t('Parola trebuie să aibă cel puțin {min} caractere.', { min });
 }
 
 export function samePassword(
     confirmation: string | null | undefined,
     original: string,
 ): string | null {
-    return confirmation === original ? null : 'Parolele nu coincid.';
+    return confirmation === original ? null : t('Parolele nu coincid.');
 }
 
 export function phone(
@@ -50,12 +54,12 @@ export function phone(
     optional = false,
 ): string | null {
     if (!value?.trim()) {
-        return optional ? null : 'Completează numărul de telefon.';
+        return optional ? null : t('Completează numărul de telefon.');
     }
 
     return PHONE.test(value.trim())
         ? null
-        : 'Numărul nu pare corect (de exemplu 069 123 456).';
+        : t('Numărul nu pare corect (de exemplu 069 123 456).');
 }
 
 /** Mută focusul pe primul câmp cu eroare (după ce serverul a respins formularul). */

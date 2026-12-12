@@ -49,6 +49,9 @@ class HandleInertiaRequests extends Middleware
             'favoriteIds' => fn () => $request->user()
                 ? $request->user()->favorites()->pluck('products.id')
                 : [],
+            // limba curentă și limbile disponibile (pentru traduceri și selector)
+            'locale' => app()->getLocale(),
+            'locales' => config('locales'),
             // datele de contact ale magazinului (footer, Despre noi), din config/shop.php
             'shop' => config('shop'),
             'flash' => [

@@ -10,7 +10,7 @@ const options = [
 
 <template>
     <label class="flex items-center gap-2 text-sm">
-        <span class="text-ink-muted">Sortează:</span>
+        <span class="text-ink-muted">{{ $t('Sortează:') }}</span>
         <select
             :value="sort ?? ''"
             class="rounded-xs border border-ink/10 bg-tile px-4 py-2 font-medium outline-none focus:border-accent"
@@ -21,7 +21,7 @@ const options = [
                 :key="option.value"
                 :value="option.value"
             >
-                {{ option.label }}
+                {{ $t(option.label) }}
             </option>
         </select>
     </label>

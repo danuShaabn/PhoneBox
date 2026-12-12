@@ -38,14 +38,14 @@ watch(q, (value) => {
 </script>
 
 <template>
-    <Head title="Utilizatori · Admin" />
+    <Head :title="$t('Utilizatori · Admin')" />
 
-    <AdminLayout title="Utilizatori">
+    <AdminLayout :title="$t('Utilizatori')">
         <input
             v-model="q"
             type="search"
-            placeholder="Caută după nume sau email..."
-            aria-label="Caută utilizatori"
+            :placeholder="$t('Caută după nume sau email...')"
+            :aria-label="$t('Caută utilizatori')"
             class="mb-4 w-full max-w-sm rounded-xs border border-ink/20 bg-tile px-4 py-2 text-sm outline-none focus:border-ink"
         />
 
@@ -53,12 +53,14 @@ watch(q, (value) => {
             <table class="w-full min-w-[40rem] text-left text-sm">
                 <thead class="border-b border-ink/10 text-ink-muted">
                     <tr>
-                        <th class="p-4 font-medium">Utilizator</th>
-                        <th class="p-4 font-medium">Telefon</th>
-                        <th class="p-4 font-medium">Înregistrat</th>
-                        <th class="p-4 text-right font-medium">Comenzi</th>
+                        <th class="p-4 font-medium">{{ $t('Utilizator') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Telefon') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Înregistrat') }}</th>
                         <th class="p-4 text-right font-medium">
-                            Total cheltuit
+                            {{ $t('Comenzi') }}
+                        </th>
+                        <th class="p-4 text-right font-medium">
+                            {{ $t('Total cheltuit') }}
                         </th>
                     </tr>
                 </thead>
@@ -79,7 +81,7 @@ watch(q, (value) => {
                                 v-if="user.is_admin"
                                 class="ml-2 rounded-xs bg-ink px-1.5 py-0.5 text-xs font-semibold text-page"
                             >
-                                admin
+                                {{ $t('admin') }}
                             </span>
                             <span class="block text-xs text-ink-muted">{{
                                 user.email
@@ -100,7 +102,7 @@ watch(q, (value) => {
                     </tr>
                     <tr v-if="!users.data.length">
                         <td colspan="5" class="p-8 text-center text-ink-muted">
-                            Niciun utilizator găsit.
+                            {{ $t('Niciun utilizator găsit.') }}
                         </td>
                     </tr>
                 </tbody>

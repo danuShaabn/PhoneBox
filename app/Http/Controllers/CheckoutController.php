@@ -63,7 +63,7 @@ class CheckoutController extends Controller
 
                 if ($product->stock < $quantity) {
                     throw ValidationException::withMessages([
-                        'cart' => "Stoc insuficient: {$product->name} (mai sunt {$product->stock} buc.)",
+                        'cart' => __('Stoc insuficient: :name (mai sunt :count buc.)', ['name' => $product->name, 'count' => $product->stock]),
                     ]);
                 }
 
@@ -86,11 +86,11 @@ class CheckoutController extends Controller
         $user = $request->user();
 
         if ($user->notify_orders) {
-            $mailer->send($user->notificationAddress(), "Comanda #{$order->id} a fost plasată", 'order-placed', [
+            $mailer->sendTo($user, 'Comanda #:id a fost plasată', ['id' => $order->id], 'order-placed', [
                 'order' => $order->load('items'),
             ]);
         }
 
-        return redirect()->route('orders.show', $order)->with('success', 'Comanda a fost plasată');
+        return redirect()->route('orders.show', $order)->with('success', __('Comanda a fost plasată'));
     }
 }

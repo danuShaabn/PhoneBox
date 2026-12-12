@@ -8,6 +8,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
@@ -18,6 +19,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produse', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produse/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+
+// Limba site-ului (ro / en / ru)
+Route::post('/limba', [LocaleController::class, 'update'])->name('locale.update');
 
 // Pagini de informare
 Route::get('/despre-noi', [PageController::class, 'about'])->name('about');

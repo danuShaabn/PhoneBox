@@ -12,17 +12,21 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Favoritele mele" />
+    <Head :title="$t('Favoritele mele')" />
 
     <ShopLayout>
         <h1
             class="border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
         >
-            Favoritele mele
+            {{ $t('Favoritele mele') }}
         </h1>
         <p v-if="products.length" class="mt-2 mb-6 text-ink-muted">
-            {{ products.length }}
-            {{ products.length === 1 ? 'produs salvat' : 'produse salvate' }}
+            {{
+                $tc(
+                    '{count} produs salvat|{count} produse salvate',
+                    products.length,
+                )
+            }}
         </p>
 
         <div
@@ -39,11 +43,15 @@ defineProps<{
         <EmptyState
             v-else
             class="mt-6"
-            title="Salvează produsele care-ți plac"
-            text="Apasă pe inima de pe orice produs și îl găsești aici mai târziu."
+            :title="$t('Salvează produsele care-ți plac')"
+            :text="
+                $t(
+                    'Apasă pe inima de pe orice produs și îl găsești aici mai târziu.',
+                )
+            "
         >
             <Link href="/produse" class="btn btn-primary">
-                Vezi catalogul
+                {{ $t('Vezi catalogul') }}
             </Link>
         </EmptyState>
     </ShopLayout>

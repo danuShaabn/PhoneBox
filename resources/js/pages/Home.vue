@@ -27,10 +27,10 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Acasă" />
+    <Head :title="$t('Acasă')" />
 
     <ShopLayout>
-        <h1 class="sr-only">PhoneBox: telefoane și accesorii</h1>
+        <h1 class="sr-only">{{ $t('PhoneBox: telefoane și accesorii') }}</h1>
 
         <!--
             Grila bento: 1 coloană pe telefon, 2 pe tabletă, 4 pe desktop
@@ -55,7 +55,7 @@ defineProps<{
                 >
                     <div class="flex flex-col p-6 md:p-8">
                         <p class="text-sm font-medium text-ink-muted">
-                            Recomandat · {{ hero.brand?.name }}
+                            {{ $t('Recomandat') }} · {{ hero.brand?.name }}
                         </p>
                         <h2
                             class="mt-2 text-3xl leading-[1.05] font-bold xl:text-5xl"
@@ -65,7 +65,7 @@ defineProps<{
                         <p
                             class="mt-3 line-clamp-2 text-ink-muted xl:line-clamp-3"
                         >
-                            {{ hero.description }}
+                            {{ $t(hero.description) }}
                         </p>
                         <div class="mt-5 xl:mt-auto">
                             <p class="font-display text-2xl font-bold">
@@ -74,7 +74,7 @@ defineProps<{
                             <span
                                 class="mt-3 inline-flex items-center gap-2 rounded-xs bg-accent px-5 py-2.5 text-sm font-medium text-on-accent"
                             >
-                                Vezi telefonul
+                                {{ $t('Vezi telefonul') }}
                                 <ArrowRight
                                     class="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
                                 />
@@ -104,7 +104,9 @@ defineProps<{
 
             <!-- branduri, scrise ca text (fără logo-uri) -->
             <BentoTile color="white">
-                <h3 class="text-sm font-medium text-ink-muted">Branduri</h3>
+                <h3 class="text-sm font-medium text-ink-muted">
+                    {{ $t('Branduri') }}
+                </h3>
                 <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1">
                     <li v-for="brand in brands" :key="brand.id">
                         <Link
@@ -120,7 +122,7 @@ defineProps<{
             <!-- livrare gratuită: suma e elementul principal -->
             <BentoTile color="white" class="sm:col-span-2">
                 <p class="text-sm font-medium text-ink-muted">
-                    Livrare gratuită
+                    {{ $t('Livrare gratuită') }}
                 </p>
                 <div
                     class="mt-auto flex flex-wrap items-end justify-between gap-4"
@@ -128,12 +130,19 @@ defineProps<{
                     <p
                         class="font-display text-5xl leading-none font-bold tracking-tight md:text-6xl"
                     >
-                        de la {{ formatPrice(freeShippingFrom) }}
+                        {{
+                            $t('de la {amount}', {
+                                amount: formatPrice(freeShippingFrom),
+                            })
+                        }}
                     </p>
                     <p class="max-w-56 text-sm text-ink-muted">
-                        Sub această sumă livrarea costă
-                        {{ formatPrice(shippingCost) }}. Plătești la livrare,
-                        numerar sau cu cardul.
+                        {{
+                            $t(
+                                'Sub această sumă livrarea costă {amount}. Plătești la livrare, numerar sau cu cardul.',
+                                { amount: formatPrice(shippingCost) },
+                            )
+                        }}
                     </p>
                 </div>
             </BentoTile>
@@ -144,16 +153,16 @@ defineProps<{
             v-if="featured.length"
             :products="featured"
             more-href="/produse"
-            more-label="Tot catalogul"
+            :more-label="$t('Tot catalogul')"
             class="mt-14"
         >
             <template #heading>
                 <!-- titlu în două tonuri: numele secțiunii + o propoziție mai stinsă -->
                 <h2 class="text-2xl font-bold md:text-3xl">
-                    Recomandate.
-                    <span class="text-ink-muted"
-                        >Alese de echipa PhoneBox.</span
-                    >
+                    {{ $t('Recomandate.') }}
+                    <span class="text-ink-muted">{{
+                        $t('Alese de echipa PhoneBox.')
+                    }}</span>
                 </h2>
             </template>
         </ProductCarousel>
@@ -163,16 +172,18 @@ defineProps<{
                 class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-t-2 border-ink pt-4"
             >
                 <h2 class="text-2xl font-bold md:text-3xl">
-                    Reduceri.
-                    <span class="text-ink-muted"
-                        >Până la {{ maxDiscount }}% mai ieftin.</span
-                    >
+                    {{ $t('Reduceri.') }}
+                    <span class="text-ink-muted">{{
+                        $t('Până la {percent}% mai ieftin.', {
+                            percent: maxDiscount,
+                        })
+                    }}</span>
                 </h2>
                 <Link
                     href="/produse?sale=1"
                     class="text-sm font-medium text-accent hover:underline"
                 >
-                    Toate reducerile
+                    {{ $t('Toate reducerile') }}
                 </Link>
             </div>
             <div

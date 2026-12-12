@@ -13,13 +13,13 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Comenzile mele" />
+    <Head :title="$t('Comenzile mele')" />
 
     <ShopLayout>
         <h1
             class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
         >
-            Comenzile mele
+            {{ $t('Comenzile mele') }}
         </h1>
 
         <ul v-if="orders.length" class="space-y-3">
@@ -29,11 +29,17 @@ defineProps<{
                     class="flex flex-wrap items-center gap-4 rounded-3xl bg-tile p-5 transition duration-300 hover:scale-[1.01] md:p-6"
                 >
                     <div class="min-w-40 flex-1">
-                        <p class="text-lg font-bold">Comanda #{{ order.id }}</p>
+                        <p class="text-lg font-bold">
+                            {{ $t('Comanda #{id}', { id: order.id }) }}
+                        </p>
                         <p class="text-sm text-ink-muted">
                             {{ formatDate(order.created_at) }} ·
-                            {{ order.items_count }}
-                            {{ order.items_count === 1 ? 'produs' : 'produse' }}
+                            {{
+                                $tc(
+                                    '{count} produs|{count} produse',
+                                    order.items_count ?? 0,
+                                )
+                            }}
                         </p>
                     </div>
                     <OrderStatusBadge
@@ -50,11 +56,15 @@ defineProps<{
 
         <EmptyState
             v-else
-            title="Nu ai nicio comandă încă"
-            text="După ce plasezi o comandă, o găsești aici împreună cu statusul ei."
+            :title="$t('Nu ai nicio comandă încă')"
+            :text="
+                $t(
+                    'După ce plasezi o comandă, o găsești aici împreună cu statusul ei.',
+                )
+            "
         >
             <Link href="/produse" class="btn btn-primary">
-                Vezi catalogul
+                {{ $t('Vezi catalogul') }}
             </Link>
         </EmptyState>
     </ShopLayout>

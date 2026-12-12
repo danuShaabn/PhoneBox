@@ -43,9 +43,9 @@ const cards = [
 </script>
 
 <template>
-    <Head title="Admin" />
+    <Head :title="$t('Admin')" />
 
-    <AdminLayout title="Dashboard">
+    <AdminLayout :title="$t('Dashboard')">
         <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <div
                 v-for="card in cards"
@@ -54,7 +54,7 @@ const cards = [
                 :class="card.bg"
             >
                 <p class="mt-3 text-2xl font-bold">{{ card.value }}</p>
-                <p class="text-sm text-ink-muted">{{ card.label }}</p>
+                <p class="text-sm text-ink-muted">{{ $t(card.label) }}</p>
             </div>
         </div>
 
@@ -63,19 +63,23 @@ const cards = [
             href="/admin/comenzi?status=new"
             class="mt-4 flex items-center gap-2 rounded-2xl bg-tile p-4 font-medium hover:bg-ink/5"
         >
-            {{ stats.newOrders }}
             {{
-                stats.newOrders === 1
-                    ? 'comandă nouă așteaptă'
-                    : 'comenzi noi așteaptă'
+                $tc(
+                    '{count} comandă nouă așteaptă confirmarea|{count} comenzi noi așteaptă confirmarea',
+                    stats.newOrders,
+                )
             }}
-            confirmarea →
+            →
         </Link>
 
         <div class="mt-6 grid gap-6 xl:grid-cols-2">
             <section class="rounded-3xl bg-tile p-6">
                 <h2 class="mb-4 text-xl font-bold">
-                    Stoc mic (sub {{ lowStockLimit }} buc.)
+                    {{
+                        $t('Stoc mic (sub {count} buc.)', {
+                            count: lowStockLimit,
+                        })
+                    }}
                 </h2>
                 <ul v-if="lowStock.length" class="divide-y divide-ink/5">
                     <li
@@ -99,25 +103,29 @@ const cards = [
                         >
                             {{
                                 product.stock === 0
-                                    ? 'epuizat'
-                                    : `${product.stock} buc.`
+                                    ? $t('epuizat')
+                                    : $t('{count} buc.', {
+                                          count: product.stock,
+                                      })
                             }}
                         </span>
                     </li>
                 </ul>
                 <p v-else class="text-ink-muted">
-                    Toate produsele au stoc suficient.
+                    {{ $t('Toate produsele au stoc suficient.') }}
                 </p>
             </section>
 
             <section class="rounded-3xl bg-tile p-6">
                 <div class="mb-4 flex items-baseline justify-between">
-                    <h2 class="text-xl font-bold">Ultimele comenzi</h2>
+                    <h2 class="text-xl font-bold">
+                        {{ $t('Ultimele comenzi') }}
+                    </h2>
                     <Link
                         href="/admin/comenzi"
                         class="text-sm font-medium text-accent"
                     >
-                        Toate comenzile
+                        {{ $t('Toate comenzile') }}
                     </Link>
                 </div>
                 <ul v-if="recentOrders.length" class="divide-y divide-ink/5">
@@ -145,7 +153,9 @@ const cards = [
                         </Link>
                     </li>
                 </ul>
-                <p v-else class="text-ink-muted">Nu există comenzi încă.</p>
+                <p v-else class="text-ink-muted">
+                    {{ $t('Nu există comenzi încă.') }}
+                </p>
             </section>
         </div>
     </AdminLayout>

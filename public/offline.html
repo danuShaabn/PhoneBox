@@ -128,6 +128,35 @@
             </button>
         </main>
         <script>
+            // limba: din cookie-ul „locale” (ales pe site), altfel din browser
+            var texts = {
+                ro: [
+                    'Ești offline',
+                    'Pagina asta nu a fost salvată pentru folosire fără internet. Paginile deschise înainte (catalogul, produsele, coșul) merg și acum.',
+                    'Încearcă din nou',
+                ],
+                en: [
+                    "You're offline",
+                    "This page wasn't saved for use without internet. Pages you opened before (catalogue, products, cart) still work.",
+                    'Try again',
+                ],
+                ru: [
+                    'Нет подключения',
+                    'Эта страница не сохранена для работы без интернета. Ранее открытые страницы (каталог, товары, корзина) работают.',
+                    'Попробовать снова',
+                ],
+            };
+            var match = document.cookie.match(/(?:^|; )locale=(ro|en|ru)/);
+            var lang = match
+                ? match[1]
+                : (navigator.language || 'ro').slice(0, 2);
+            var t = texts[lang] || texts.ro;
+            document.documentElement.lang = texts[lang] ? lang : 'ro';
+            document.title = t[0] + ' - PhoneBox';
+            document.querySelector('h1').textContent = t[0];
+            document.querySelector('main p').textContent = t[1];
+            document.querySelector('button').textContent = t[2];
+
             // se reîncarcă singură când revine conexiunea
             window.addEventListener('online', () => location.reload());
         </script>

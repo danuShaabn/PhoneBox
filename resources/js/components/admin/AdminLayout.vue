@@ -14,6 +14,7 @@ import FlashToast from '@/components/shop/FlashToast.vue';
 import Logo from '@/components/shop/Logo.vue';
 import OfflineBanner from '@/components/shop/OfflineBanner.vue';
 import PageSkeleton from '@/components/shop/skeletons/PageSkeleton.vue';
+import LanguageSwitcher from '@/components/shop/LanguageSwitcher.vue';
 import ThemeToggle from '@/components/shop/ThemeToggle.vue';
 import { useNavigation } from '@/composables/useNavigation';
 
@@ -49,8 +50,11 @@ function isActive(link: { href: string; exact?: boolean }) {
         >
             <div class="flex items-center gap-2 px-6 py-5 text-lg font-bold">
                 <Logo />
-                <span class="text-sm font-medium text-ink-muted">Admin</span>
-                <ThemeToggle class="ml-auto" />
+                <span class="text-sm font-medium text-ink-muted">{{
+                    $t('Admin')
+                }}</span>
+                <LanguageSwitcher class="ml-auto" />
+                <ThemeToggle />
             </div>
 
             <!-- pe mobil meniul e orizontal, pe desktop vertical -->
@@ -69,14 +73,14 @@ function isActive(link: { href: string; exact?: boolean }) {
                     "
                 >
                     <component :is="link.icon" class="size-4" />
-                    {{ link.label }}
+                    {{ $t(link.label) }}
                 </Link>
 
                 <Link
                     href="/"
                     class="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted hover:bg-ink/5 hover:text-ink lg:mt-6"
                 >
-                    <ArrowLeft class="size-4" /> Înapoi la magazin
+                    <ArrowLeft class="size-4" /> {{ $t('Înapoi la magazin') }}
                 </Link>
             </nav>
         </aside>

@@ -5,6 +5,7 @@ import { ref } from 'vue';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
 import type { Brand } from '@/types';
 import LoadingButton from '@/components/shop/LoadingButton.vue';
+import { t } from '@/i18n';
 
 type BrandRow = Brand & { products_count: number; device_models_count: number };
 
@@ -38,7 +39,7 @@ function save(brand: BrandRow) {
 }
 
 function destroy(brand: BrandRow) {
-    if (confirm(`Ștergi brandul „${brand.name}”?`)) {
+    if (confirm(t('Ștergi brandul „{name}”?', { name: brand.name }))) {
         router.delete(`/admin/branduri/${brand.id}`, { preserveScroll: true });
     }
 }
@@ -48,18 +49,18 @@ const inputClass =
 </script>
 
 <template>
-    <Head title="Branduri · Admin" />
+    <Head :title="$t('Branduri · Admin')" />
 
-    <AdminLayout title="Branduri">
+    <AdminLayout :title="$t('Branduri')">
         <form
             class="mb-6 flex flex-wrap items-start gap-3 rounded-3xl bg-tile p-4"
             @submit.prevent="create"
         >
             <label class="min-w-48 flex-1">
-                <span class="sr-only">Numele brandului</span>
+                <span class="sr-only">{{ $t('Numele brandului') }}</span>
                 <input
                     v-model="createForm.name"
-                    placeholder="Brand nou"
+                    :placeholder="$t('Brand nou')"
                     :class="[inputClass, 'w-full']"
                 />
                 <span
@@ -74,7 +75,7 @@ const inputClass =
                 size="sm"
                 :loading="createForm.processing"
             >
-                Adaugă
+                {{ $t('Adaugă') }}
             </LoadingButton>
         </form>
 
@@ -87,13 +88,13 @@ const inputClass =
                 <template v-if="editingId === brand.id">
                     <input
                         v-model="editForm.name"
-                        aria-label="Numele brandului"
+                        :aria-label="$t('Numele brandului')"
                         :class="[inputClass, 'min-w-48 flex-1']"
                     />
                     <button
                         type="button"
                         class="rounded-xs p-2 text-green-700 hover:bg-mint dark:text-green-400"
-                        aria-label="Salvează"
+                        :aria-label="$t('Salvează')"
                         @click="save(brand)"
                     >
                         <Check class="size-4" />
@@ -101,7 +102,7 @@ const inputClass =
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        aria-label="Renunță"
+                        :aria-label="$t('Renunță')"
                         @click="editingId = null"
                     >
                         <X class="size-4" />
@@ -118,14 +119,27 @@ const inputClass =
                     <div class="min-w-0 flex-1">
                         <p class="font-medium">{{ brand.name }}</p>
                         <p class="text-sm text-ink-muted">
-                            {{ brand.products_count }} produse ·
-                            {{ brand.device_models_count }} modele
+                            {{
+                                $tc(
+                                    '{count} produs|{count} produse',
+                                    brand.products_count,
+                                )
+                            }}
+                            ·
+                            {{
+                                $tc(
+                                    '{count} model|{count} modele',
+                                    brand.device_models_count,
+                                )
+                            }}
                         </p>
                     </div>
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        :aria-label="`Editează ${brand.name}`"
+                        :aria-label="
+                            $t('Editează {name}', { name: brand.name })
+                        "
                         @click="startEdit(brand)"
                     >
                         <Pencil class="size-4" />
@@ -133,7 +147,7 @@ const inputClass =
                     <button
                         type="button"
                         class="rounded-xs p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
-                        :aria-label="`Șterge ${brand.name}`"
+                        :aria-label="$t('Șterge {name}', { name: brand.name })"
                         @click="destroy(brand)"
                     >
                         <Trash2 class="size-4" />

@@ -24,21 +24,21 @@ class DeviceModelController extends Controller
     {
         DeviceModel::create($this->validated($request));
 
-        return back()->with('success', 'Modelul a fost adăugat');
+        return back()->with('success', __('Modelul a fost adăugat'));
     }
 
     public function update(Request $request, DeviceModel $model): RedirectResponse
     {
         $model->update($this->validated($request));
 
-        return back()->with('success', 'Modelul a fost actualizat');
+        return back()->with('success', __('Modelul a fost actualizat'));
     }
 
     public function destroy(DeviceModel $model): RedirectResponse
     {
         $model->delete(); // legăturile de compatibilitate se șterg automat (cascade)
 
-        return back()->with('success', 'Modelul a fost șters');
+        return back()->with('success', __('Modelul a fost șters'));
     }
 
     /** @return array<string, mixed> */

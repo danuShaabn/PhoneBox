@@ -12,6 +12,7 @@ import ShopLayout from '@/components/shop/ShopLayout.vue';
 import SpecTile from '@/components/shop/SpecTile.vue';
 import { formatPrice, productName } from '@/lib/shop';
 import type { Product } from '@/types';
+import { t, tc } from '@/i18n';
 
 const props = defineProps<{
     product: Product;
@@ -28,10 +29,12 @@ const stockText = computed(() => {
     const stock = props.product.stock;
 
     if (stock === 0) {
-        return 'Stoc epuizat';
+        return t('Stoc epuizat');
     }
 
-    return stock < 5 ? `Ultimele ${stock} bucăți` : 'În stoc';
+    return stock < 5
+        ? tc('Ultima bucată|Ultimele {count} bucăți', stock)
+        : t('În stoc');
 });
 </script>
 
@@ -40,16 +43,16 @@ const stockText = computed(() => {
 
     <ShopLayout>
         <nav
-            aria-label="Breadcrumb"
+            :aria-label="$t('Breadcrumb')"
             class="mb-6 flex flex-wrap items-center gap-1 text-sm text-ink-muted"
         >
-            <Link href="/" class="hover:text-ink">Acasă</Link>
+            <Link href="/" class="hover:text-ink">{{ $t('Acasă') }}</Link>
             <ChevronRight class="size-4" />
             <Link
                 :href="`/produse?category=${product.category?.slug}`"
                 class="hover:text-ink"
             >
-                {{ product.category?.name }}
+                {{ $t(product.category?.name ?? '') }}
             </Link>
             <ChevronRight class="size-4" />
             <span class="text-ink">{{ productName(product.name) }}</span>
@@ -91,14 +94,20 @@ const stockText = computed(() => {
                         v-if="product.color"
                         class="rounded-xs bg-page px-4 py-2"
                     >
-                        <dt class="mr-1 inline text-ink-muted">Culoare:</dt>
-                        <dd class="inline font-medium">{{ product.color }}</dd>
+                        <dt class="mr-1 inline text-ink-muted">
+                            {{ $t('Culoare:') }}
+                        </dt>
+                        <dd class="inline font-medium">
+                            {{ $t(product.color) }}
+                        </dd>
                     </div>
                     <div
                         v-if="product.storage_gb"
                         class="rounded-xs bg-page px-4 py-2"
                     >
-                        <dt class="mr-1 inline text-ink-muted">Memorie:</dt>
+                        <dt class="mr-1 inline text-ink-muted">
+                            {{ $t('Memorie:') }}
+                        </dt>
                         <dd class="inline font-medium">
                             {{ product.storage_gb }} GB
                         </dd>
@@ -131,14 +140,16 @@ const stockText = computed(() => {
                 </div>
 
                 <p class="mt-6 leading-relaxed text-ink-muted">
-                    {{ product.description }}
+                    {{ $t(product.description) }}
                 </p>
 
                 <div
                     v-if="!isPhone && product.device_models?.length"
                     class="mt-6"
                 >
-                    <h2 class="mb-2 text-sm font-bold">Compatibil cu</h2>
+                    <h2 class="mb-2 text-sm font-bold">
+                        {{ $t('Compatibil cu') }}
+                    </h2>
                     <div class="flex flex-wrap gap-2">
                         <Link
                             v-for="model in product.device_models"
@@ -154,7 +165,7 @@ const stockText = computed(() => {
         </div>
 
         <section v-if="product.specs" class="mt-10">
-            <h2 class="mb-4 text-2xl font-bold">Specificații</h2>
+            <h2 class="mb-4 text-2xl font-bold">{{ $t('Specificații') }}</h2>
             <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <!-- mini-bento: câte o placă pentru fiecare specificație -->
                 <SpecTile
@@ -167,7 +178,9 @@ const stockText = computed(() => {
         </section>
 
         <section v-if="compatible.length" class="mt-10">
-            <h2 class="mb-4 text-2xl font-bold">Accesorii compatibile</h2>
+            <h2 class="mb-4 text-2xl font-bold">
+                {{ $t('Accesorii compatibile') }}
+            </h2>
             <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
                 <ProductCard
                     v-for="item in compatible"
@@ -178,7 +191,9 @@ const stockText = computed(() => {
         </section>
 
         <section v-if="similar.length" class="mt-10">
-            <h2 class="mb-4 text-2xl font-bold">Produse similare</h2>
+            <h2 class="mb-4 text-2xl font-bold">
+                {{ $t('Produse similare') }}
+            </h2>
             <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
                 <ProductCard
                     v-for="item in similar"

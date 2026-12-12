@@ -24,26 +24,26 @@ class BrandController extends Controller
     {
         Brand::create($this->validated($request));
 
-        return back()->with('success', 'Brandul a fost adăugat');
+        return back()->with('success', __('Brandul a fost adăugat'));
     }
 
     public function update(Request $request, Brand $brand): RedirectResponse
     {
         $brand->update($this->validated($request, $brand));
 
-        return back()->with('success', 'Brandul a fost actualizat');
+        return back()->with('success', __('Brandul a fost actualizat'));
     }
 
     public function destroy(Brand $brand): RedirectResponse
     {
         // altfel s-ar șterge și produsele și modelele brandului
         if ($brand->products()->exists() || $brand->deviceModels()->exists()) {
-            return back()->with('error', 'Brandul are produse sau modele. Șterge-le întâi pe acestea.');
+            return back()->with('error', __('Brandul are produse sau modele. Șterge-le întâi pe acestea.'));
         }
 
         $brand->delete();
 
-        return back()->with('success', 'Brandul a fost șters');
+        return back()->with('success', __('Brandul a fost șters'));
     }
 
     /** @return array<string, mixed> */
@@ -57,8 +57,8 @@ class BrandController extends Controller
             'name' => ['required', 'string', 'max:100', Rule::unique('brands', 'name')->ignore($brand)],
             'slug' => ['required', Rule::unique('brands')->ignore($brand)],
         ], [
-            'name.unique' => 'Există deja un brand cu acest nume.',
-            'slug.unique' => 'Există deja un brand cu acest nume.',
+            'name.unique' => __('Există deja un brand cu acest nume.'),
+            'slug.unique' => __('Există deja un brand cu acest nume.'),
         ]);
     }
 }

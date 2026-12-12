@@ -14,11 +14,14 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Comenzi · Admin" />
+    <Head :title="$t('Comenzi · Admin')" />
 
-    <AdminLayout title="Comenzi">
+    <AdminLayout :title="$t('Comenzi')">
         <!-- filtrul după status: linkuri simple, statusul rămâne în URL (?status=new) -->
-        <nav class="mb-4 flex flex-wrap gap-2" aria-label="Filtru după status">
+        <nav
+            class="mb-4 flex flex-wrap gap-2"
+            :aria-label="$t('Filtru după status')"
+        >
             <Link
                 href="/admin/comenzi"
                 class="rounded-xs px-4 py-2 text-sm font-medium"
@@ -28,7 +31,7 @@ defineProps<{
                         : 'bg-tile hover:bg-ink/5'
                 "
             >
-                Toate
+                {{ $t('Toate') }}
             </Link>
             <Link
                 v-for="option in statuses"
@@ -49,11 +52,13 @@ defineProps<{
             <table class="w-full text-left text-sm">
                 <thead class="border-b border-ink/5 text-ink-muted">
                     <tr>
-                        <th class="p-4 font-medium">Comanda</th>
-                        <th class="p-4 font-medium">Client</th>
-                        <th class="p-4 font-medium">Data</th>
-                        <th class="p-4 font-medium">Status</th>
-                        <th class="p-4 text-right font-medium">Total</th>
+                        <th class="p-4 font-medium">{{ $t('Comanda') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Client') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Data') }}</th>
+                        <th class="p-4 font-medium">{{ $t('Status') }}</th>
+                        <th class="p-4 text-right font-medium">
+                            {{ $t('Total') }}
+                        </th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-ink/5">
@@ -69,9 +74,12 @@ defineProps<{
                             >
                                 #{{ order.id }}
                             </Link>
-                            <span class="block text-xs text-ink-muted"
-                                >{{ order.items_count }} produse</span
-                            >
+                            <span class="block text-xs text-ink-muted">{{
+                                $tc(
+                                    '{count} produs|{count} produse',
+                                    order.items_count ?? 0,
+                                )
+                            }}</span>
                         </td>
                         <td class="p-4">
                             {{ order.customer_name }}
@@ -94,7 +102,7 @@ defineProps<{
                     </tr>
                     <tr v-if="!orders.data.length">
                         <td colspan="5" class="p-8 text-center text-ink-muted">
-                            Nicio comandă.
+                            {{ $t('Nicio comandă.') }}
                         </td>
                     </tr>
                 </tbody>

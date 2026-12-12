@@ -28,7 +28,7 @@ function set(value: number) {
         <button
             type="button"
             class="press rounded-xs p-3.5 hover:bg-ink/5 disabled:opacity-40"
-            aria-label="Scade cantitatea"
+            :aria-label="$t('Scade cantitatea')"
             :disabled="disabled || quantity <= 1"
             @click="set(quantity - 1)"
         >
@@ -40,7 +40,7 @@ function set(value: number) {
             min="1"
             :max="max"
             inputmode="numeric"
-            aria-label="Cantitate"
+            :aria-label="$t('Cantitate')"
             :disabled="disabled"
             class="w-12 [appearance:textfield] bg-transparent text-center font-medium outline-none [&::-webkit-inner-spin-button]:appearance-none"
             @change="set(Number(($event.target as HTMLInputElement).value))"
@@ -48,7 +48,7 @@ function set(value: number) {
         <button
             type="button"
             class="press rounded-xs p-3.5 hover:bg-ink/5 disabled:opacity-40"
-            aria-label="Crește cantitatea"
+            :aria-label="$t('Crește cantitatea')"
             :disabled="disabled || quantity >= max"
             @click="set(quantity + 1)"
         >

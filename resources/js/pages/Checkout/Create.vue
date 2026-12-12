@@ -84,13 +84,13 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Finalizează comanda" />
+    <Head :title="$t('Finalizează comanda')" />
 
     <ShopLayout>
         <h1
             class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
         >
-            Finalizează comanda
+            {{ $t('Finalizează comanda') }}
         </h1>
 
         <form
@@ -105,15 +105,19 @@ function submit() {
                     class="rounded-2xl bg-rose p-4 font-medium text-rose-ink"
                 >
                     {{ form.errors.cart }}.
-                    <Link href="/cos" class="underline">Modifică coșul</Link>
+                    <Link href="/cos" class="underline">{{
+                        $t('Modifică coșul')
+                    }}</Link>
                 </p>
 
                 <section class="space-y-4 rounded-3xl bg-tile p-6 md:p-8">
-                    <h2 class="text-2xl font-bold">Date de livrare</h2>
+                    <h2 class="text-2xl font-bold">
+                        {{ $t('Date de livrare') }}
+                    </h2>
                     <div class="grid gap-4 sm:grid-cols-2">
                         <FormField
                             v-model="form.customer_name"
-                            label="Nume și prenume"
+                            :label="$t('Nume și prenume')"
                             autocomplete="name"
                             required
                             :error="form.errors.customer_name"
@@ -121,21 +125,21 @@ function submit() {
                         />
                         <FormField
                             v-model="form.phone"
-                            label="Telefon"
+                            :label="$t('Telefon')"
                             type="tel"
                             inputmode="tel"
                             autocomplete="tel"
                             placeholder="069 123 456"
-                            hint="Curierul te sună înainte de livrare."
+                            :hint="$t('Curierul te sună înainte de livrare.')"
                             required
                             :error="form.errors.phone"
                             @blur="checkIfFilled('phone')"
                         />
                         <FormField
                             v-model="form.address"
-                            label="Adresă"
+                            :label="$t('Adresă')"
                             autocomplete="street-address"
-                            placeholder="str. Ștefan cel Mare 1, ap. 5"
+                            :placeholder="$t('str. Ștefan cel Mare 1, ap. 5')"
                             class="sm:col-span-2"
                             required
                             :error="form.errors.address"
@@ -143,7 +147,7 @@ function submit() {
                         />
                         <FormField
                             v-model="form.city"
-                            label="Oraș"
+                            :label="$t('Oraș')"
                             autocomplete="address-level2"
                             required
                             :error="form.errors.city"
@@ -153,7 +157,7 @@ function submit() {
                 </section>
 
                 <section class="space-y-4 rounded-3xl bg-tile p-6 md:p-8">
-                    <h2 class="text-2xl font-bold">Plata</h2>
+                    <h2 class="text-2xl font-bold">{{ $t('Plata') }}</h2>
                     <div class="grid gap-3 sm:grid-cols-2">
                         <label
                             v-for="option in paymentOptions"
@@ -174,10 +178,10 @@ function submit() {
                             />
                             <span>
                                 <span class="block font-medium">{{
-                                    option.label
+                                    $t(option.label)
                                 }}</span>
                                 <span class="block text-sm text-ink-muted">{{
-                                    option.hint
+                                    $t(option.hint)
                                 }}</span>
                             </span>
                         </label>
@@ -190,13 +194,15 @@ function submit() {
                     </p>
 
                     <label class="block">
-                        <span class="mb-1.5 block text-sm font-medium"
-                            >Comentariu (opțional)</span
-                        >
+                        <span class="mb-1.5 block text-sm font-medium">{{
+                            $t('Comentariu (opțional)')
+                        }}</span>
                         <textarea
                             v-model="form.comment"
                             rows="3"
-                            placeholder="De exemplu: sunați cu o oră înainte"
+                            :placeholder="
+                                $t('De exemplu: sunați cu o oră înainte')
+                            "
                             class="w-full rounded-xl border border-ink/10 bg-tile px-4 py-2.5 outline-none focus:border-accent"
                         />
                         <span
@@ -242,7 +248,7 @@ function submit() {
                         class="w-full"
                         :loading="form.processing"
                     >
-                        Plasează comanda
+                        {{ $t('Plasează comanda') }}
                     </LoadingButton>
                 </CartSummary>
             </aside>

@@ -37,7 +37,7 @@ class ProfileController extends Controller
         // validate() întoarce doar câmpurile de mai sus: dacă cineva trimite și is_admin, e ignorat
         $request->user()->update($data);
 
-        return back()->with('success', 'Setările de notificări au fost salvate');
+        return back()->with('success', __('Setările de notificări au fost salvate'));
     }
 
     /** Email de test, ca utilizatorul să vadă că adresa merge. */
@@ -45,13 +45,13 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        $sent = $mailer->send($user->notificationAddress(), 'Test notificări PhoneBox', 'test', [
+        $sent = $mailer->sendTo($user, 'Test notificări PhoneBox', [], 'test', [
             'name' => $user->name,
         ]);
 
         return $sent
-            ? back()->with('success', 'Ți-am trimis un email de test la '.$user->notificationAddress())
-            : back()->with('error', 'Emailul nu a putut fi trimis. Verifică adresa și încearcă din nou.');
+            ? back()->with('success', __('Ți-am trimis un email de test la :email', ['email' => $user->notificationAddress()]))
+            : back()->with('error', __('Emailul nu a putut fi trimis. Verifică adresa și încearcă din nou.'));
     }
 
     /** Actualizează numele, emailul și telefonul. */
@@ -67,7 +67,7 @@ class ProfileController extends Controller
 
         $user->update($data);
 
-        return back()->with('success', 'Profilul a fost actualizat');
+        return back()->with('success', __('Profilul a fost actualizat'));
     }
 
     /** Schimbă parola (cere parola curentă). */
@@ -80,6 +80,6 @@ class ProfileController extends Controller
 
         $request->user()->update(['password' => $data['password']]);
 
-        return back()->with('success', 'Parola a fost schimbată');
+        return back()->with('success', __('Parola a fost schimbată'));
     }
 }

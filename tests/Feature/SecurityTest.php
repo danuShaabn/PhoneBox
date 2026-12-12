@@ -16,6 +16,8 @@ function fakeMailer(): ArrayObject
     $sent = new ArrayObject;
 
     test()->mock(Mailer::class, function ($mock) use ($sent) {
+        // parțial: sendTo() rulează real (alege limba), doar send() e interceptat
+        $mock->makePartial();
         $mock->shouldReceive('send')->andReturnUsing(function ($to, $subject, $view, $data = []) use ($sent) {
             $sent[] = compact('to', 'subject', 'view', 'data');
 

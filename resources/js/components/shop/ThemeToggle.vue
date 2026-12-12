@@ -23,8 +23,10 @@ const current = computed(() => options[appearance.value]);
     <button
         type="button"
         class="press rounded-xs p-3 hover:bg-ink/5"
-        :aria-label="`${current.label} (apasă ca să schimbi)`"
-        :title="current.label"
+        :aria-label="
+            $t('{theme} (apasă ca să schimbi)', { theme: $t(current.label) })
+        "
+        :title="$t(current.label)"
         @click="setAppearance(current.next)"
     >
         <Transition

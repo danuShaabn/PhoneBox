@@ -20,6 +20,11 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             flash: Flash;
+            locale: 'ro' | 'en' | 'ru';
+            locales: Record<
+                string,
+                { name: string; short: string; intl: string }
+            >;
             favoriteIds: number[];
             cartCount: number;
             shop: {

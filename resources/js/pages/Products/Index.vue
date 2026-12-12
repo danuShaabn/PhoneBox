@@ -2,6 +2,7 @@
 import { Head, router } from '@inertiajs/vue3';
 import { SlidersHorizontal } from 'lucide-vue-next';
 import { computed, reactive, ref, watch } from 'vue';
+import { t } from '@/i18n';
 import Drawer from '@/components/shop/Drawer.vue';
 import EmptyState from '@/components/shop/EmptyState.vue';
 import FiltersSidebar from '@/components/shop/FiltersSidebar.vue';
@@ -50,12 +51,12 @@ const drawerOpen = ref(false);
 /** Titlul spune exact ce se vede: căutarea, categoria sau tot catalogul. */
 const heading = computed(() => {
     if (filters.q) {
-        return `Rezultate pentru „${filters.q}”`;
+        return t('Rezultate pentru „{query}”', { query: filters.q });
     }
 
-    return (
+    return t(
         props.categories.find((category) => category.slug === filters.category)
-            ?.name ?? 'Toate produsele'
+            ?.name ?? 'Toate produsele',
     );
 });
 
@@ -172,9 +173,11 @@ function reset() {
                     {{ heading }}
                 </h1>
                 <p class="mt-2 text-ink-muted">
-                    {{ products.total }}
                     {{
-                        products.total === 1 ? 'produs găsit' : 'produse găsite'
+                        $tc(
+                            '{count} produs găsit|{count} produse găsite',
+                            products.total,
+                        )
                     }}
                 </p>
             </div>
@@ -183,8 +186,8 @@ function reset() {
                 <input
                     v-model="filters.q"
                     type="search"
-                    placeholder="Caută după nume..."
-                    aria-label="Caută după nume"
+                    :placeholder="$t('Caută după nume...')"
+                    :aria-label="$t('Caută după nume')"
                     class="rounded-xs border border-ink/10 bg-tile px-4 py-2 text-sm outline-none focus:border-accent"
                 />
                 <SortSelect v-model="filters.sort" />
@@ -193,7 +196,7 @@ function reset() {
                     class="flex items-center gap-2 rounded-xs bg-tile px-4 py-2 text-sm font-medium lg:hidden"
                     @click="drawerOpen = true"
                 >
-                    <SlidersHorizontal class="size-4" /> Filtre
+                    <SlidersHorizontal class="size-4" /> {{ $t('Filtre') }}
                 </button>
             </div>
         </div>
@@ -214,7 +217,7 @@ function reset() {
                 </div>
             </aside>
 
-            <Drawer v-model="drawerOpen" title="Filtre">
+            <Drawer v-model="drawerOpen" :title="$t('Filtre')">
                 <FiltersSidebar
                     :filters="filters"
                     :categories="categories"
@@ -234,7 +237,9 @@ function reset() {
                     class="grid animate-fade-in grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
                     role="status"
                 >
-                    <span class="sr-only">Se încarcă produsele…</span>
+                    <span class="sr-only">{{
+                        $t('Se încarcă produsele…')
+                    }}</span>
                     <CardSkeleton
                         v-for="i in Math.min(products.data.length || 8, 12)"
                         :key="i"
@@ -254,15 +259,15 @@ function reset() {
 
                 <EmptyState
                     v-else
-                    title="Niciun produs găsit"
-                    text="Încearcă alte filtre sau caută după alt nume."
+                    :title="$t('Niciun produs găsit')"
+                    :text="$t('Încearcă alte filtre sau caută după alt nume.')"
                 >
                     <button
                         type="button"
                         class="btn btn-primary"
                         @click="reset"
                     >
-                        Resetează filtrele
+                        {{ $t('Resetează filtrele') }}
                     </button>
                 </EmptyState>
 

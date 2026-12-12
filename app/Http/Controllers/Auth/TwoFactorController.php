@@ -38,14 +38,14 @@ class TwoFactorController extends Controller
         $user = $this->pendingUser($request);
 
         if (! $user) {
-            return redirect()->route('login')->with('error', 'Sesiunea de login a expirat. Intră din nou.');
+            return redirect()->route('login')->with('error', __('Sesiunea de login a expirat. Intră din nou.'));
         }
 
         $data = $request->validate([
             'code' => ['required', 'digits:6'],
         ], [
-            'code.required' => 'Scrie codul primit pe email.',
-            'code.digits' => 'Codul are 6 cifre.',
+            'code.required' => __('Scrie codul primit pe email.'),
+            'code.digits' => __('Codul are 6 cifre.'),
         ]);
 
         $error = $twoFactor->verify($user, $data['code']);
@@ -74,13 +74,13 @@ class TwoFactorController extends Controller
         $key = 'two-factor-resend:'.$user->id;
 
         if (RateLimiter::tooManyAttempts($key, 1)) {
-            return back()->with('error', 'Poți cere un cod nou peste '.RateLimiter::availableIn($key).' secunde.');
+            return back()->with('error', __('Poți cere un cod nou peste :seconds secunde.', ['seconds' => RateLimiter::availableIn($key)]));
         }
 
         RateLimiter::hit($key, 60);
         $twoFactor->sendCode($user);
 
-        return back()->with('success', 'Ți-am trimis un cod nou pe email.');
+        return back()->with('success', __('Ți-am trimis un cod nou pe email.'));
     }
 
     /** Utilizatorul care a trecut de pasul 1 (parola), păstrat în sesiune. */

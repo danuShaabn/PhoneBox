@@ -34,10 +34,12 @@ const message = computed(() => messages[props.status] ?? messages[500]);
 </script>
 
 <template>
-    <Head :title="message.title" />
+    <Head :title="$t(message.title)" />
 
     <div class="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6">
-        <Link href="/" aria-label="PhoneBox, pagina principală"><Logo /></Link>
+        <Link href="/" :aria-label="$t('PhoneBox, pagina principală')"
+            ><Logo
+        /></Link>
 
         <!-- stil elvețian: codul mare, aliniat la stânga, pe o linie groasă -->
         <main class="my-auto border-t-2 border-ink pt-8">
@@ -47,18 +49,18 @@ const message = computed(() => messages[props.status] ?? messages[500]);
                 {{ status }}
             </p>
             <h1 class="mt-6 text-4xl font-bold md:text-5xl">
-                {{ message.title }}
+                {{ $t(message.title) }}
             </h1>
             <p class="mt-4 max-w-md text-lg text-ink-muted">
-                {{ message.text }}
+                {{ $t(message.text) }}
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <Link href="/produse" class="btn btn-primary"
-                    >Vezi catalogul</Link
-                >
-                <Link href="/" class="btn btn-secondary"
-                    >Pagina principală</Link
-                >
+                <Link href="/produse" class="btn btn-primary">{{
+                    $t('Vezi catalogul')
+                }}</Link>
+                <Link href="/" class="btn btn-secondary">{{
+                    $t('Pagina principală')
+                }}</Link>
             </div>
         </main>
     </div>

@@ -25,9 +25,14 @@ defineProps<{
             class="relative mt-auto flex items-end justify-between gap-2 bg-linear-to-t from-black/55 to-transparent p-5 pt-16 text-white"
         >
             <div>
-                <h3 class="text-2xl font-bold">{{ category.name }}</h3>
+                <h3 class="text-2xl font-bold">{{ $t(category.name) }}</h3>
                 <p class="text-sm text-white/75">
-                    {{ category.products_count }} produse
+                    {{
+                        $tc(
+                            '{count} produs|{count} produse',
+                            category.products_count ?? 0,
+                        )
+                    }}
                 </p>
             </div>
             <span

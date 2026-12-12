@@ -25,26 +25,26 @@ class CategoryController extends Controller
     {
         Category::create($this->validated($request));
 
-        return back()->with('success', 'Categoria a fost adăugată');
+        return back()->with('success', __('Categoria a fost adăugată'));
     }
 
     public function update(Request $request, Category $category): RedirectResponse
     {
         $category->update($this->validated($request, $category));
 
-        return back()->with('success', 'Categoria a fost actualizată');
+        return back()->with('success', __('Categoria a fost actualizată'));
     }
 
     public function destroy(Category $category): RedirectResponse
     {
         // altfel s-ar șterge și toate produsele din categorie
         if ($category->products()->exists()) {
-            return back()->with('error', 'Categoria are produse. Mută sau șterge întâi produsele.');
+            return back()->with('error', __('Categoria are produse. Mută sau șterge întâi produsele.'));
         }
 
         $category->delete();
 
-        return back()->with('success', 'Categoria a fost ștearsă');
+        return back()->with('success', __('Categoria a fost ștearsă'));
     }
 
     /** @return array<string, mixed> */
@@ -59,8 +59,8 @@ class CategoryController extends Controller
             'slug' => ['required', Rule::unique('categories')->ignore($category)],
             'color' => ['required', Rule::in(Category::COLORS)],
         ], [
-            'name.unique' => 'Există deja o categorie cu acest nume.',
-            'slug.unique' => 'Există deja o categorie cu acest nume.',
+            'name.unique' => __('Există deja o categorie cu acest nume.'),
+            'slug.unique' => __('Există deja o categorie cu acest nume.'),
         ]);
     }
 }

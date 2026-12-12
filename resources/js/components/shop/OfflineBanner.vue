@@ -45,14 +45,17 @@ onUnmounted(() => {
         >
             <template v-if="offline">
                 <WifiOff class="size-4 shrink-0" aria-hidden="true" />
-                Ești offline.
+                {{ $t('Ești offline.') }}
                 <!-- pe telefon doar mesajul scurt, ca bara să rămână pe un rând -->
                 <span class="hidden sm:inline">
-                    Poți răsfoi paginile deschise deja; coșul și comenzile au
-                    nevoie de internet.
+                    {{
+                        $t(
+                            'Poți răsfoi paginile deschise deja; coșul și comenzile au nevoie de internet.',
+                        )
+                    }}
                 </span>
             </template>
-            <template v-else>Ești din nou online</template>
+            <template v-else>{{ $t('Ești din nou online') }}</template>
         </div>
     </Transition>
 </template>

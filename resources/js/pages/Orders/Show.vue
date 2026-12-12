@@ -15,7 +15,7 @@ const justPlaced = Boolean(usePage().props.flash.success);
 </script>
 
 <template>
-    <Head :title="`Comanda #${order.id}`" />
+    <Head :title="$t('Comanda #{id}', { id: order.id })" />
 
     <ShopLayout>
         <div class="mx-auto max-w-3xl space-y-6">
@@ -28,19 +28,30 @@ const justPlaced = Boolean(usePage().props.flash.success);
                             : 'text-ink-muted'
                     "
                 >
-                    {{ justPlaced ? 'Comandă plasată' : 'Detaliile comenzii' }}
+                    {{
+                        $t(
+                            justPlaced
+                                ? 'Comandă plasată'
+                                : 'Detaliile comenzii',
+                        )
+                    }}
                 </p>
 
                 <h1 class="mt-1 text-3xl font-bold tracking-tight md:text-4xl">
                     {{
                         justPlaced
-                            ? 'Mulțumim pentru comandă'
-                            : `Comanda #${order.id}`
+                            ? $t('Mulțumim pentru comandă')
+                            : $t('Comanda #{id}', { id: order.id })
                     }}
                 </h1>
                 <p v-if="justPlaced" class="mt-2 text-ink-muted">
-                    Comanda <strong class="text-ink">#{{ order.id }}</strong> a
-                    fost plasată. Te sunăm în curând pentru confirmare.
+                    {{ $t('Comanda') }}
+                    <strong class="text-ink">#{{ order.id }}</strong>
+                    {{
+                        $t(
+                            'a fost plasată. Te sunăm în curând pentru confirmare.',
+                        )
+                    }}
                 </p>
                 <p class="mt-2 text-sm text-ink-muted">
                     {{ formatDate(order.created_at) }}
@@ -54,7 +65,7 @@ const justPlaced = Boolean(usePage().props.flash.success);
             </section>
 
             <section class="rounded-3xl bg-tile p-6 md:p-8">
-                <h2 class="mb-4 text-2xl font-bold">Produse</h2>
+                <h2 class="mb-4 text-2xl font-bold">{{ $t('Produse') }}</h2>
                 <ul class="divide-y divide-ink/5">
                     <li
                         v-for="item in order.items"
@@ -95,49 +106,49 @@ const justPlaced = Boolean(usePage().props.flash.success);
 
                 <dl class="mt-4 space-y-2 border-t border-ink/5 pt-4 text-sm">
                     <div class="flex justify-between">
-                        <dt class="text-ink-muted">Subtotal</dt>
+                        <dt class="text-ink-muted">{{ $t('Subtotal') }}</dt>
                         <dd>{{ formatPrice(order.subtotal) }}</dd>
                     </div>
                     <div class="flex justify-between">
-                        <dt class="text-ink-muted">Livrare</dt>
+                        <dt class="text-ink-muted">{{ $t('Livrare') }}</dt>
                         <dd>
                             {{
                                 order.shipping === 0
-                                    ? 'Gratuită'
+                                    ? $t('Gratuită')
                                     : formatPrice(order.shipping)
                             }}
                         </dd>
                     </div>
                     <div class="flex justify-between pt-2 text-lg font-bold">
-                        <dt>Total</dt>
+                        <dt>{{ $t('Total') }}</dt>
                         <dd>{{ formatPrice(order.total) }}</dd>
                     </div>
                 </dl>
             </section>
 
             <section class="rounded-3xl bg-tile p-6 md:p-8">
-                <h2 class="mb-4 text-2xl font-bold">Livrare</h2>
+                <h2 class="mb-4 text-2xl font-bold">{{ $t('Livrare') }}</h2>
                 <dl class="grid gap-4 text-sm sm:grid-cols-2">
                     <div>
-                        <dt class="text-ink-muted">Destinatar</dt>
+                        <dt class="text-ink-muted">{{ $t('Destinatar') }}</dt>
                         <dd class="font-medium">{{ order.customer_name }}</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted">Telefon</dt>
+                        <dt class="text-ink-muted">{{ $t('Telefon') }}</dt>
                         <dd class="font-medium">{{ order.phone }}</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted">Adresă</dt>
+                        <dt class="text-ink-muted">{{ $t('Adresă') }}</dt>
                         <dd class="font-medium">
                             {{ order.address }}, {{ order.city }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted">Plata</dt>
+                        <dt class="text-ink-muted">{{ $t('Plata') }}</dt>
                         <dd class="font-medium">{{ order.payment_label }}</dd>
                     </div>
                     <div v-if="order.comment" class="sm:col-span-2">
-                        <dt class="text-ink-muted">Comentariu</dt>
+                        <dt class="text-ink-muted">{{ $t('Comentariu') }}</dt>
                         <dd class="font-medium">{{ order.comment }}</dd>
                     </div>
                 </dl>
@@ -145,10 +156,10 @@ const justPlaced = Boolean(usePage().props.flash.success);
 
             <div class="flex flex-wrap justify-center gap-3">
                 <Link href="/comenzi" class="btn btn-secondary">
-                    Comenzile mele
+                    {{ $t('Comenzile mele') }}
                 </Link>
                 <Link href="/produse" class="btn btn-primary">
-                    Continuă cumpărăturile
+                    {{ $t('Continuă cumpărăturile') }}
                 </Link>
             </div>
         </div>

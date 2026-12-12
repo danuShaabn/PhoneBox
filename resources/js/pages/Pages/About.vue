@@ -11,7 +11,7 @@ const shop = usePage().props.shop;
 </script>
 
 <template>
-    <Head title="Despre noi" />
+    <Head :title="$t('Despre noi')" />
 
     <ShopLayout>
         <section
@@ -19,35 +19,42 @@ const shop = usePage().props.shop;
         >
             <div>
                 <h1 class="text-5xl leading-none font-bold md:text-7xl">
-                    Despre PhoneBox
+                    {{ $t('Despre PhoneBox') }}
                 </h1>
                 <p class="mt-6 max-w-xl text-lg text-ink-muted">
-                    Vindem telefoane și accesoriile potrivite pentru ele. La
-                    fiecare accesoriu scriem exact cu ce modele e compatibil, ca
-                    să nu cumperi o husă care nu se potrivește.
+                    {{
+                        $t(
+                            'Vindem telefoane și accesoriile potrivite pentru ele. La fiecare accesoriu scriem exact cu ce modele e compatibil, ca să nu cumperi o husă care nu se potrivește.',
+                        )
+                    }}
                 </p>
                 <p class="mt-4 max-w-xl text-lg text-ink-muted">
-                    Plătești abia când primești coletul, numerar sau cu cardul,
-                    iar statusul comenzii îl vezi în cont și pe email.
+                    {{
+                        $t(
+                            'Plătești abia când primești coletul, numerar sau cu cardul, iar statusul comenzii îl vezi în cont și pe email.',
+                        )
+                    }}
                 </p>
             </div>
 
             <!-- cifre reale din baza de date -->
             <dl class="grid grid-cols-3 gap-px self-end bg-ink/10">
                 <div class="bg-page p-4">
-                    <dt class="text-sm text-ink-muted">Produse</dt>
+                    <dt class="text-sm text-ink-muted">{{ $t('Produse') }}</dt>
                     <dd class="mt-1 font-display text-4xl font-bold">
                         {{ stats.products }}
                     </dd>
                 </div>
                 <div class="bg-page p-4">
-                    <dt class="text-sm text-ink-muted">Branduri</dt>
+                    <dt class="text-sm text-ink-muted">{{ $t('Branduri') }}</dt>
                     <dd class="mt-1 font-display text-4xl font-bold">
                         {{ stats.brands }}
                     </dd>
                 </div>
                 <div class="bg-page p-4">
-                    <dt class="text-sm text-ink-muted">Categorii</dt>
+                    <dt class="text-sm text-ink-muted">
+                        {{ $t('Categorii') }}
+                    </dt>
                     <dd class="mt-1 font-display text-4xl font-bold">
                         {{ stats.categories }}
                     </dd>
@@ -57,10 +64,10 @@ const shop = usePage().props.shop;
 
         <section class="mt-14 border-t-2 border-ink pt-6">
             <h2 class="text-3xl font-bold">
-                Magazinul.
-                <span class="text-ink-muted"
-                    >Vino să vezi telefoanele pe viu.</span
-                >
+                {{ $t('Magazinul.') }}
+                <span class="text-ink-muted">{{
+                    $t('Vino să vezi telefoanele pe viu.')
+                }}</span>
             </h2>
 
             <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
@@ -76,7 +83,7 @@ const shop = usePage().props.shop;
                         <h3
                             class="text-sm font-semibold tracking-wide text-ink-muted uppercase"
                         >
-                            Adresa
+                            {{ $t('Adresa') }}
                         </h3>
                         <p class="mt-2 text-lg">{{ shop.address }}</p>
                         <a
@@ -85,14 +92,14 @@ const shop = usePage().props.shop;
                             rel="noopener noreferrer"
                             class="mt-2 inline-block text-sm font-semibold text-accent underline underline-offset-4"
                         >
-                            Deschide în OpenStreetMap
+                            {{ $t('Deschide în OpenStreetMap') }}
                         </a>
                     </div>
                     <div>
                         <h3
                             class="text-sm font-semibold tracking-wide text-ink-muted uppercase"
                         >
-                            Program
+                            {{ $t('Program') }}
                         </h3>
                         <dl class="mt-2 space-y-1">
                             <div
@@ -100,8 +107,10 @@ const shop = usePage().props.shop;
                                 :key="row.days"
                                 class="flex justify-between gap-4"
                             >
-                                <dt class="text-ink-muted">{{ row.days }}</dt>
-                                <dd class="font-medium">{{ row.time }}</dd>
+                                <dt class="text-ink-muted">
+                                    {{ $t(row.days) }}
+                                </dt>
+                                <dd class="font-medium">{{ $t(row.time) }}</dd>
                             </div>
                         </dl>
                     </div>
@@ -109,7 +118,7 @@ const shop = usePage().props.shop;
                         <h3
                             class="text-sm font-semibold tracking-wide text-ink-muted uppercase"
                         >
-                            Contact
+                            {{ $t('Contact') }}
                         </h3>
                         <p class="mt-2">
                             <a
@@ -127,9 +136,9 @@ const shop = usePage().props.shop;
                             >
                         </p>
                     </div>
-                    <Link href="/produse" class="btn w-full btn-primary"
-                        >Vezi catalogul</Link
-                    >
+                    <Link href="/produse" class="btn w-full btn-primary">{{
+                        $t('Vezi catalogul')
+                    }}</Link>
                 </div>
             </div>
         </section>

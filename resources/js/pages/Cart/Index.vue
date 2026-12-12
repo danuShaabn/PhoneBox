@@ -91,13 +91,13 @@ function remove(line: CartLine) {
 </script>
 
 <template>
-    <Head title="Coșul meu" />
+    <Head :title="$t('Coșul meu')" />
 
     <ShopLayout>
         <h1
             class="mb-8 border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
         >
-            Coșul meu
+            {{ $t('Coșul meu') }}
         </h1>
 
         <div
@@ -142,7 +142,8 @@ function remove(line: CartLine) {
                                 {{ productName(line.product.name) }}
                             </Link>
                             <p class="mt-1 text-sm text-ink-muted">
-                                {{ formatPrice(line.product.price) }} / buc.
+                                {{ formatPrice(line.product.price) }} /
+                                {{ $t('buc.') }}
                             </p>
                         </div>
 
@@ -161,7 +162,11 @@ function remove(line: CartLine) {
                         <button
                             type="button"
                             class="press self-start rounded-xs p-3 text-ink-muted hover:bg-rose hover:text-rose-ink sm:self-center"
-                            :aria-label="`Scoate ${line.product.name} din coș`"
+                            :aria-label="
+                                $t('Scoate {name} din coș', {
+                                    name: line.product.name,
+                                })
+                            "
                             @click="remove(line)"
                         >
                             <Trash2 class="size-5" />
@@ -178,13 +183,13 @@ function remove(line: CartLine) {
                     :free-shipping-from="freeShippingFrom"
                 >
                     <Link href="/checkout" class="btn block w-full btn-primary">
-                        Finalizează comanda
+                        {{ $t('Finalizează comanda') }}
                     </Link>
                     <Link
                         href="/produse"
                         class="mt-3 block text-center text-sm text-white/60 hover:text-white"
                     >
-                        Continuă cumpărăturile
+                        {{ $t('Continuă cumpărăturile') }}
                     </Link>
                 </CartSummary>
             </aside>
@@ -192,11 +197,11 @@ function remove(line: CartLine) {
 
         <EmptyState
             v-else
-            title="Coșul tău e gol"
-            text="Adaugă produse din catalog și le găsești aici."
+            :title="$t('Coșul tău e gol')"
+            :text="$t('Adaugă produse din catalog și le găsești aici.')"
         >
             <Link href="/produse" class="btn btn-primary">
-                Vezi catalogul
+                {{ $t('Vezi catalogul') }}
             </Link>
         </EmptyState>
     </ShopLayout>

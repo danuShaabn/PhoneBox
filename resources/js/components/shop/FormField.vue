@@ -81,13 +81,15 @@ function onBlur() {
                 v-if="isPassword"
                 type="button"
                 class="absolute inset-y-1 right-1 flex items-center gap-1.5 rounded-xs px-3 text-sm font-medium text-ink-muted hover:bg-ink/5 hover:text-ink"
-                :aria-label="showPassword ? 'Ascunde parola' : 'Arată parola'"
+                :aria-label="
+                    $t(showPassword ? 'Ascunde parola' : 'Arată parola')
+                "
                 :aria-pressed="showPassword"
                 @click="showPassword = !showPassword"
             >
                 <EyeOff v-if="showPassword" class="size-4" />
                 <Eye v-else class="size-4" />
-                {{ showPassword ? 'Ascunde' : 'Arată' }}
+                {{ $t(showPassword ? 'Ascunde' : 'Arată') }}
             </button>
         </div>
 
@@ -102,7 +104,7 @@ function onBlur() {
             v-else-if="isPassword && capsLock"
             class="mt-1.5 text-sm text-ink-muted"
         >
-            Caps Lock e activ.
+            {{ $t('Caps Lock e activ.') }}
         </p>
         <p
             v-else-if="hint"

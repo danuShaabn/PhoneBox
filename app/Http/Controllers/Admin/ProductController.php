@@ -51,7 +51,7 @@ class ProductController extends Controller
         $product->save();
         $product->deviceModels()->sync($request->validated('device_model_ids', []));
 
-        return redirect()->route('admin.products.index')->with('success', 'Produsul a fost adăugat');
+        return redirect()->route('admin.products.index')->with('success', __('Produsul a fost adăugat'));
     }
 
     public function edit(Product $product): Response
@@ -76,7 +76,7 @@ class ProductController extends Controller
         $product->save();
         $product->deviceModels()->sync($request->validated('device_model_ids', []));
 
-        return redirect()->route('admin.products.index')->with('success', 'Produsul a fost actualizat');
+        return redirect()->route('admin.products.index')->with('success', __('Produsul a fost actualizat'));
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -84,7 +84,7 @@ class ProductController extends Controller
         $this->deleteImage($product);
         $product->delete(); // comenzile vechi păstrează numele și prețul produsului
 
-        return back()->with('success', 'Produsul a fost șters');
+        return back()->with('success', __('Produsul a fost șters'));
     }
 
     /** Listele pentru select-urile din formular. */

@@ -2,6 +2,7 @@
 import { router } from '@inertiajs/vue3';
 import { ArrowDown } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { t } from '@/i18n';
 
 /**
  * „Trage în jos ca să reîmprospătezi”, pe ecrane tactile.
@@ -19,10 +20,10 @@ let startY: number | null = null;
 const ready = computed(() => pull.value >= THRESHOLD);
 const label = computed(() => {
     if (refreshing.value) {
-        return 'Se reîmprospătează…';
+        return t('Se reîmprospătează…');
     }
 
-    return ready.value ? 'Eliberează' : 'Trage pentru reîmprospătare';
+    return t(ready.value ? 'Eliberează' : 'Trage pentru reîmprospătare');
 });
 
 function onStart(event: TouchEvent) {
@@ -114,7 +115,7 @@ onUnmounted(() => {
                 :class="{ 'rotate-180': ready }"
                 aria-hidden="true"
             />
-            {{ label }}
+            {{ $t(label) }}
         </div>
     </div>
 </template>

@@ -52,7 +52,10 @@ class OrderController extends Controller
         $status = OrderStatus::from($data['status']);
 
         if (! $order->status->canBecome($status)) {
-            return back()->with('error', "Comanda nu poate trece din „{$order->status->label()}” în „{$status->label()}”.");
+            return back()->with('error', __('Comanda nu poate trece din „:from” în „:to”.', [
+                'from' => $order->status->label(),
+                'to' => $status->label(),
+            ]));
         }
 
         DB::transaction(function () use ($order, $status) {
@@ -68,11 +71,11 @@ class OrderController extends Controller
 
         // clientul află pe email că s-a schimbat statusul (dacă vrea notificări)
         if ($order->user->notify_orders) {
-            $mailer->send($order->user->notificationAddress(), "Comanda #{$order->id}: {$status->label()}", 'order-status', [
+            $mailer->sendTo($order->user, 'Comanda #:id: :status', ['id' => $order->id, 'status' => fn () => $status->label()], 'order-status', [
                 'order' => $order,
             ]);
         }
 
-        return back()->with('success', "Statusul comenzii: {$status->label()}");
+        return back()->with('success', __('Statusul comenzii: :status', ['status' => $status->label()]));
     }
 }

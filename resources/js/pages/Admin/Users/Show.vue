@@ -29,7 +29,7 @@ defineProps<{
                 href="/admin/utilizatori"
                 class="flex items-center gap-1 text-sm font-medium text-ink-muted hover:text-ink"
             >
-                <ArrowLeft class="size-4" /> Toți utilizatorii
+                <ArrowLeft class="size-4" /> {{ $t('Toți utilizatorii') }}
             </Link>
         </template>
 
@@ -37,7 +37,7 @@ defineProps<{
             <section class="space-y-4 rounded-3xl bg-tile p-6">
                 <dl class="space-y-3 text-sm">
                     <div>
-                        <dt class="text-ink-muted">Email</dt>
+                        <dt class="text-ink-muted">{{ $t('Email') }}</dt>
                         <dd class="font-medium">
                             <a
                                 :href="`mailto:${user.email}`"
@@ -47,17 +47,17 @@ defineProps<{
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted">Telefon</dt>
+                        <dt class="text-ink-muted">{{ $t('Telefon') }}</dt>
                         <dd class="font-medium">{{ user.phone ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted">Rol</dt>
+                        <dt class="text-ink-muted">{{ $t('Rol') }}</dt>
                         <dd class="font-medium">
-                            {{ user.is_admin ? 'Administrator' : 'Client' }}
+                            {{ $t(user.is_admin ? 'Administrator' : 'Client') }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted">Înregistrat</dt>
+                        <dt class="text-ink-muted">{{ $t('Înregistrat') }}</dt>
                         <dd class="font-medium">
                             {{ formatDate(user.created_at) }}
                         </dd>
@@ -65,13 +65,17 @@ defineProps<{
                 </dl>
                 <div class="grid grid-cols-2 gap-px bg-ink/10">
                     <div class="bg-tile py-3 pr-3">
-                        <p class="text-sm text-ink-muted">Comenzi</p>
+                        <p class="text-sm text-ink-muted">
+                            {{ $t('Comenzi') }}
+                        </p>
                         <p class="font-display text-3xl font-bold">
                             {{ orders.length }}
                         </p>
                     </div>
                     <div class="bg-tile py-3 pl-3">
-                        <p class="text-sm text-ink-muted">Total cheltuit</p>
+                        <p class="text-sm text-ink-muted">
+                            {{ $t('Total cheltuit') }}
+                        </p>
                         <p class="font-display text-2xl font-bold">
                             {{ formatPrice(ordersTotal) }}
                         </p>
@@ -80,7 +84,9 @@ defineProps<{
             </section>
 
             <section class="rounded-3xl bg-tile p-6">
-                <h2 class="mb-4 text-xl font-bold">Comenzile clientului</h2>
+                <h2 class="mb-4 text-xl font-bold">
+                    {{ $t('Comenzile clientului') }}
+                </h2>
                 <ul v-if="orders.length" class="divide-y divide-ink/10">
                     <li v-for="order in orders" :key="order.id">
                         <Link
@@ -93,7 +99,12 @@ defineProps<{
                                 >
                                 <span class="ml-2 text-sm text-ink-muted">
                                     {{ formatDate(order.created_at) }} ·
-                                    {{ order.items_count }} produse
+                                    {{
+                                        $tc(
+                                            '{count} produs|{count} produse',
+                                            order.items_count ?? 0,
+                                        )
+                                    }}
                                 </span>
                             </span>
                             <span class="flex items-center gap-3">
@@ -109,7 +120,7 @@ defineProps<{
                     </li>
                 </ul>
                 <p v-else class="text-ink-muted">
-                    Clientul nu a plasat nicio comandă încă.
+                    {{ $t('Clientul nu a plasat nicio comandă încă.') }}
                 </p>
             </section>
         </div>

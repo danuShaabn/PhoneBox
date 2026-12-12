@@ -18,7 +18,7 @@ const storage = [
         kind: 'Cookie',
         category: 'Necesar',
         purpose: 'Sesiunea: contul logat și coșul.',
-        duration: `${props.sessionMinutes} minute de inactivitate`,
+        duration: '{minutes} minute de inactivitate',
     },
     {
         name: 'XSRF-TOKEN',
@@ -33,6 +33,13 @@ const storage = [
         category: 'Necesar',
         purpose: 'Doar dacă bifezi „Ține-mă minte” la login.',
         duration: '400 de zile',
+    },
+    {
+        name: 'locale',
+        kind: 'Cookie',
+        category: 'Necesar',
+        purpose: 'Limba aleasă pentru site.',
+        duration: 'Până o schimbi',
     },
     {
         name: 'cookie_consent',
@@ -66,74 +73,101 @@ const storage = [
 </script>
 
 <template>
-    <Head title="Politica de confidențialitate" />
+    <Head :title="$t('Politica de confidențialitate')" />
 
     <ShopLayout>
         <article class="max-w-3xl">
             <h1
                 class="border-t-2 border-ink pt-6 text-5xl leading-none font-bold md:text-6xl"
             >
-                Politica de confidențialitate
+                {{ $t('Politica de confidențialitate') }}
             </h1>
             <p class="mt-6 text-lg text-ink-muted">
-                Pe scurt: păstrăm doar datele de care e nevoie ca să-ți livrăm
-                comanda și să-ți protejăm contul. Nu vindem datele și nu folosim
-                cookies de reclamă sau de urmărire.
+                {{
+                    $t(
+                        'Pe scurt: păstrăm doar datele de care e nevoie ca să-ți livrăm comanda și să-ți protejăm contul. Nu vindem datele și nu folosim cookies de reclamă sau de urmărire.',
+                    )
+                }}
             </p>
 
             <div
                 class="mt-10 space-y-10 [&_h2]:text-2xl [&_h2]:font-bold [&_li]:mt-1.5 [&_p]:mt-3"
             >
                 <section>
-                    <h2>Ce date păstrăm</h2>
+                    <h2>{{ $t('Ce date păstrăm') }}</h2>
                     <ul class="mt-3 list-disc pl-5">
                         <li>
-                            <strong>Contul:</strong> nume, email, telefon
-                            (opțional) și parola, salvată doar ca hash.
+                            <strong>{{ $t('Contul:') }}</strong>
+                            {{
+                                $t(
+                                    'nume, email, telefon (opțional) și parola, salvată doar ca hash.',
+                                )
+                            }}
                         </li>
                         <li>
-                            <strong>Comenzile:</strong> numele destinatarului,
-                            telefonul, adresa de livrare și produsele comandate.
+                            <strong>{{ $t('Comenzile:') }}</strong>
+                            {{
+                                $t(
+                                    'numele destinatarului, telefonul, adresa de livrare și produsele comandate.',
+                                )
+                            }}
                         </li>
                         <li>
-                            <strong>Notificările:</strong> adresa la care vrei
-                            emailurile și dacă vrei să le primești.
+                            <strong>{{ $t('Notificările:') }}</strong>
+                            {{
+                                $t(
+                                    'adresa la care vrei emailurile și dacă vrei să le primești.',
+                                )
+                            }}
                         </li>
                         <li>
-                            <strong>Securitatea:</strong> codul de login trimis
-                            pe email, păstrat doar ca hash, 10 minute.
+                            <strong>{{ $t('Securitatea:') }}</strong>
+                            {{
+                                $t(
+                                    'codul de login trimis pe email, păstrat doar ca hash, 10 minute.',
+                                )
+                            }}
                         </li>
                     </ul>
                 </section>
 
                 <section>
-                    <h2>De ce le folosim</h2>
+                    <h2>{{ $t('De ce le folosim') }}</h2>
                     <p>
-                        Ca să livrăm comenzile, să te sunăm pentru confirmare,
-                        să-ți trimitem statusul pe email (dacă vrei) și să
-                        protejăm contul la login.
+                        {{
+                            $t(
+                                'Ca să livrăm comenzile, să te sunăm pentru confirmare, să-ți trimitem statusul pe email (dacă vrei) și să protejăm contul la login.',
+                            )
+                        }}
                     </p>
                 </section>
 
                 <section>
-                    <h2>Cookies și stocare locală</h2>
+                    <h2>{{ $t('Cookies și stocare locală') }}</h2>
                     <p>
-                        Cele <strong>necesare</strong> sunt mereu active: fără
-                        ele nu merg contul, coșul și securitatea formularelor.
-                        Celelalte le folosim doar cu acordul tău.
+                        {{ $t('Cele') }} <strong>{{ $t('necesare') }}</strong>
+                        {{
+                            $t(
+                                'sunt mereu active: fără ele nu merg contul, coșul și securitatea formularelor. Celelalte le folosim doar cu acordul tău.',
+                            )
+                        }}
                     </p>
                     <div class="mt-4 overflow-x-auto">
                         <table class="w-full min-w-[36rem] text-left text-sm">
                             <thead class="border-b-2 border-ink">
                                 <tr>
                                     <th class="py-2 pr-4 font-semibold">
-                                        Nume
+                                        {{ $t('Nume') }}
                                     </th>
                                     <th class="py-2 pr-4 font-semibold">
-                                        Categorie
+                                        {{ $t('Categorie') }}
                                     </th>
-                                    <th class="py-2 pr-4 font-semibold">Rol</th>
-                                    <th class="py-2 font-semibold">Durată</th>
+                                    <th class="py-2 pr-4 font-semibold">
+                                        {{ $t('Rol') }}
+                                    </th>
+                                    <th class="py-2 font-semibold">
+                                        {{ $t('Durată') }}
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-ink/10">
@@ -144,19 +178,23 @@ const storage = [
                                         {{ row.name }}
                                         <span
                                             class="mt-0.5 block font-sans text-ink-muted"
-                                            >{{ row.kind }}</span
+                                            >{{ $t(row.kind) }}</span
                                         >
                                     </td>
                                     <td class="py-2.5 pr-4 align-top">
-                                        {{ row.category }}
+                                        {{ $t(row.category) }}
                                     </td>
                                     <td class="py-2.5 pr-4 align-top">
-                                        {{ row.purpose }}
+                                        {{ $t(row.purpose) }}
                                     </td>
                                     <td
                                         class="py-2.5 align-top whitespace-nowrap"
                                     >
-                                        {{ row.duration }}
+                                        {{
+                                            $t(row.duration, {
+                                                minutes: sessionMinutes,
+                                            })
+                                        }}
                                     </td>
                                 </tr>
                             </tbody>
@@ -167,16 +205,20 @@ const storage = [
                         class="mt-6 flex flex-wrap items-center gap-4 rounded-3xl bg-tile p-5"
                     >
                         <p class="m-0! flex-1 text-sm">
-                            Alegerea ta acum:
-                            <strong v-if="consent === null"
-                                >încă nu ai ales</strong
-                            >
+                            {{ $t('Alegerea ta acum:') }}
+                            <strong v-if="consent === null">{{
+                                $t('încă nu ai ales')
+                            }}</strong>
                             <strong v-else>
-                                preferințe
+                                {{ $t('preferințe') }}
                                 {{
-                                    consent.preferences ? 'permise' : 'oprite'
-                                }}, offline
-                                {{ consent.offline ? 'permis' : 'oprit' }}
+                                    $t(
+                                        consent.preferences
+                                            ? 'permise'
+                                            : 'oprite',
+                                    )
+                                }}, {{ $t('offline') }}
+                                {{ $t(consent.offline ? 'permis' : 'oprit') }}
                             </strong>
                         </p>
                         <button
@@ -184,31 +226,39 @@ const storage = [
                             class="btn btn-primary"
                             @click="settingsOpen = true"
                         >
-                            Schimbă setările cookies
+                            {{ $t('Schimbă setările cookies') }}
                         </button>
                     </div>
                 </section>
 
                 <section>
-                    <h2>Cât timp păstrăm datele</h2>
+                    <h2>{{ $t('Cât timp păstrăm datele') }}</h2>
                     <p>
-                        Contul, până îl ștergi. Comenzile, cât cere legea pentru
-                        evidența vânzărilor. Codurile de login, cel mult 10
-                        minute.
+                        {{
+                            $t(
+                                'Contul, până îl ștergi. Comenzile, cât cere legea pentru evidența vânzărilor. Codurile de login, cel mult 10 minute.',
+                            )
+                        }}
                     </p>
                 </section>
 
                 <section>
-                    <h2>Drepturile tale</h2>
+                    <h2>{{ $t('Drepturile tale') }}</h2>
                     <p>
-                        Poți cere o copie a datelor, corectarea sau ștergerea
-                        lor, la
+                        {{
+                            $t(
+                                'Poți cere o copie a datelor, corectarea sau ștergerea lor, la',
+                            )
+                        }}
                         <a
                             :href="`mailto:${shop.email}`"
                             class="font-semibold text-accent underline underline-offset-4"
                             >{{ shop.email }}</a
-                        >. Numele, emailul, telefonul și notificările le poți
-                        schimba oricând din pagina Profilul meu.
+                        >{{
+                            $t(
+                                '. Numele, emailul, telefonul și notificările le poți schimba oricând din pagina Profilul meu.',
+                            )
+                        }}
                     </p>
                 </section>
             </div>

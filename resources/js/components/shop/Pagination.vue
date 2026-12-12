@@ -20,7 +20,7 @@ function label(text: string): string {
     <!-- afișăm paginarea doar dacă există mai mult de o pagină -->
     <nav
         v-if="links.length > 3"
-        aria-label="Paginare"
+        :aria-label="$t('Paginare')"
         class="flex flex-wrap justify-center gap-2"
     >
         <template v-for="link in links" :key="link.label">

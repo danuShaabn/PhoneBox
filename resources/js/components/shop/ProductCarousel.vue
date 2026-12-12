@@ -48,12 +48,12 @@ onMounted(() => {
                     :href="moreHref"
                     class="mr-2 text-sm font-medium text-accent hover:underline"
                 >
-                    {{ moreLabel ?? 'Vezi tot' }}
+                    {{ moreLabel ?? $t('Vezi tot') }}
                 </a>
                 <button
                     type="button"
                     class="flex size-11 press items-center justify-center rounded-xs border border-ink/15 bg-tile hover:bg-ink/5 disabled:opacity-30"
-                    aria-label="Produsele anterioare"
+                    :aria-label="$t('Produsele anterioare')"
                     :disabled="!canPrev"
                     @click="embla?.scrollPrev()"
                 >
@@ -62,7 +62,7 @@ onMounted(() => {
                 <button
                     type="button"
                     class="flex size-11 press items-center justify-center rounded-xs border border-ink/15 bg-tile hover:bg-ink/5 disabled:opacity-30"
-                    aria-label="Produsele următoare"
+                    :aria-label="$t('Produsele următoare')"
                     :disabled="!canNext"
                     @click="embla?.scrollNext()"
                 >

@@ -31,8 +31,8 @@ class FavoriteController extends Controller
         $result = $request->user()->favorites()->toggle($product->id);
 
         $message = count($result['attached']) > 0
-            ? 'Adăugat la favorite'
-            : 'Scos din favorite';
+            ? __('Adăugat la favorite')
+            : __('Scos din favorite');
 
         return back()->with('success', $message);
     }

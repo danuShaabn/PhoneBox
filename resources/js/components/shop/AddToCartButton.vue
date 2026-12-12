@@ -62,14 +62,14 @@ function add() {
         :disabled="stock === 0"
         :loading="processing"
         :success="added"
-        success-text="Adăugat"
+        :success-text="$t('Adăugat')"
         @click="add"
     >
         <ShoppingBag :class="compact ? 'size-4' : 'size-5'" />
         <template v-if="stock === 0">{{
-            compact ? 'Epuizat' : 'Stoc epuizat'
+            $t(compact ? 'Epuizat' : 'Stoc epuizat')
         }}</template>
-        <template v-else-if="compact">În coș</template>
-        <template v-else>Adaugă în coș</template>
+        <template v-else-if="compact">{{ $t('În coș') }}</template>
+        <template v-else>{{ $t('Adaugă în coș') }}</template>
     </LoadingButton>
 </template>

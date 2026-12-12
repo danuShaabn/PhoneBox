@@ -48,6 +48,6 @@ class Order extends Model
     /** Metoda de plată în română. */
     public function getPaymentLabelAttribute(): string
     {
-        return $this->payment_method === 'card' ? 'Card la livrare' : 'Numerar la livrare';
+        return $this->payment_method === 'card' ? __('Card la livrare') : __('Numerar la livrare');
     }
 }

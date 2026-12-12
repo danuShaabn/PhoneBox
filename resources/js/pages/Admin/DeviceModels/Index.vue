@@ -5,6 +5,7 @@ import { ref } from 'vue';
 import AdminLayout from '@/components/admin/AdminLayout.vue';
 import type { Brand, DeviceModel } from '@/types';
 import LoadingButton from '@/components/shop/LoadingButton.vue';
+import { t } from '@/i18n';
 
 type ModelRow = DeviceModel & { brand?: Brand; products_count: number };
 
@@ -42,7 +43,10 @@ function save(model: ModelRow) {
 function destroy(model: ModelRow) {
     if (
         confirm(
-            `Ștergi modelul „${model.name}”? Accesoriile nu vor mai apărea ca fiind compatibile cu el.`,
+            t(
+                'Ștergi modelul „{name}”? Accesoriile nu vor mai apărea ca fiind compatibile cu el.',
+                { name: model.name },
+            ),
         )
     ) {
         router.delete(`/admin/modele/${model.id}`, { preserveScroll: true });
@@ -54,17 +58,17 @@ const inputClass =
 </script>
 
 <template>
-    <Head title="Modele · Admin" />
+    <Head :title="$t('Modele · Admin')" />
 
-    <AdminLayout title="Modele de dispozitiv">
+    <AdminLayout :title="$t('Modele de dispozitiv')">
         <form
             class="mb-6 flex flex-wrap items-start gap-3 rounded-3xl bg-tile p-4"
             @submit.prevent="create"
         >
             <label>
-                <span class="sr-only">Brand</span>
+                <span class="sr-only">{{ $t('Brand') }}</span>
                 <select v-model="createForm.brand_id" :class="inputClass">
-                    <option value="" disabled>Brand</option>
+                    <option value="" disabled>{{ $t('Brand') }}</option>
                     <option
                         v-for="brand in brands"
                         :key="brand.id"
@@ -81,10 +85,10 @@ const inputClass =
                 </span>
             </label>
             <label class="min-w-48 flex-1">
-                <span class="sr-only">Numele modelului</span>
+                <span class="sr-only">{{ $t('Numele modelului') }}</span>
                 <input
                     v-model="createForm.name"
-                    placeholder="Model nou (de ex. iPhone 17)"
+                    :placeholder="$t('Model nou (de ex. iPhone 17)')"
                     :class="[inputClass, 'w-full']"
                 />
                 <span
@@ -99,7 +103,7 @@ const inputClass =
                 size="sm"
                 :loading="createForm.processing"
             >
-                Adaugă
+                {{ $t('Adaugă') }}
             </LoadingButton>
         </form>
 
@@ -112,7 +116,7 @@ const inputClass =
                 <template v-if="editingId === model.id">
                     <select
                         v-model="editForm.brand_id"
-                        aria-label="Brand"
+                        :aria-label="$t('Brand')"
                         :class="inputClass"
                     >
                         <option
@@ -125,13 +129,13 @@ const inputClass =
                     </select>
                     <input
                         v-model="editForm.name"
-                        aria-label="Numele modelului"
+                        :aria-label="$t('Numele modelului')"
                         :class="[inputClass, 'min-w-48 flex-1']"
                     />
                     <button
                         type="button"
                         class="rounded-xs p-2 text-green-700 hover:bg-mint dark:text-green-400"
-                        aria-label="Salvează"
+                        :aria-label="$t('Salvează')"
                         @click="save(model)"
                     >
                         <Check class="size-4" />
@@ -139,7 +143,7 @@ const inputClass =
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        aria-label="Renunță"
+                        :aria-label="$t('Renunță')"
                         @click="editingId = null"
                     >
                         <X class="size-4" />
@@ -156,13 +160,20 @@ const inputClass =
                         <p class="font-medium">{{ model.name }}</p>
                         <p class="text-sm text-ink-muted">
                             {{ model.brand?.name }} ·
-                            {{ model.products_count }} produse legate
+                            {{
+                                $tc(
+                                    '{count} produs legat|{count} produse legate',
+                                    model.products_count,
+                                )
+                            }}
                         </p>
                     </div>
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        :aria-label="`Editează ${model.name}`"
+                        :aria-label="
+                            $t('Editează {name}', { name: model.name })
+                        "
                         @click="startEdit(model)"
                     >
                         <Pencil class="size-4" />
@@ -170,7 +181,7 @@ const inputClass =
                     <button
                         type="button"
                         class="rounded-xs p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
-                        :aria-label="`Șterge ${model.name}`"
+                        :aria-label="$t('Șterge {name}', { name: model.name })"
                         @click="destroy(model)"
                     >
                         <Trash2 class="size-4" />

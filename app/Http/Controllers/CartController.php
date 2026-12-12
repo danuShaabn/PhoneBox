@@ -30,17 +30,17 @@ class CartController extends Controller
         ]);
 
         if ($product->stock === 0) {
-            return back()->with('error', 'Produsul nu mai este în stoc');
+            return back()->with('error', __('Produsul nu mai este în stoc'));
         }
 
         $wanted = ($cart->items()[$product->id] ?? 0) + ($data['quantity'] ?? 1);
         $quantity = $cart->add($product, $data['quantity'] ?? 1);
 
         if ($quantity < $wanted) {
-            return back()->with('error', "Avem doar {$product->stock} bucăți în stoc");
+            return back()->with('error', __('Avem doar :count bucăți în stoc', ['count' => $product->stock]));
         }
 
-        return back()->with('success', 'Adăugat în coș');
+        return back()->with('success', __('Adăugat în coș'));
     }
 
     public function update(Request $request, Product $product, CartService $cart): RedirectResponse
@@ -52,11 +52,11 @@ class CartController extends Controller
         $quantity = $cart->update($product, $data['quantity']);
 
         if ($quantity === 0) {
-            return back()->with('error', 'Produsul nu mai este în stoc și a fost scos din coș');
+            return back()->with('error', __('Produsul nu mai este în stoc și a fost scos din coș'));
         }
 
         if ($quantity < $data['quantity']) {
-            return back()->with('error', "Avem doar {$product->stock} bucăți în stoc");
+            return back()->with('error', __('Avem doar :count bucăți în stoc', ['count' => $product->stock]));
         }
 
         return back();
@@ -66,6 +66,6 @@ class CartController extends Controller
     {
         $cart->remove($product);
 
-        return back()->with('success', 'Produsul a fost scos din coș');
+        return back()->with('success', __('Produsul a fost scos din coș'));
     }
 }

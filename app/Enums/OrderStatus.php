@@ -16,11 +16,11 @@ enum OrderStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::New => 'Nouă',
-            self::Confirmed => 'Confirmată',
-            self::Shipped => 'Expediată',
-            self::Delivered => 'Livrată',
-            self::Cancelled => 'Anulată',
+            self::New => __('Nouă'),
+            self::Confirmed => __('Confirmată'),
+            self::Shipped => __('Expediată'),
+            self::Delivered => __('Livrată'),
+            self::Cancelled => __('Anulată'),
         };
     }
 

@@ -45,7 +45,7 @@ const range = computed<[number, number]>({
             :step="50"
             :tooltips="false"
             :lazy="true"
-            :aria="{ 'aria-label': 'Preț' }"
+            :aria="{ 'aria-label': $t('Preț') }"
             class="price-slider mx-2"
         />
     </div>

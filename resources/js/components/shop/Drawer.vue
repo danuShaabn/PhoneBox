@@ -41,7 +41,7 @@ const open = defineModel<boolean>({ required: true });
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        aria-label="Închide"
+                        :aria-label="$t('Închide')"
                         @click="open = false"
                     >
                         <X class="size-5" />

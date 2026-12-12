@@ -55,7 +55,7 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Intră în cont" />
+    <Head :title="$t('Intră în cont')" />
 
     <ShopLayout>
         <!-- grilă asimetrică: titlul în stânga, formularul în dreapta -->
@@ -64,29 +64,32 @@ function submit() {
         >
             <div>
                 <h1 class="text-5xl leading-none font-bold md:text-7xl">
-                    Intră în cont
+                    {{ $t('Intră în cont') }}
                 </h1>
                 <p class="mt-6 max-w-sm text-lg text-ink-muted">
-                    Cu un cont îți salvezi produsele favorite, plasezi comenzi
-                    și le urmărești statusul.
+                    {{
+                        $t(
+                            'Cu un cont îți salvezi produsele favorite, plasezi comenzi și le urmărești statusul.',
+                        )
+                    }}
                 </p>
             </div>
 
             <form class="space-y-5" novalidate @submit.prevent="submit">
                 <FormField
                     v-model="form.email"
-                    label="Email"
+                    :label="$t('Email')"
                     type="email"
                     inputmode="email"
                     autocomplete="email"
-                    placeholder="nume@exemplu.md"
+                    :placeholder="$t('nume@exemplu.md')"
                     required
                     :error="form.errors.email"
                     @blur="checkIfFilled('email')"
                 />
                 <FormField
                     v-model="form.password"
-                    label="Parolă"
+                    :label="$t('Parolă')"
                     type="password"
                     autocomplete="current-password"
                     required
@@ -100,7 +103,7 @@ function submit() {
                         type="checkbox"
                         class="size-4 accent-accent"
                     />
-                    Ține-mă minte pe acest dispozitiv
+                    {{ $t('Ține-mă minte pe acest dispozitiv') }}
                 </label>
 
                 <LoadingButton
@@ -108,16 +111,16 @@ function submit() {
                     class="w-full"
                     :loading="form.processing"
                 >
-                    Intră în cont
+                    {{ $t('Intră în cont') }}
                 </LoadingButton>
 
                 <p class="border-t border-ink/10 pt-5 text-sm text-ink-muted">
-                    Nu ai cont?
+                    {{ $t('Nu ai cont?') }}
                     <Link
                         href="/inregistrare"
                         class="font-semibold text-ink underline underline-offset-4 hover:text-accent"
                     >
-                        Creează un cont
+                        {{ $t('Creează un cont') }}
                     </Link>
                 </p>
             </form>

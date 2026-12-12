@@ -6,6 +6,7 @@ import AdminLayout from '@/components/admin/AdminLayout.vue';
 import { categoryBg } from '@/lib/shop';
 import type { Category, CategoryColor } from '@/types';
 import LoadingButton from '@/components/shop/LoadingButton.vue';
+import { t } from '@/i18n';
 
 defineProps<{
     categories: Category[];
@@ -49,7 +50,7 @@ function save(category: Category) {
 }
 
 function destroy(category: Category) {
-    if (confirm(`Ștergi categoria „${category.name}”?`)) {
+    if (confirm(t('Ștergi categoria „{name}”?', { name: category.name }))) {
         router.delete(`/admin/categorii/${category.id}`, {
             preserveScroll: true,
         });
@@ -61,18 +62,18 @@ const inputClass =
 </script>
 
 <template>
-    <Head title="Categorii · Admin" />
+    <Head :title="$t('Categorii · Admin')" />
 
-    <AdminLayout title="Categorii">
+    <AdminLayout :title="$t('Categorii')">
         <form
             class="mb-6 flex flex-wrap items-start gap-3 rounded-3xl bg-tile p-4"
             @submit.prevent="create"
         >
             <label class="min-w-48 flex-1">
-                <span class="sr-only">Numele categoriei</span>
+                <span class="sr-only">{{ $t('Numele categoriei') }}</span>
                 <input
                     v-model="createForm.name"
-                    placeholder="Categorie nouă"
+                    :placeholder="$t('Categorie nouă')"
                     :class="[inputClass, 'w-full']"
                 />
                 <span
@@ -84,11 +85,11 @@ const inputClass =
             </label>
             <select
                 v-model="createForm.color"
-                aria-label="Culoare"
+                :aria-label="$t('Culoare')"
                 :class="inputClass"
             >
                 <option v-for="color in colors" :key="color" :value="color">
-                    {{ colorNames[color] }}
+                    {{ $t(colorNames[color]) }}
                 </option>
             </select>
             <LoadingButton
@@ -96,7 +97,7 @@ const inputClass =
                 size="sm"
                 :loading="createForm.processing"
             >
-                Adaugă
+                {{ $t('Adaugă') }}
             </LoadingButton>
         </form>
 
@@ -109,12 +110,12 @@ const inputClass =
                 <template v-if="editingId === category.id">
                     <input
                         v-model="editForm.name"
-                        aria-label="Numele categoriei"
+                        :aria-label="$t('Numele categoriei')"
                         :class="[inputClass, 'min-w-48 flex-1']"
                     />
                     <select
                         v-model="editForm.color"
-                        aria-label="Culoare"
+                        :aria-label="$t('Culoare')"
                         :class="inputClass"
                     >
                         <option
@@ -122,13 +123,13 @@ const inputClass =
                             :key="color"
                             :value="color"
                         >
-                            {{ colorNames[color] }}
+                            {{ $t(colorNames[color]) }}
                         </option>
                     </select>
                     <button
                         type="button"
                         class="rounded-xs p-2 text-green-700 hover:bg-mint dark:text-green-400"
-                        aria-label="Salvează"
+                        :aria-label="$t('Salvează')"
                         @click="save(category)"
                     >
                         <Check class="size-4" />
@@ -136,7 +137,7 @@ const inputClass =
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        aria-label="Renunță"
+                        :aria-label="$t('Renunță')"
                         @click="editingId = null"
                     >
                         <X class="size-4" />
@@ -158,13 +159,20 @@ const inputClass =
                         <p class="font-medium">{{ category.name }}</p>
                         <p class="text-sm text-ink-muted">
                             /{{ category.slug }} ·
-                            {{ category.products_count }} produse
+                            {{
+                                $tc(
+                                    '{count} produs|{count} produse',
+                                    category.products_count ?? 0,
+                                )
+                            }}
                         </p>
                     </div>
                     <button
                         type="button"
                         class="rounded-xs p-2 hover:bg-ink/5"
-                        :aria-label="`Editează ${category.name}`"
+                        :aria-label="
+                            $t('Editează {name}', { name: category.name })
+                        "
                         @click="startEdit(category)"
                     >
                         <Pencil class="size-4" />
@@ -172,7 +180,9 @@ const inputClass =
                     <button
                         type="button"
                         class="rounded-xs p-2 text-ink-muted hover:bg-rose hover:text-rose-ink"
-                        :aria-label="`Șterge ${category.name}`"
+                        :aria-label="
+                            $t('Șterge {name}', { name: category.name })
+                        "
                         @click="destroy(category)"
                     >
                         <Trash2 class="size-4" />

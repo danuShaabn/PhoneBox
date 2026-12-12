@@ -50,7 +50,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
 <template>
     <div class="space-y-6 rounded-3xl bg-tile p-6">
         <section>
-            <h3 class="mb-3 font-bold">Categorie</h3>
+            <h3 class="mb-3 font-bold">{{ $t('Categorie') }}</h3>
             <div class="flex flex-wrap gap-2">
                 <button
                     v-for="category in categories"
@@ -65,13 +65,13 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     :aria-pressed="filters.category === category.slug"
                     @click="toggleCategory(category.slug)"
                 >
-                    {{ category.name }}
+                    {{ $t(category.name) }}
                 </button>
             </div>
         </section>
 
         <section>
-            <h3 class="mb-3 font-bold">Brand</h3>
+            <h3 class="mb-3 font-bold">{{ $t('Brand') }}</h3>
             <div class="space-y-2">
                 <label
                     v-for="brand in brands"
@@ -92,7 +92,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
         </section>
 
         <section>
-            <h3 class="mb-3 font-bold">Preț (lei)</h3>
+            <h3 class="mb-3 font-bold">{{ $t('Preț (lei)') }}</h3>
             <PriceRange
                 v-model:min="filters.min"
                 v-model:max="filters.max"
@@ -102,7 +102,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
         </section>
 
         <section v-if="showStorage">
-            <h3 class="mb-3 font-bold">Memorie</h3>
+            <h3 class="mb-3 font-bold">{{ $t('Memorie') }}</h3>
             <div class="flex flex-wrap gap-2">
                 <button
                     v-for="storage in storages"
@@ -125,7 +125,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
         </section>
 
         <section>
-            <h3 class="mb-3 font-bold">Culoare</h3>
+            <h3 class="mb-3 font-bold">{{ $t('Culoare') }}</h3>
             <div class="flex flex-wrap gap-2">
                 <button
                     v-for="color in colors"
@@ -140,13 +140,13 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     :aria-pressed="has(filters.color, color)"
                     @click="filters.color = toggleIn(filters.color, color)"
                 >
-                    {{ color }}
+                    {{ $t(color) }}
                 </button>
             </div>
         </section>
 
         <section v-if="showModels">
-            <h3 class="mb-3 font-bold">Compatibil cu</h3>
+            <h3 class="mb-3 font-bold">{{ $t('Compatibil cu') }}</h3>
             <select
                 :value="filters.model ?? ''"
                 class="w-full rounded-xl border border-ink/10 bg-page px-3 py-2 text-sm outline-none focus:border-accent"
@@ -155,7 +155,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                         ($event.target as HTMLSelectElement).value || undefined
                 "
             >
-                <option value="">Toate modelele</option>
+                <option value="">{{ $t('Toate modelele') }}</option>
                 <option
                     v-for="model in models"
                     :key="model.id"
@@ -173,7 +173,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     type="checkbox"
                     class="size-4 accent-accent"
                 />
-                Doar produse în stoc
+                {{ $t('Doar produse în stoc') }}
             </label>
             <label class="flex cursor-pointer items-center gap-2 text-sm">
                 <input
@@ -181,7 +181,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
                     type="checkbox"
                     class="size-4 accent-accent"
                 />
-                Doar produse cu reducere
+                {{ $t('Doar produse cu reducere') }}
             </label>
         </section>
 
@@ -190,7 +190,7 @@ function has(list: (string | number)[] | undefined, value: string | number) {
             class="w-full rounded-xs border border-ink/10 px-4 py-2.5 text-sm font-medium hover:bg-ink/5"
             @click="$emit('reset')"
         >
-            Resetează filtrele
+            {{ $t('Resetează filtrele') }}
         </button>
     </div>
 </template>

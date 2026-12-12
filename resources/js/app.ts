@@ -1,12 +1,16 @@
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import { currentConsent, onConsentChange } from '@/composables/useConsent';
 import { notify } from '@/composables/useToast';
+import { i18n, t } from '@/i18n';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     withApp: (app) => {
+        // traducerile: $t('text') în orice template
+        app.use(i18n);
+
         app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
                 if (shouldFocus.value !== false) {
@@ -47,7 +51,9 @@ router.on('networkError', (event) => {
     }
 
     notify(
-        'Nu ești conectat la internet. Încearcă din nou când revine conexiunea.',
+        t(
+            'Nu ești conectat la internet. Încearcă din nou când revine conexiunea.',
+        ),
     );
 });
 

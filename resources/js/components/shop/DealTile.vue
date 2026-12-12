@@ -56,13 +56,15 @@ onUnmounted(() => clearInterval(timer));
 
         <div class="flex min-w-0 flex-1 flex-col">
             <div class="flex items-baseline justify-between gap-3">
-                <p class="text-sm font-medium text-white/60">Oferta zilei</p>
+                <p class="text-sm font-medium text-white/60">
+                    {{ $t('Oferta zilei') }}
+                </p>
                 <!-- tabular-nums: cifrele au aceeași lățime, ca să nu „sară” textul -->
                 <p
                     class="text-sm text-white/60 tabular-nums"
-                    aria-label="Timp rămas până la finalul ofertei"
+                    :aria-label="$t('Timp rămas până la finalul ofertei')"
                 >
-                    se încheie în
+                    {{ $t('se încheie în') }}
                     <span class="font-semibold text-white">{{
                         remaining
                     }}</span>
@@ -97,7 +99,7 @@ onUnmounted(() => clearInterval(timer));
                     :href="`/produse/${product.slug}`"
                     class="press rounded-xs bg-white px-5 py-2.5 text-sm font-medium text-[#0b0b0b] hover:bg-white/90"
                 >
-                    Vezi oferta
+                    {{ $t('Vezi oferta') }}
                 </Link>
             </div>
         </div>

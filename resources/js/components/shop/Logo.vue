@@ -7,7 +7,7 @@ import LogoMark from '@/components/shop/LogoMark.vue';
     <span class="flex items-center gap-2">
         <LogoMark class="size-7" />
         <span class="font-display text-xl font-bold tracking-tight">
-            PhoneBox
+            {{ $t('PhoneBox') }}
         </span>
     </span>
 </template>

@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\User;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Traits\Localizable;
 use PHPMailer\PHPMailer\Exception as MailerException;
 use PHPMailer\PHPMailer\PHPMailer;
 
@@ -13,6 +15,26 @@ use PHPMailer\PHPMailer\PHPMailer;
  */
 class Mailer
 {
+    use Localizable;
+
+    /**
+     * Trimite unui utilizator, în limba LUI (nu a celui care declanșează emailul,
+     * de exemplu adminul care schimbă statusul comenzii).
+     *
+     * @param  array<string, mixed>  $replace  valorile pentru subiect (:id, :status...); o funcție
+     *                                         e apelată abia în limba utilizatorului (de exemplu un status tradus)
+     * @param  array<string, mixed>  $data
+     */
+    public function sendTo(User $user, string $subject, array $replace, string $view, array $data = []): bool
+    {
+        return $this->withLocale($user->locale ?: app()->getLocale(), fn () => $this->send(
+            $user->notificationAddress(),
+            __($subject, array_map(fn ($value) => $value instanceof \Closure ? $value() : $value, $replace)),
+            $view,
+            $data,
+        ));
+    }
+
     /**
      * @param  string  $view  șablonul Blade din resources/views/emails
      * @param  array<string, mixed>  $data  datele pentru șablon ({{ }} le escapează automat)
