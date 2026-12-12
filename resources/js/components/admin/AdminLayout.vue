@@ -48,13 +48,20 @@ function isActive(link: { href: string; exact?: boolean }) {
         <aside
             class="border-b border-ink/5 bg-tile lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0"
         >
-            <div class="flex items-center gap-2 px-6 py-5 text-lg font-bold">
+            <!-- pe desktop, limba și tema stau pe un rând separat: bara laterală e îngustă -->
+            <div
+                class="flex flex-wrap items-center gap-x-2 gap-y-3 px-6 py-5 text-lg font-bold"
+            >
                 <Logo />
                 <span class="text-sm font-medium text-ink-muted">{{
                     $t('Admin')
                 }}</span>
-                <LanguageSwitcher class="ml-auto" />
-                <ThemeToggle />
+                <div
+                    class="ml-auto flex items-center gap-1 lg:ml-0 lg:basis-full"
+                >
+                    <LanguageSwitcher align="right" />
+                    <ThemeToggle />
+                </div>
             </div>
 
             <!-- pe mobil meniul e orizontal, pe desktop vertical -->
