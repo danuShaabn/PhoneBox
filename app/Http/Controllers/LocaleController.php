@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 
 class LocaleController extends Controller
 {
-    /** Schimbă limba site-ului și o ține minte (sesiune, cookie 1 an, cont). */
+    /** Schimbă limba site-ului și o ține minte (sesiune, cookie permanent, cont). */
     public function update(Request $request): RedirectResponse
     {
         $data = $request->validate([

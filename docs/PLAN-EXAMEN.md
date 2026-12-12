@@ -2,6 +2,8 @@
 
 Planul te ajută să poți **povesti proiectul de la cap la coadă** și să răspunzi la întrebări despre orice parte a lui.
 Pentru fiecare temă afli: **ce trebuie să știi**, **unde e în cod** (deschide fișierul în timp ce citești) și **cum o spui**.
+>
+> Harta completă a fișierelor (fiecare fișier, ce face și cum se leagă) e în [HARTA-PROIECTULUI.md](HARTA-PROIECTULUI.md).
 
 > Metoda: citești o secțiune, deschizi fișierele din ea, apoi o povestești **cu voce tare, fără să te uiți**.
 > Ce nu poți explica în cuvintele tale, mai citești o dată. La final răspunzi la întrebările din secțiunea 11.
@@ -177,7 +179,7 @@ users ──< orders ──< order_items >── products >── categories
     - lista de utilizatori, cu comenzile fiecăruia;
     - schimbarea statusului comenzilor.
 - **Protecția:** middleware-ul `EnsureUserIsAdmin`. Pentru cine nu e admin, adresa dă **404, nu 403**, ca să nu afle că există. Paginile au și `noindex`, ca să nu apară în Google.
-- **Validarea produselor:** `app/Http/Requests/Admin/ProductRequest.php` (inclusiv poza: JPG/PNG/WebP, maxim 2 MB).
+- **Validarea produselor:** `app/Http/Requests/Admin/ProductRequest.php` (inclusiv poza: regula `image`, maxim 2 MB).
 
 ---
 

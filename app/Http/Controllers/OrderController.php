@@ -23,7 +23,7 @@ class OrderController extends Controller
 
     public function show(Order $order): Response
     {
-        // OrderPolicy@view: doar proprietarul comenzii o poate vedea (altfel 403)
+        // OrderPolicy@view: doar proprietarul comenzii o poate vedea (altfel 404)
         Gate::authorize('view', $order);
 
         $order->load('items.product.category');
