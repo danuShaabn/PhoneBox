@@ -8,6 +8,7 @@ import {
     Tags,
     Layers,
     ShoppingCart,
+    Users,
 } from 'lucide-vue-next';
 import FlashToast from '@/components/shop/FlashToast.vue';
 import Logo from '@/components/shop/Logo.vue';
@@ -26,6 +27,7 @@ const { pendingPath } = useNavigation();
 const links = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
     { href: '/admin/comenzi', label: 'Comenzi', icon: ShoppingCart },
+    { href: '/admin/utilizatori', label: 'Utilizatori', icon: Users },
     { href: '/admin/produse', label: 'Produse', icon: Package },
     { href: '/admin/categorii', label: 'Categorii', icon: Layers },
     { href: '/admin/branduri', label: 'Branduri', icon: Tags },

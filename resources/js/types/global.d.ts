@@ -22,6 +22,15 @@ declare module '@inertiajs/core' {
             flash: Flash;
             favoriteIds: number[];
             cartCount: number;
+            shop: {
+                name: string;
+                address: string;
+                phone: string;
+                email: string;
+                hours: { days: string; time: string }[];
+                lat: number;
+                lng: number;
+            };
             [key: string]: unknown;
         };
     }

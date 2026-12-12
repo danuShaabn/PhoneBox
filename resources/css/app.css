@@ -330,6 +330,95 @@ body {
     }
 }
 
+/* Ecranul de încărcare de la intrare (resources/views/app.blade.php) */
+#splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--page);
+    color: var(--ink);
+    cursor: pointer;
+    transition: opacity 400ms var(--ease-out-soft);
+}
+
+#splash.splash-done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.splash-inner {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    text-align: center;
+}
+
+.splash-mark {
+    width: 5rem;
+    height: 5rem;
+    transform: perspective(400px) rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+    transition: transform 200ms var(--ease-out-soft);
+}
+
+.splash-phone {
+    fill: var(--accent);
+    /* telefonul „iese” din cutie */
+    animation: splash-rise 900ms var(--ease-out-soft) both;
+}
+
+.splash-speaker,
+.splash-lid {
+    fill: var(--page);
+}
+
+.splash-speaker {
+    animation: splash-rise 900ms var(--ease-out-soft) both;
+}
+
+.splash-box {
+    fill: var(--ink);
+}
+
+@keyframes splash-rise {
+    from {
+        transform: translateY(12px);
+    }
+}
+
+.splash-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.splash-bar {
+    width: 10rem;
+    height: 2px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.splash-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms linear;
+}
+
+.splash-hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     ::before,

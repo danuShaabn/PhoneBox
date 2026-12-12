@@ -1,4 +1,5 @@
 import { createInertiaApp, router } from '@inertiajs/vue3';
+import { currentConsent, onConsentChange } from '@/composables/useConsent';
 import { notify } from '@/composables/useToast';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
@@ -50,9 +51,41 @@ router.on('networkError', (event) => {
     );
 });
 
-// service worker-ul (public/sw.js) face site-ul să meargă și offline; doar în build-ul final
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-    window.addEventListener('load', () => {
+/*
+ * Modul offline (public/sw.js) pornește doar cu acordul utilizatorului (cookies „Offline”).
+ * Dacă acordul e retras, oprim service worker-ul și ștergem paginile salvate.
+ */
+function applyOfflineConsent(enabled: boolean) {
+    if (!('serviceWorker' in navigator) || !import.meta.env.PROD) {
+        return;
+    }
+
+    if (enabled) {
         void navigator.serviceWorker.register('/sw.js');
-    });
+
+        return;
+    }
+
+    void navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) =>
+            registrations.forEach((registration) => registration.unregister()),
+        );
+
+    if ('caches' in window) {
+        void caches
+            .keys()
+            .then((keys) =>
+                Promise.all(
+                    keys
+                        .filter((key) => key.startsWith('phonebox-'))
+                        .map((key) => caches.delete(key)),
+                ),
+            );
+    }
 }
+
+window.addEventListener('load', () =>
+    applyOfflineConsent(currentConsent()?.offline === true),
+);
+onConsentChange((consent) => applyOfflineConsent(consent.offline));

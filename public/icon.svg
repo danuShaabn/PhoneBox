@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-    <rect width="512" height="512" rx="112" fill="#0b0b0b"/>
-    <text x="256" y="318" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="190" fill="#ffffff" letter-spacing="-8">P<tspan fill="#5b7bff">B</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <!-- iconița site-ului (tab, ecran de pornire): semnul PhoneBox pe fundal deschis -->
+    <rect width="32" height="32" rx="7" fill="#fafaf7"/>
+    <rect x="10" y="3" width="12" height="21" rx="2.5" fill="#1f4bff"/>
+    <rect x="14" y="5.5" width="4" height="1.5" rx="0.75" fill="#fafaf7"/>
+    <rect x="4" y="15" width="24" height="14" rx="1" fill="#0b0b0b"/>
+    <rect x="4" y="19" width="24" height="1.25" fill="#fafaf7"/>
 </svg>

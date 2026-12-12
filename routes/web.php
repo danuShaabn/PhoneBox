@@ -9,6 +9,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produse', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produse/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+
+// Pagini de informare
+Route::get('/despre-noi', [PageController::class, 'about'])->name('about');
+Route::get('/confidentialitate', [PageController::class, 'privacy'])->name('privacy');
 
 // Coșul (în sesiune, merge și pentru vizitatori)
 Route::get('/cos', [CartController::class, 'index'])->name('cart.index');
@@ -83,6 +88,9 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
         ->parameters(['modele' => 'model'])
         ->only(['index', 'store', 'update', 'destroy'])
         ->names('models');
+
+    Route::get('/utilizatori', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::get('/utilizatori/{user}', [Admin\UserController::class, 'show'])->name('users.show');
 
     Route::get('/comenzi', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('/comenzi/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');

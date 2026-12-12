@@ -11,8 +11,10 @@ import {
     User,
 } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import CookieConsent from '@/components/shop/CookieConsent.vue';
 import FlashToast from '@/components/shop/FlashToast.vue';
 import Logo from '@/components/shop/Logo.vue';
+import SiteFooter from '@/components/shop/SiteFooter.vue';
 import PageSkeleton from '@/components/shop/skeletons/PageSkeleton.vue';
 import OfflineBanner from '@/components/shop/OfflineBanner.vue';
 import PullToRefresh from '@/components/shop/PullToRefresh.vue';
@@ -238,20 +240,11 @@ function submitSearch() {
             </div>
         </main>
 
-        <footer class="border-t border-ink/5 py-8 text-sm text-ink-muted">
-            <div
-                class="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 sm:flex-row"
-            >
-                <p>
-                    © {{ new Date().getFullYear() }} PhoneBox. Telefoane și
-                    accesorii.
-                </p>
-                <p>Livrare gratuită pentru comenzile de la 1 000 lei.</p>
-            </div>
-        </footer>
+        <SiteFooter />
 
         <FlashToast />
         <PullToRefresh />
         <OfflineBanner />
+        <CookieConsent />
     </div>
 </template>

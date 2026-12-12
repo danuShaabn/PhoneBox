@@ -1,6 +1,13 @@
+<script setup lang="ts">
+import LogoMark from '@/components/shop/LogoMark.vue';
+</script>
+
 <template>
-    <!-- wordmark simplu, scris în fontul de titluri (fără iconiță generică) -->
-    <span class="font-display text-xl font-bold tracking-tight">
-        Phone<span class="text-accent">Box</span>
+    <!-- semnul + numele, scris în fontul de titluri -->
+    <span class="flex items-center gap-2">
+        <LogoMark class="size-7" />
+        <span class="font-display text-xl font-bold tracking-tight">
+            PhoneBox
+        </span>
     </span>
 </template>

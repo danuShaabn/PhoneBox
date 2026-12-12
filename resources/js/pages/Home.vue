@@ -1,24 +1,17 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { ArrowRight } from 'lucide-vue-next';
 import BentoTile from '@/components/shop/BentoTile.vue';
 import CategoryTile from '@/components/shop/CategoryTile.vue';
 import DealTile from '@/components/shop/DealTile.vue';
 import ProductCard from '@/components/shop/ProductCard.vue';
+import ProductCarousel from '@/components/shop/ProductCarousel.vue';
 import ProductImage from '@/components/shop/ProductImage.vue';
 import ShopLayout from '@/components/shop/ShopLayout.vue';
 import { formatPrice, productName } from '@/lib/shop';
 import type { Brand, Category, Product } from '@/types';
 
 type CategoryWithCover = Category & { cover: string | null };
-
-/** Rândul „Recomandate”: butoanele îl derulează cu lățimea unui card. */
-const row = ref<HTMLElement | null>(null);
-
-function scrollRow(direction: 1 | -1) {
-    row.value?.scrollBy({ left: direction * 272, behavior: 'smooth' });
-}
 
 defineProps<{
     hero: Product | null;
@@ -146,10 +139,15 @@ defineProps<{
             </BentoTile>
         </div>
 
-        <section v-if="featured.length" class="mt-14">
-            <div
-                class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-t-2 border-ink pt-4"
-            >
+        <!-- „Recomandate”: carusel care se trage cu mouse-ul sau cu degetul -->
+        <ProductCarousel
+            v-if="featured.length"
+            :products="featured"
+            more-href="/produse"
+            more-label="Tot catalogul"
+            class="mt-14"
+        >
+            <template #heading>
                 <!-- titlu în două tonuri: numele secțiunii + o propoziție mai stinsă -->
                 <h2 class="text-2xl font-bold md:text-3xl">
                     Recomandate.
@@ -157,47 +155,8 @@ defineProps<{
                         >Alese de echipa PhoneBox.</span
                     >
                 </h2>
-                <div class="flex items-center gap-2">
-                    <Link
-                        href="/produse"
-                        class="mr-2 text-sm font-medium text-accent hover:underline"
-                    >
-                        Tot catalogul
-                    </Link>
-                    <button
-                        type="button"
-                        class="flex size-9 press items-center justify-center rounded-xs bg-tile hover:bg-ink/5"
-                        aria-label="Produsele anterioare"
-                        @click="scrollRow(-1)"
-                    >
-                        <ChevronLeft class="size-4" />
-                    </button>
-                    <button
-                        type="button"
-                        class="flex size-9 press items-center justify-center rounded-xs bg-tile hover:bg-ink/5"
-                        aria-label="Produsele următoare"
-                        @click="scrollRow(1)"
-                    >
-                        <ChevronRight class="size-4" />
-                    </button>
-                </div>
-            </div>
-            <!--
-                scroll orizontal fără bară vizibilă (se derulează cu butoanele, cu trackpad-ul
-                sau cu degetul); pe ecrane tactile cardurile se opresc unul câte unul (snap)
-            -->
-            <div
-                ref="row"
-                class="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pb-2 [&::-webkit-scrollbar]:hidden"
-            >
-                <ProductCard
-                    v-for="product in featured"
-                    :key="product.id"
-                    :product="product"
-                    class="w-64 shrink-0 snap-start"
-                />
-            </div>
-        </section>
+            </template>
+        </ProductCarousel>
 
         <section v-if="onSale.length" class="mt-10">
             <div
