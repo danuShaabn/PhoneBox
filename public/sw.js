@@ -6,7 +6,7 @@
  *   (atât încărcarea completă — HTML —, cât și navigarea Inertia — JSON)
  * - orice altă pagină, fără internet: pagina /offline.html
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const STATIC_CACHE = `phonebox-static-${VERSION}`;
 const PAGES_CACHE = `phonebox-pages-${VERSION}`;
 const IMAGES_CACHE = `phonebox-images-${VERSION}`;
@@ -24,7 +24,9 @@ self.addEventListener('install', (event) => {
     event.waitUntil(
         caches
             .open(STATIC_CACHE)
-            .then((cache) => cache.addAll(['/offline.html', '/icon.svg']))
+            .then((cache) =>
+                cache.addAll(['/offline.html', '/icon.svg', '/favicon.ico']),
+            )
             .then(() => self.skipWaiting()),
     );
 });

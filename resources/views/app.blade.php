@@ -4,7 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" href="/icon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="manifest" href="/manifest.webmanifest">
         <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
@@ -35,13 +37,21 @@
         --}}
         <div id="splash" role="status" aria-live="polite">
             <div class="splash-inner">
-                <svg class="splash-mark" viewBox="0 0 32 32" aria-hidden="true">
-                    <rect class="splash-phone" x="10" y="2" width="12" height="22" rx="2.5" />
-                    <rect class="splash-speaker" x="14" y="4.5" width="4" height="1.5" rx="0.75" />
-                    <rect class="splash-box" x="3" y="15" width="26" height="15" rx="1" />
-                    <rect class="splash-lid" x="3" y="19" width="26" height="1.25" />
+                <svg class="splash-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <!-- telefonul nu trece de marginea de jos a cutiei cât timp urcă -->
+                    <clipPath id="splash-clip"><rect width="64" height="55" /></clipPath>
+                    <rect class="splash-tile" x="3" y="3" width="58" height="58" rx="16" />
+                    <polygon class="splash-flap splash-flap-left" points="16,38 8,30 21,30 25,38" />
+                    <polygon class="splash-flap splash-flap-right" points="48,38 56,30 43,30 39,38" />
+                    <g clip-path="url(#splash-clip)">
+                        <g class="splash-phone">
+                            <rect x="23" y="9" width="18" height="34" rx="4" fill="#fafaf7" />
+                            <rect x="29" y="12.5" width="6" height="2.4" rx="1.2" fill="#1f4bff" />
+                        </g>
+                    </g>
+                    <rect class="splash-box" x="16" y="38" width="32" height="17" rx="2.5" />
                 </svg>
-                <p class="splash-name">PhoneBox</p>
+                <p class="splash-name">Phone<span>Box</span></p>
                 <div class="splash-bar"><span id="splash-progress"></span></div>
                 <p class="splash-hint">{{ __('Se încarcă magazinul · apasă oriunde ca să intri') }}</p>
             </div>

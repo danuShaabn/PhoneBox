@@ -403,29 +403,60 @@ body {
     transition: transform 200ms var(--ease-out-soft);
 }
 
+/*
+ * Animația de la pornire, ca un „unboxing”: placa apare, clapele cutiei se deschid,
+ * apoi telefonul iese din cutie. Cu „reducerea mișcării” activă, se arată direct finalul.
+ */
+.splash-tile {
+    fill: #1f4bff;
+    transform-origin: 32px 32px;
+    animation: splash-pop 500ms var(--ease-out-soft) both;
+}
+
+.splash-flap {
+    fill: #0e1a66;
+    transform-box: fill-box;
+    animation: splash-unfold 450ms var(--ease-out-soft) 250ms both;
+}
+
+.splash-flap-left {
+    transform-origin: right bottom;
+}
+
+.splash-flap-right {
+    transform-origin: left bottom;
+}
+
 .splash-phone {
-    fill: var(--accent);
-    /* telefonul „iese” din cutie */
-    animation: splash-rise 900ms var(--ease-out-soft) both;
-}
-
-.splash-speaker,
-.splash-lid {
-    fill: var(--page);
-}
-
-.splash-speaker {
-    animation: splash-rise 900ms var(--ease-out-soft) both;
+    animation: splash-rise 700ms var(--ease-out-soft) 450ms both;
 }
 
 .splash-box {
-    fill: var(--ink);
+    fill: #0b0b0b;
+}
+
+@keyframes splash-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes splash-unfold {
+    from {
+        transform: scaleY(0);
+    }
 }
 
 @keyframes splash-rise {
     from {
-        transform: translateY(12px);
+        opacity: 0;
+        transform: translateY(22px);
     }
+}
+
+.splash-name span {
+    color: var(--accent);
 }
 
 .splash-name {
