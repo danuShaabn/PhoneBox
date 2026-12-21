@@ -42,7 +42,10 @@ test('lista de utilizatori trimite doar coloanele afișate, cu numărul și tota
     Order::factory()->for($client)->create(['total' => 500]);
     Order::factory()->for($client)->create(['total' => 300, 'status' => OrderStatus::Cancelled]);
 
-    $this->actingAs(User::factory()->admin()->create())
+    $this->actingAs(User::factory()->admin()->create([
+        'name' => 'Admin Test',
+        'email' => 'admin-test@example.test',
+    ]))
         ->get('/admin/utilizatori?q=Maria')
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Users/Index')
