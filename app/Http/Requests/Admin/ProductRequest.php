@@ -77,7 +77,9 @@ class ProductRequest extends FormRequest
             ->all();
 
         // [['key' => 'Ecran', 'value' => '6,1"'], ...] → ['Ecran' => '6,1"', ...]
-        $specs = collect($this->validated('specs', []))
+        /** @var array<int, array{key: string, value: string}> $specifications */
+        $specifications = $this->validated('specs', []);
+        $specs = collect($specifications)
             ->mapWithKeys(fn ($spec) => [$spec['key'] => $spec['value']])
             ->all();
 

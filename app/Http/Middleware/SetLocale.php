@@ -26,7 +26,7 @@ class SetLocale
      */
     public static function resolve(Request $request): string
     {
-        $supported = array_keys(config('locales'));
+        $supported = array_map('strval', array_keys(config('locales')));
 
         return collect([
             $request->hasSession() ? $request->session()->get('locale') : null,

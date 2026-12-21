@@ -23,6 +23,7 @@ class Mailer
      *
      * @param  array<string, mixed>  $replace  valorile pentru subiect (:id, :status...); o funcție
      *                                         e apelată abia în limba utilizatorului (de exemplu un status tradus)
+     * @param  'two-factor'|'order-placed'|'order-status'|'test'  $view
      * @param  array<string, mixed>  $data
      */
     public function sendTo(User $user, string $subject, array $replace, string $view, array $data = []): bool
@@ -38,10 +39,11 @@ class Mailer
     /**
      * @param  string  $view  șablonul Blade din resources/views/emails
      * @param  array<string, mixed>  $data  datele pentru șablon ({{ }} le escapează automat)
+     * @param  'two-factor'|'order-placed'|'order-status'|'test'  $view
      */
     public function send(string $to, string $subject, string $view, array $data = []): bool
     {
-        $html = view("emails.{$view}", $data)->render();
+        $html = view($this->template($view), $data)->render();
         // varianta text simplu, pentru programele de email fără HTML
         $text = trim(html_entity_decode(strip_tags(preg_replace('/<br\s*\/?>|<\/p>/i', "\n", $html))));
 
@@ -80,5 +82,19 @@ class Mailer
 
             return false;
         }
+    }
+
+    /**
+     * @return 'emails.two-factor'|'emails.order-placed'|'emails.order-status'|'emails.test'
+     */
+    private function template(string $view): string
+    {
+        return match ($view) {
+            'two-factor' => 'emails.two-factor',
+            'order-placed' => 'emails.order-placed',
+            'order-status' => 'emails.order-status',
+            'test' => 'emails.test',
+            default => throw new \InvalidArgumentException("Unknown email template [{$view}]."),
+        };
     }
 }

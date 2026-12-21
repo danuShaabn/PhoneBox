@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Enums\OrderStatus;
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\CartService;
 use App\Services\Mailer;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -38,13 +40,18 @@ class CheckoutController extends Controller
         }
 
         $data = $request->validated();
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            throw new AuthenticationException;
+        }
 
         /*
          * Totul se face într-o tranzacție: dacă un produs nu mai are stoc,
          * se aruncă o excepție și nimic nu se salvează (nici comanda, nici stocul).
          */
-        $order = DB::transaction(function () use ($request, $data, $cart) {
-            $order = $request->user()->orders()->create([
+        $order = DB::transaction(function () use ($user, $data, $cart) {
+            $order = $user->orders()->create([
                 ...$data,
                 'subtotal' => $cart->subtotal(),
                 'shipping' => $cart->shipping(),
@@ -83,8 +90,6 @@ class CheckoutController extends Controller
         $cart->clear();
 
         // email de confirmare, dacă utilizatorul vrea notificări despre comenzi
-        $user = $request->user();
-
         if ($user->notify_orders) {
             $mailer->sendTo($user, 'Comanda #:id a fost plasată', ['id' => $order->id], 'order-placed', [
                 'order' => $order->load('items'),

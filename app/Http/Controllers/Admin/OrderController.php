@@ -70,8 +70,10 @@ class OrderController extends Controller
         });
 
         // clientul află pe email că s-a schimbat statusul (dacă vrea notificări)
-        if ($order->user->notify_orders) {
-            $mailer->sendTo($order->user, 'Comanda #:id: :status', ['id' => $order->id, 'status' => fn () => $status->label()], 'order-status', [
+        $user = $order->user;
+
+        if ($user?->notify_orders) {
+            $mailer->sendTo($user, 'Comanda #:id: :status', ['id' => $order->id, 'status' => fn () => $status->label()], 'order-status', [
                 'order' => $order,
             ]);
         }

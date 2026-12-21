@@ -10,6 +10,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class ProductSeeder extends Seeder
 {
@@ -51,7 +52,9 @@ class ProductSeeder extends Seeder
             // date de creare diferite, ca sortarea „cele mai noi” să aibă sens
             $product->forceFill(['created_at' => now()->subDays(count($products) - $index)])->save();
 
-            $compatible = collect($data['models'] ?? [])->map(fn ($name) => $models[$name]);
+            /** @var list<string> $modelNames */
+            $modelNames = $data['models'] ?? [];
+            $compatible = collect($modelNames)->map(fn (string $name) => $models[$name]);
             $product->deviceModels()->attach($compatible);
         }
     }
@@ -69,7 +72,13 @@ class ProductSeeder extends Seeder
             return null;
         }
 
-        return Storage::disk('public')->putFileAs('products', new File($source), "{$slug}.jpg");
+        $path = Storage::disk('public')->putFileAs('products', new File($source), "{$slug}.jpg");
+
+        if ($path === false) {
+            throw new RuntimeException("Could not store the seeded image for product {$slug}.");
+        }
+
+        return $path;
     }
 
     /** @return array<int, array<string, mixed>> */

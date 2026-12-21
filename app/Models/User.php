@@ -19,7 +19,11 @@ use Illuminate\Support\Carbon;
  * @property string $email
  * @property string|null $phone
  * @property bool $is_admin
+ * @property bool $notify_orders
+ * @property string|null $locale
+ * @property string|null $notification_email
  * @property Carbon|null $email_verified_at
+ * @property Carbon|null $two_factor_expires_at
  * @property string $password
  * @property string|null $remember_token
  * @property Carbon|null $created_at
@@ -62,12 +66,14 @@ class User extends Authenticatable
         return $this->notification_email ?: $this->email;
     }
 
+    /** @return HasMany<Order, $this> */
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
     }
 
     /** Produsele salvate la favorite (prin tabelul `favorites`). */
+    /** @return BelongsToMany<Product, $this> */
     public function favorites(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'favorites')->withTimestamps();

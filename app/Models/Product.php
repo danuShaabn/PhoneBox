@@ -2,18 +2,24 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @property string $slug
+ * @property string|null $image
+ */
 #[Fillable([
     'category_id', 'brand_id', 'name', 'slug', 'description', 'price', 'old_price',
     'stock', 'color', 'storage_gb', 'specs', 'image', 'is_featured',
 ])]
 class Product extends Model
 {
+    /** @use HasFactory<ProductFactory> */
     use HasFactory;
 
     /** Câmpuri calculate, trimise automat și în Vue. */
@@ -31,23 +37,27 @@ class Product extends Model
         ];
     }
 
+    /** @return BelongsTo<Category, $this> */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    /** @return BelongsTo<Brand, $this> */
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
     }
 
     /** Modelele de telefon cu care e compatibil (pentru accesorii). */
+    /** @return BelongsToMany<DeviceModel, $this> */
     public function deviceModels(): BelongsToMany
     {
         return $this->belongsToMany(DeviceModel::class);
     }
 
     /** Utilizatorii care au produsul la favorite. */
+    /** @return BelongsToMany<User, $this> */
     public function favoritedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();

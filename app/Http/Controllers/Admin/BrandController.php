@@ -51,7 +51,7 @@ class BrandController extends Controller
     {
         // slug-ul se generează doar la creare; la redenumire rămâne același,
         // ca linkurile vechi (de exemplu /produse?category=telefoane) să meargă în continuare
-        $request->merge(['slug' => $brand?->slug ?? Str::slug($request->input('name', ''))]);
+        $request->merge(['slug' => $brand->slug ?? Str::slug($request->input('name', ''))]);
 
         return $request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('brands', 'name')->ignore($brand)],

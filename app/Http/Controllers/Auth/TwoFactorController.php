@@ -88,6 +88,8 @@ class TwoFactorController extends Controller
     {
         $userId = $request->session()->get('two_factor.user_id');
 
-        return $userId ? User::find($userId) : null;
+        return is_int($userId) || is_string($userId)
+            ? User::query()->whereKey($userId)->first()
+            : null;
     }
 }
