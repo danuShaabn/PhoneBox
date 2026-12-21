@@ -27,11 +27,6 @@ class DatabaseSeeder extends Seeder
             'phone' => '069123456',
         ]);
 
-        $this->call([
-            CategorySeeder::class,
-            BrandSeeder::class,
-            DeviceModelSeeder::class,
-            ProductSeeder::class,
-        ]);
+        $this->call(ShopCatalogSeeder::class);
     }
 }

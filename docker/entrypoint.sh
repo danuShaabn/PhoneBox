@@ -3,6 +3,17 @@
 set -e
 cd /var/www/html
 
+# Railway supplies PORT at runtime; Docker Compose uses Apache's default port.
+PORT="${PORT:-80}"
+case "$PORT" in
+    ''|*[!0-9]*)
+        echo "PORT must be a numeric port." >&2
+        exit 1
+        ;;
+esac
+sed -i "s/^Listen 80$/Listen ${PORT}/" /etc/apache2/ports.conf
+sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
+
 # 1. Cheia aplicației: din .env; dacă lipsește, se generează o dată și se păstrează în volumul storage
 if [ -z "$APP_KEY" ]; then
     if [ ! -s storage/app/.app_key ]; then
@@ -14,10 +25,17 @@ fi
 # 2. Tabelele (MySQL e deja pornit: compose așteaptă healthcheck-ul lui)
 php artisan migrate --force
 
-# 3. Datele de test, doar dacă baza de date e goală
-USERS="$(php artisan tinker --execute='echo App\Models\User::count();' | tail -n 1)"
-if [ "$USERS" = "0" ]; then
-    php artisan db:seed --force
+# 3. Datele demonstrative se adaugă doar în mediul local, niciodată automat în producție
+if [ "${APP_ENV:-production}" = "local" ]; then
+    USERS="$(php artisan tinker --execute='echo App\Models\User::count();' | tail -n 1)"
+    if [ "$USERS" = "0" ]; then
+        php artisan db:seed --force
+    fi
+elif [ "${APP_ENV:-production}" = "production" ]; then
+    CATEGORIES="$(php artisan tinker --execute='echo App\Models\Category::count();' | tail -n 1)"
+    if [ "$CATEGORIES" = "0" ]; then
+        php artisan db:seed --class=ShopCatalogSeeder --force
+    fi
 fi
 
 # 4. Pozele produselor din seeder, dacă lipsesc (de exemplu, baza de date exista deja, dar volumul e nou)
