@@ -19,6 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_PROTO,
+        );
+
         // cookie-ul cu limba nu e secret: rămâne necriptat, ca pagina offline (HTML static) să-l poată citi
         $middleware->encryptCookies(except: ['locale']);
 
