@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property string $slug
@@ -80,7 +81,9 @@ class Product extends Model
             return null;
         }
 
-        return str_starts_with($this->image, 'http') ? $this->image : asset('storage/'.$this->image);
+        return str_starts_with($this->image, 'http')
+            ? $this->image
+            : Storage::disk('public')->url($this->image);
     }
 
     /** Reducerea în procente (de exemplu 15 pentru -15%) sau null. */

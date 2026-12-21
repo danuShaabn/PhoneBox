@@ -14,6 +14,7 @@ return [
     */
 
     'default' => env('FILESYSTEM_DISK', 'local'),
+    'public_disk_driver' => env('PUBLIC_DISK_DRIVER', 'local'),
 
     /*
     |--------------------------------------------------------------------------
@@ -39,10 +40,22 @@ return [
         ],
 
         'public' => [
-            'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage',
-            'visibility' => 'public',
+            'driver' => env('PUBLIC_DISK_DRIVER', 'local') === 'r2'
+                ? 's3'
+                : env('PUBLIC_DISK_DRIVER', 'local'),
+            'root' => env('PUBLIC_DISK_DRIVER', 'local') === 'local'
+                ? storage_path('app/public')
+                : null,
+            'url' => env('AWS_URL') ?: (env('PUBLIC_DISK_DRIVER', 'local') === 'local'
+                ? rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage'
+                : null),
+            'visibility' => env('PUBLIC_DISK_DRIVER', 'local') === 'local' ? 'public' : null,
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION', 'auto'),
+            'bucket' => env('AWS_BUCKET'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
             'report' => false,
         ],

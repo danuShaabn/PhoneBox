@@ -5,7 +5,7 @@
 FROM php:8.4-apache AS base
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends unzip \
+    && apt-get install -y --no-install-recommends unzip ca-certificates \
     && docker-php-ext-install pdo_mysql bcmath opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*

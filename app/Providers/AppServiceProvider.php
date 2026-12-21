@@ -2,11 +2,16 @@
 
 namespace App\Providers;
 
+use Aws\CommandInterface;
 use Carbon\CarbonImmutable;
+use Illuminate\Filesystem\AwsS3V3Adapter;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use LogicException;
+use Psr\Http\Message\RequestInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,7 +28,33 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->configureR2Storage();
         $this->configureDefaults();
+    }
+
+    private function configureR2Storage(): void
+    {
+        if (config('filesystems.public_disk_driver') !== 'r2') {
+            return;
+        }
+
+        $disk = Storage::disk('public');
+
+        if (! $disk instanceof AwsS3V3Adapter) {
+            throw new LogicException('The public R2 disk must use the S3 filesystem adapter.');
+        }
+
+        $disk->getClient()->getHandlerList()->appendInit(
+            static fn (callable $handler): callable => static function (
+                CommandInterface $command,
+                ?RequestInterface $request = null,
+            ) use ($handler) {
+                unset($command['ACL']);
+
+                return $handler($command, $request);
+            },
+            'remove-r2-acl',
+        );
     }
 
     /**

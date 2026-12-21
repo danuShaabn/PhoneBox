@@ -8,6 +8,11 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
+use App\Providers\AppServiceProvider;
+use Aws\CommandInterface;
+use Aws\Result;
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -171,6 +176,39 @@ test('adminul adaugă un produs cu imagine, specificații și compatibilități'
         ->and($product->deviceModels->pluck('id')->all())->toBe([$model->id]);
     Storage::disk('public')->assertExists($product->image);
     expect($product->image)->toStartWith('products/');
+});
+
+test('url-ul imaginii produsului folosește url-ul public configurat pentru storage', function () {
+    config([
+        'filesystems.public_disk_driver' => 'r2',
+        'filesystems.disks.public.driver' => 's3',
+        'filesystems.disks.public.root' => null,
+        'filesystems.disks.public.key' => 'test-key',
+        'filesystems.disks.public.secret' => 'test-secret',
+        'filesystems.disks.public.region' => 'auto',
+        'filesystems.disks.public.bucket' => 'phonebox',
+        'filesystems.disks.public.url' => 'https://images.example.test',
+        'filesystems.disks.public.endpoint' => 'https://account.r2.cloudflarestorage.com',
+        'filesystems.disks.public.throw' => true,
+    ]);
+    Storage::forgetDisk('public');
+    (new AppServiceProvider(app()))->boot();
+
+    $commandSent = null;
+    Storage::disk('public')->getClient()->getHandlerList()->setHandler(
+        static function (CommandInterface $command, $request = null) use (&$commandSent): PromiseInterface {
+            $commandSent = $command;
+
+            return Create::promiseFor(new Result);
+        },
+    );
+    expect(Storage::disk('public')->put('products/phone.jpg', 'image'))->toBeTrue();
+
+    $product = Product::factory()->create(['image' => 'products/phone.jpg']);
+
+    expect($product->image_url)->toBe('https://images.example.test/products/phone.jpg');
+    expect(Storage::disk('public')->getClient()->getHandlerList()->hasMiddleware('remove-r2-acl'))->toBeTrue();
+    expect(isset($commandSent['ACL']))->toBeFalse();
 });
 
 test('validarea produsului dă erori pentru câmpuri lipsă și preț vechi greșit', function () {

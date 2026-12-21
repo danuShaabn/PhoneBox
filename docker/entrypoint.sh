@@ -3,7 +3,7 @@
 set -e
 cd /var/www/html
 
-# Railway supplies PORT at runtime; Docker Compose uses Apache's default port.
+# Vercel and Railway supply PORT; Docker Compose uses Apache's default port.
 PORT="${PORT:-80}"
 case "$PORT" in
     ''|*[!0-9]*)
@@ -38,14 +38,14 @@ elif [ "${APP_ENV:-production}" = "production" ]; then
     fi
 fi
 
-# 4. Pozele produselor din seeder, dacă lipsesc (de exemplu, baza de date exista deja, dar volumul e nou)
-mkdir -p storage/app/public/products
-for image in database/seeders/images/*.jpg; do
-    [ -f "storage/app/public/products/$(basename "$image")" ] || cp "$image" storage/app/public/products/
-done
-
-# 5. Legătura public/storage (pozele produselor)
-php artisan storage:link --force > /dev/null
+# 4. Fișierele locale au nevoie de linkul public; obiectele S3/R2 sunt servite direct de bucket.
+if [ "${PUBLIC_DISK_DRIVER:-local}" = "local" ]; then
+    mkdir -p storage/app/public/products
+    for image in database/seeders/images/*.jpg; do
+        [ -f "storage/app/public/products/$(basename "$image")" ] || cp "$image" storage/app/public/products/
+    done
+    php artisan storage:link --force > /dev/null
+fi
 # fără config:cache: cu configurația în cache, testele rulate în container ar ignora phpunit.xml
 php artisan optimize:clear > /dev/null
 chown -R www-data:www-data storage bootstrap/cache
